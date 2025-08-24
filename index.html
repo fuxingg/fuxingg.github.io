@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Personal Blog</title>
+  <title>Fuxing's blog</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -25,26 +26,114 @@
       line-height: 1.6;
     }
 
-    header {
-      padding: 2rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+    .container {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
     }
 
-    header h1 {
-      font-size: 2.5rem;
-      font-weight: 600;
+    /* 移动端样式 */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .left-panel {
+        order: 1;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .right-panel {
+        order: 2;
+        flex: 1;
+        padding: 2rem 1.5rem;
+      }
+
+      .profile-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        font-weight: bold;
+      }
+
+      .mobile-header {
+        display: block;
+      }
+
+      .desktop-header {
+        display: none;
+      }
     }
 
-    header p {
-      color: var(--subtext);
-      margin-top: 0.5rem;
-    }
+    /* PC端样式 */
+    @media (min-width: 769px) {
+      .container {
+        flex-direction: row;
+      }
 
-    main {
-      max-width: 800px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
+      .left-panel {
+        display: fixed;
+        width: 40%;
+        min-width: 300px;
+        padding: 5rem 2rem;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        /* justify-content: center; */
+        align-items: center;
+        background-color: #fafafa;
+      }
+
+      .right-panel {
+        width: 60%;
+        flex: 1;
+        padding: 4rem 2rem;
+      }
+
+      .profile-image {
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        margin-bottom: 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+        font-weight: bold;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .mobile-header {
+        display: none;
+      }
+
+      .desktop-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .desktop-header h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .desktop-header p {
+        color: var(--subtext);
+        font-size: 1.1rem;
+      }
     }
 
     section {
@@ -81,54 +170,158 @@
       border-top: 1px solid var(--border);
       color: var(--subtext);
       font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .contact-info {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.5rem;
+      color: var(--subtext);
+    }
+
+    .skills {
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .skills h3 {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background-color: var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text);
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>Hi, I'm Fuxing</h1>
-    <p>AI Undergraduate | Python Engineer | Web Developer</p>
-  </header>
+  <div class="container">
+    <!-- 左侧面板 - 照片和基本信息 -->
+    <div class="left-panel">
+      <div class="profile-image">F</div>
 
-  <main>
-    <section>
-      <h2>About Me</h2>
-      <p>
-        I'm a university student majoring in Artificial Intelligence. I specialize in Python backend development, and I'm passionate about building clean, scalable, and user-friendly web applications.
-      </p>
-    </section>
+      <!-- 移动端显示的头部信息 -->
+      <div class="mobile-header">
+        <h1>Hi, I'm Fuxing</h1>
+        <p>AI Undergraduate | Python Engineer | Web Developer</p>
+      </div>
 
-    <section>
-      <h2>Projects</h2>
-      <ul>
-        <li>
-          <div class="item-title">AI Anomaly Detection System</div>
-          <div class="item-desc">A Python-based platform using K-means++ and density weighting for real-time anomaly detection.</div>
-        </li>
-        <li>
-          <div class="item-title">Personal Portfolio (This Site)</div>
-          <div class="item-desc">Static responsive site hosted on GitHub Pages with minimalist Apple-style layout.</div>
-        </li>
-      </ul>
-    </section>
+      <!-- PC端显示的头部信息 -->
+      <div class="desktop-header">
+        <h1>Hi, I'm Fuxing</h1>
+        <p>AI Undergraduate | Python Engineer | Web Developer</p>
+      </div>
 
-    <section>
-      <h2>Internship Experience</h2>
-      <ul>
-        <li>
-          <div class="item-title">Backend Intern @ XYZ Tech</div>
-          <div class="item-desc">Worked with FastAPI and PostgreSQL to build internal tools and API endpoints for data workflows.</div>
-        </li>
-        <li>
-          <div class="item-title">Web Dev Intern @ ABC Solutions</div>
-          <div class="item-desc">Contributed to frontend components using Vue and Svelte in a collaborative development environment.</div>
-        </li>
-      </ul>
-    </section>
-  </main>
+      <!-- 联系信息 -->
+      <div class="contact-info">
+        <p>📧 fuxing0419@gmail.com</p>
+        <p>📱 +86 184-3948-9480</p>
+        <p>📍 Hangzhou, China</p>
+      </div>
 
+      <!-- 技能标签 -->
+      <div class="skills">
+        <h3>Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Vue</span>
+          <span class="skill-tag">Svelte</span>
+          <span class="skill-tag">Docker</span>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧面板 - 主要内容 -->
+    <div class="right-panel">
+      <section>
+        <h2>About Me</h2>
+        <p>
+          I'm a university student majoring in Artificial Intelligence. I specialize in Python backend development, and
+          I'm passionate about building clean, scalable, and user-friendly web applications.
+        </p>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul>
+          <li>
+            <div class="item-title">ZhiYue AI - Intelligent Book Ecosystem (Jan 2025 - Apr 2025)</div>
+            <div class="item-desc">Tech Stack: Django+DRF | Celery+Redis | Vue3+ECharts | Docker<br>
+            • Built intelligent book management system with Redis caching for hot data, reducing response time by 40%<br>
+            • Implemented JWT distributed authentication system, developed 30 RESTful API endpoints with 100% Swagger documentation coverage<br>
+            • Refactored frontend architecture with Vue3+Element Plus, integrated ECharts for borrowing data visualization, improving page loading performance by 35%<br>
+            • Built Celery asynchronous task engine with SMS verification service, achieving <300ms task processing latency and 99.99% system availability<br>
+            • Integrated Spark Large Model API, developed intelligent book recommendation algorithm with Embedding optimization, improving recommendation accuracy by 32%</div>
+          </li>
+          <li>
+            <div class="item-title">Financial Domain Intelligent Q&A Engine (AI Engineering) (Nov 2024 - Dec 2024)</div>
+            <div class="item-desc">Tech Stack: PyTorch Fine-tuning | FastAPI | Redis | Model Serving<br>
+            • Built domain-adapted model based on ChatGLM2-6B using P-Tuning v2, achieving 92% accuracy in banking business intent recognition<br>
+            • Developed Python model serving framework with asynchronous caching mechanism, improving hot question response speed by 40%<br>
+            • Implemented INT4 quantization inference solution, reducing model memory usage by 60% and supporting 3x concurrent request capacity</div>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <ul>
+          <li>
+            <div class="item-title">Backend Development</div>
+            <div class="item-desc">Proficient in Django/Flask/FastAPI frameworks, familiar with RESTful API design, skilled in MySQL database optimization and Redis caching</div>
+          </li>
+          <li>
+            <div class="item-title">Frontend Development</div>
+            <div class="item-desc">Experienced with Vue/Svelte frameworks and Element Plus component library, proficient in Axios asynchronous requests and ECharts data visualization</div>
+          </li>
+          <li>
+            <div class="item-title">Large Language Model Development</div>
+            <div class="item-desc">Familiar with PyTorch framework, skilled in local deployment and fine-tuning of large models (such as ChatGLM2) using P-Tuning; experienced in object detection (YOLO series), image classification algorithms. Proficient in Natural Language Processing (NLP) and Computer Vision (CV) task development</div>
+          </li>
+          <li>
+            <div class="item-title">DevOps</div>
+            <div class="item-desc">Familiar with Docker containerized deployment, proficient in Git version control</div>
+          </li>
+          <li>
+            <div class="item-title">Certifications</div>
+            <div class="item-desc">CET-6</div>
+          </li>
+        </ul>
+      </section>
+
+
+    </div>
+
+  </div>
   <footer>
-    © 2025 Richstar · Powered by GitHub Pages
+    © 2025 Felix · Powered by GitHub Pages
   </footer>
 </body>
+
 </html>
