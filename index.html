@@ -32,7 +32,28 @@
       flex-direction: column;
     }
 
-    /* 移动端样式 */
+    .lang-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .lang-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
     @media (max-width: 768px) {
       .container {
         flex-direction: column;
@@ -40,7 +61,7 @@
 
       .left-panel {
         order: 1;
-        padding: 2rem 1.5rem;
+        padding: 5rem 1.5rem 2rem;
         text-align: center;
         border-bottom: 1px solid var(--border);
       }
@@ -74,7 +95,6 @@
       }
     }
 
-    /* PC端样式 */
     @media (min-width: 769px) {
       .container {
         flex-direction: row;
@@ -88,7 +108,6 @@
         border-right: 1px solid var(--border);
         display: flex;
         flex-direction: column;
-        /* justify-content: center; */
         align-items: center;
         background-color: #fafafa;
       }
@@ -159,6 +178,12 @@
       font-weight: 600;
     }
 
+    .item-subtitle {
+      color: var(--subtext);
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+    }
+
     .item-desc {
       color: var(--subtext);
       font-size: 0.95rem;
@@ -207,33 +232,173 @@
       font-size: 0.85rem;
       color: var(--text);
     }
+
+    [data-lang="zh"] .en { display: none; }
+    [data-lang="en"] .zh { display: none; }
   </style>
 </head>
 
 <body>
+  <button class="lang-toggle" onclick="toggleLanguage()">中文</button>
+
   <div class="container">
-    <!-- 左侧面板 - 照片和基本信息 -->
     <div class="left-panel">
       <div class="profile-image">F</div>
 
-      <!-- 移动端显示的头部信息 -->
       <div class="mobile-header">
-        <h1>Hi, I'm Fuxing</h1>
-        <p>AI Undergraduate | Python Engineer | Web Developer</p>
+        <h1 class="en">Hi, I'm Fuxing</h1>
+        <h1 class="zh">你好，我是付兴</h1>
+        <p class="en">AI Undergraduate | Python Engineer | Web Developer</p>
+        <p class="zh">人工智能本科生 | Python工程师 | Web开发者</p>
       </div>
 
-      <!-- PC端显示的头部信息 -->
       <div class="desktop-header">
-        <h1>Hi, I'm Fuxing</h1>
-        <p>AI Undergraduate | Python Engineer | Web Developer</p>
+        <h1 class="en">Hi, I'm Fuxing</h1>
+        <h1 class="zh">你好，我是付兴</h1>
+        <p class="en">AI Undergraduate | Python Engineer | Web Developer</p>
+        <p class="zh">人工智能本科生 | Python工程师 | Web开发者</p>
       </div>
 
-      <!-- 联系信息 -->
       <div class="contact-info">
         <p>📧 fuxing0419@gmail.com</p>
         <p>📱 +86 184-3948-9480</p>
         <p>📍 Hangzhou, China</p>
       </div>
+
+      <div class="skills">
+        <h3>Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">Django</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">Machine Learning</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">Vue</span>
+          <span class="skill-tag">Docker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <section>
+        <h2 class="en">About Me</h2>
+        <h2 class="zh">关于我</h2>
+        <p class="en">
+          I'm a university student majoring in Artificial Intelligence. I specialize in Python backend development, and
+          I'm passionate about building clean, scalable, and user-friendly LLM applications.
+        </p>
+        <p class="zh">
+          我是一名人工智能专业的本科生，主攻Python后端开发，热衷于构建简洁、可扩展、用户友好的大模型应用程序。
+        </p>
+      </section>
+
+      <section>
+        <h2 class="en">Internship Experience</h2>
+        <h2 class="zh">实习经历</h2>
+        <ul>
+          <li>
+            <div class="item-title en">Zhejiang Lingdi Digital Technology Co., Ltd.</div>
+            <div class="item-title zh">浙江凌迪数字科技有限公司</div>
+            <div class="item-subtitle en">LLM Application Development | Apr 2025 - Oct 2025</div>
+            <div class="item-subtitle zh">LLM应用开发 | 2025年4月 - 2025年10月</div>
+            <div class="item-desc en">
+              <strong>LLM2SQL</strong><br>
+              • Generated database query statements through natural language, lowering data query barriers. Followed OpenAI API specifications, implemented stable and fast natural language query functionality based on LangChain framework.<br>
+              • Query stability optimization: Ensured LLM outputs fixed JSON format data through normalized Prompt design; extracted and manually constructed fuzzy, precise, and range queries based on different field types, avoiding direct SQL generation to improve stability and query speed.<br>
+              • Automated testing and optimization: Designed and implemented custom Python scripts for automated unit and integration testing,遍历多种测试用例确保系统准确率达到95%。<br>
+              • Data visualization: Visualized database query results through charts and statistical indicators, improving interaction experience and decision-making efficiency.
+            </div>
+            <div class="item-desc zh">
+              <strong>LLM2SQL</strong><br>
+              • 通过自然语言生成数据库查询语句，降低数据查询门槛。遵循OpenAI API规范，基于LangChain框架实现稳定、快速的自然语言查询功能。<br>
+              • 优化查询稳定性：通过规范化Prompt设计，确保LLM输出固定格式的JSON数据；根据不同字段类型抽取并手动构建模糊、精准和范围查询，避免直接生成查询语句，从而提升稳定性和查询速度。<br>
+              • 自动化测试与优化：设计并实现自定义Python脚本，自动化执行单元测试与集成测试，通过遍历多种测试用例，确保系统准确率达到95%。<br>
+              • 数据可视化：对数据库查询结果做可视化处理，通过图表、统计指标等形式直观呈现数据分析结果，从而提升交互体验与决策效率。
+            </div>
+          </li>
+          <li>
+            <div class="item-desc en">
+              <strong>Agent Tools Development</strong><br>
+              • Participated in intelligent agent Tools development, mainly focused on information extraction and PPT generation tasks.<br>
+              • Web parsing and information extraction: Simulated browsers for web information crawling, combined with multi-threaded concurrent image acquisition, achieving average 15-second data crawling completion. Supported HTML parsing, body text extraction, table recognition and other data processing methods.<br>
+              • PDF document parsing: Converted each PDF page to images and extracted page text as descriptions, adaptable to PDFs with complex layouts and content.<br>
+              • PPT generation: Developed automated PPT generation tools, designed templates for different quantities of image-text layouts, and ultimately generated PPT files meeting requirements through LLM parameter passing.
+            </div>
+            <div class="item-desc zh">
+              <strong>Agent Tools 研发</strong><br>
+              • 参与智能体Tools的研发，主要面向信息抽取与PPT生成任务。<br>
+              • 网页解析与信息抽取：模拟浏览器进行网页信息爬取，并结合多线程并发获取图片，做到平均15秒内完成数据爬取。且支持HTML解析、正文抽取、表格识别等多种数据处理方式。<br>
+              • PDF文档解析：通过解析PDF文档，将每页转为图片并提取页面文字作为该页描述，可适配有复杂排版与内容的PDF。<br>
+              • PPT生成：开发PPT自动化生成工具，设计模板以适应不同数量的图文布局，最终通过LLM传参的方式生成符合需求的PPT文件。
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="en">Projects</h2>
+        <h2 class="zh">项目经历</h2>
+        <ul>
+          <li>
+            <div class="item-title en">DeepSearchAgent</div>
+            <div class="item-title zh">DeepSearchAgent 深度搜索智能体</div>
+            <div class="item-subtitle en">Aug 2025 - Sep 2025</div>
+            <div class="item-subtitle zh">2025年8月 - 2025年9月</div>
+            <div class="item-desc en">
+              Tech Stack: OpenAI | Multi-LLM Integration | Prompt Engineering | Tavily Search<br>
+              • Project overview: Built a framework-free AI Agent system from scratch, supporting intent recognition, multi-round search and reflection mechanisms, integrated with LLM2SQL module, capable of combining private data to automatically generate high-quality research reports. The system adopts a self-designed node-based architecture and hierarchical state management, supporting multiple LLMs (such as Qwen and OpenAI), with strong fault tolerance and scalability.<br>
+              • Architecture design: Designed six core processing nodes (structure generation, search, summary, reflection, supplementary summary, report formatting), and implemented unified interfaces through BaseNode and BaseLLM abstract base classes. Constructed hierarchical state structure including State → Paragraph → Research → Search four levels, facilitating state management and breakpoint continuation.<br>
+              • Algorithms and mechanisms: Implemented configurable multi-round reflection mechanism, capable of automatically identifying information omissions and generating supplementary search queries, iteratively optimizing research depth and report quality through repeated iterations. Recorded every round of reasoning and search history, improving agent interpretability and transparency.<br>
+              • Prompt engineering: Designed dedicated system prompts and JSONSchema constraints for each node, ensuring structured and modular output results, facilitating later maintenance and optimization.
+            </div>
+            <div class="item-desc zh">
+              技术栈：OpenAI | 多LLM集成 | Prompt Engineering | Tavily Search<br>
+              • 项目概述：从零构建无框架AI Agent系统，支持意图识别、多轮搜索与反思机制，并集成LLM2SQL模块，能结合私有数据，自动生成高质量研究报告。系统采用自主设计的节点化架构与层次化状态管理，支持多种LLM（如Qwen和OpenAI），具有较强的容错性与可扩展性。<br>
+              • 架构设计：设计了六个核心处理节点（结构生成、搜索、总结、反思、补充总结、报告格式化），并通过BaseNode与BaseLLM抽象基类实现统一接口。并构建层次化的状态结构，包含State→Paragraph→Research→Search四个层级，方便状态管理与断点续传。<br>
+              • 算法与机制：实现可配置的多轮反思机制，能够自动识别信息遗漏并生成补充搜索查询，通过反复迭代优化研究深度与报告质量。且记录每一轮推理与搜索历史，提升Agent的可解释性与透明度。<br>
+              • 提示词工程：为各个节点设计了专用的系统提示词和JSONSchema约束，确保输出结果的结构化和模块化，便于后期的维护与优化。
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="en">Technical Skills</h2>
+        <h2 class="zh">技术能力</h2>
+        <ul>
+          <li>
+            <div class="item-title en">LLM & Agent Development</div>
+            <div class="item-title zh">LLM与智能体开发</div>
+            <div class="item-desc en">Familiar with LangChain and LangGraph frameworks and OpenAI API specifications, skilled in Prompt Engineering</div>
+            <div class="item-desc zh">熟悉LangChain、LangGraph框架和OpenAI API规范，擅长Prompt Engineering</div>
+          </li>
+          <li>
+            <div class="item-title en">Backend Development</div>
+            <div class="item-title zh">后端开发</div>
+            <div class="item-desc en">Familiar with FastAPI/Django/Flask frameworks, experienced in RESTful API design; familiar with SSE streaming output mechanism; proficient in MySQL/MongoDB data storage</div>
+            <div class="item-desc zh">熟悉FastAPI/Django/Flask框架，具备RESTful API设计经验；熟悉SSE流式输出机制；掌握MySQL/MongoDB数据存储</div>
+          </li>
+          <li>
+            <div class="item-title en">DevOps</div>
+            <div class="item-title zh">DevOps</div>
+            <div class="item-desc en">Familiar with Docker containerized deployment and Docker Compose environment orchestration, proficient in Git version control and team collaboration workflows</div>
+            <div class="item-desc zh">熟悉Docker容器化部署与Docker Compose环境编排，掌握Git版本控制与团队协作流程</div>
+          </li>
+          <li>
+            <div class="item-title en">Certifications</div>
+            <div class="item-title zh">证书</div>
+            <div class="item-desc en">CET-6</div>
+            <div class="item-desc zh">大学英语六级</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
 
       <!-- 技能标签 -->
       <div class="skills">
@@ -322,6 +487,26 @@
   <footer>
     © 2025 Felix · Powered by GitHub Pages
   </footer>
+
+  <script>
+    function toggleLanguage() {
+      const html = document.documentElement;
+      const currentLang = html.getAttribute('data-lang');
+      const newLang = currentLang === 'en' ? 'zh' : 'en';
+      html.setAttribute('data-lang', newLang);
+
+      const btn = document.querySelector('.lang-toggle');
+      btn.textContent = newLang === 'en' ? '中文' : 'English';
+
+      localStorage.setItem('preferredLang', newLang);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedLang = localStorage.getItem('preferredLang') || 'en';
+      document.documentElement.setAttribute('data-lang', savedLang);
+      document.querySelector('.lang-toggle').textContent = savedLang === 'en' ? '中文' : 'English';
+    });
+  </script>
 </body>
 
 </html>
