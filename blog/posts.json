@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "minimax-code-token-efficiency",
+    "chapter": "agent-engineering",
+    "title": "MiniMax Code：把 Agent Harness 的效率量化成三层目标",
+    "date": "2026-12-09",
+    "minutes": 11,
+    "tags": ["Agent", "Harness", "成本优化", "评测"],
+    "summary": "同一模型、230 个任务、8 款 Harness 对照：MiniMax 用 Token / Attention / Leverage 三层效率拆解“上下文税”，并给出缓存冻结、历史压缩、工具检索、程序化批量调用等可复现手段。"
+  },
+  {
+    "slug": "building-always-on-agents",
+    "chapter": "personal-agent",
+    "title": "构建永远在线的 Agent：五个核心原语",
+    "date": "2026-11-13",
+    "minutes": 11,
+    "tags": ["Personal Agent", "架构", "工程化"],
+    "summary": "Always-on 不是真的一直运行，而是“被事件唤醒、短暂执行、再休眠”的无限循环。Anthropic 把它拆成事件收件箱、定时器、记忆、权限和发件箱五个原语。"
+  },
+  {
+    "slug": "agent-memory-components",
+    "chapter": "agent-engineering",
+    "title": "Agent 记忆的组成部分：从日志、笔记到 Dreaming",
+    "date": "2026-11-06",
+    "minutes": 13,
+    "tags": ["Agent", "Memory", "LLM"],
+    "summary": "上下文窗口不是记忆。Anthropic 把记忆分为会话记录、记忆笔记、记忆表示（wiki）和注入上下文四层，并用空闲期的 Dreaming 完成纠错、整合与提升。"
+  },
+  {
+    "slug": "agent-memory-architecture",
+    "chapter": "agent-engineering",
+    "title": "Agent Memory 架构：从上下文窗口到长期记忆",
+    "date": "2026-12-15",
+    "minutes": 12,
+    "tags": ["Agent", "Memory", "LLM"],
+    "summary": "把 Agent 的记忆拆成短期、情节、语义与程序四层，再谈写入、检索、压缩与遗忘，才能避免“什么都记、什么都记不住”。"
+  },
+  {
+    "slug": "rag-is-not-dead",
+    "chapter": "agent-engineering",
+    "title": "RAG 没有被淘汰，它只是不再等于“向量库 + TopK”",
+    "date": "2026-11-28",
+    "minutes": 10,
+    "tags": ["RAG", "检索", "LLM"],
+    "summary": "长上下文解决的是“一次能读多少”，RAG 解决的是“该读哪几份、如何溯源与更新”。真正被淘汰的是最朴素的 Naive RAG。"
+  },
+  {
+    "slug": "streaming-tool-calls",
+    "chapter": "agent-engineering",
+    "title": "流式 Function Calling 的半包问题与状态机处理",
+    "date": "2026-11-10",
+    "minutes": 7,
+    "tags": ["Agent", "工程化", "Python"],
+    "summary": "tool_calls 的参数是一段段字符串碎片到达的，直接 json.loads 必炸。用索引归并、增量拼接和显式状态机，才能稳住流式工具调用。"
+  }
+]
