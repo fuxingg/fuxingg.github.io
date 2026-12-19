@@ -1,492 +1,1294 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" data-lang="zh">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fuxing's blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="付兴 (Felix) — AI 应用开发工程师，专注 LLM 应用与 Python 后端。" />
+  <title>付兴 / Felix — AI 应用开发工程师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
+    /* ------------------------------------------------------------------
+       design tokens — slate + safety orange, per the design-system match
+    ------------------------------------------------------------------ */
     :root {
-      --bg-color: #f8fafc;
-      --panel-bg: #ffffff;
-      --text-primary: #1e293b;
-      --text-secondary: #475569;
-      --border-color: #e2e8f0;
-      --accent-color: #0f172a;
-      --tag-bg: #f1f5f9;
-      --tag-text: #334155;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --fg: #334155;
+      --muted: #64748b;
+      --muted-2: #94a3b8;
+      --line: #e2e8f0;
+      --line-strong: #cbd5e1;
+      --accent: #ea580c;
+      --accent-deep: #c2410c;
+      --accent-soft: rgba(234, 88, 12, .1);
+
+      --display: "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --text: "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif;
+
+      --pad: clamp(20px, 5vw, 72px);
+      --radius: 24px;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-primary);
-      line-height: 1.7;
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
     }
 
-    .container {
-      display: flex;
-      min-height: 100vh;
-      flex-direction: column;
-      max-width: 1100px;
-      margin: 0 auto;
-      background-color: var(--panel-bg);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .lang-toggle {
+    body::before {
+      content: "";
       position: fixed;
-      top: 1.5rem;
-      right: 1.5rem;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(8px);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      padding: 0.5rem 1.2rem;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(70% 50% at 12% -8%, #e7edf4 0%, rgba(231, 237, 244, 0) 62%),
+        radial-gradient(60% 45% at 92% 4%, #fdece2 0%, rgba(253, 236, 226, 0) 60%),
+        linear-gradient(180deg, #f4f7fa 0%, #eaeff5 100%);
+    }
+
+    .en,
+    .zh {
+      display: inline;
+    }
+
+    .hero h1 .en,
+    .hero h1 .zh,
+    .hero-lede .en,
+    .hero-lede .zh {
+      display: block;
+    }
+
+    /* the swap rule sits last and wins over every display rule above */
+    html[data-lang="zh"] .en,
+    html[data-lang="en"] .zh {
+      display: none !important;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--accent-soft);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 0 0 10px 0;
+    }
+
+    .skip:focus {
+      left: 0;
+    }
+
+    /* ------------------------------------------------------------------
+       background: soft light only — no shapes
+    ------------------------------------------------------------------ */
+    .poster {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .poster span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      transition: opacity 1.2s ease;
+    }
+
+    .poster span:nth-child(1) {
+      width: 48vw;
+      height: 48vw;
+      left: -12vw;
+      top: -14vw;
+      background: radial-gradient(circle, #9fb4cb 0%, rgba(159, 180, 203, 0) 70%);
+      opacity: .5;
+    }
+
+    .poster span:nth-child(2) {
+      width: 42vw;
+      height: 42vw;
+      right: -10vw;
+      top: 4vh;
+      background: radial-gradient(circle, #f6b593 0%, rgba(246, 181, 147, 0) 70%);
+      opacity: .42;
+    }
+
+    .poster span:nth-child(3) {
+      width: 40vw;
+      height: 40vw;
+      left: 28vw;
+      bottom: -18vw;
+      background: radial-gradient(circle, #cfd9e4 0%, rgba(207, 217, 228, 0) 70%);
+      opacity: .4;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: .03;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ------------------------------------------------------------------
+       the ocean — character-rendered whale behind the hero
+       (animation core adapted from character-ocean / ascii-sharks)
+    ------------------------------------------------------------------ */
+    #ocean {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+      filter: invert(1) hue-rotate(180deg) saturate(.46);
+      mix-blend-mode: multiply;
+      opacity: .45;
+    }
+
+    /* ------------------------------------------------------------------
+       nav — the one literal glass element
+    ------------------------------------------------------------------ */
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      width: min(1180px, 100%);
+      padding: 8px 10px 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: 0 18px 44px -30px rgba(15, 23, 42, .55), inset 0 1px 0 rgba(255, 255, 255, .9);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+
+    .bar.is-scrolled {
+      background: rgba(255, 255, 255, .9);
+      border-color: rgba(255, 255, 255, .95);
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: .98rem;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .nav {
+      display: flex;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .nav a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .82rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color .2s ease, background-color .2s ease;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, .05);
+    }
+
+    .nav a.active {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .85);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06);
+    }
+
+    .lang {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .7);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: .76rem;
+      letter-spacing: .02em;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 500;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
+      transition: border-color .2s ease, background-color .2s ease;
     }
 
-    .lang-toggle:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--text-secondary);
+    .lang:hover {
+      border-color: var(--ink);
+      background: #fff;
     }
 
-    @media (max-width: 768px) {
-      .container {
-        flex-direction: column;
-        margin: 0;
-        box-shadow: none;
+    @media (max-width: 720px) {
+      .bar {
+        gap: 8px;
+        padding: 6px 6px 6px 14px;
       }
-      .left-panel {
-        padding: 4rem 1.5rem 2rem;
-        text-align: center;
-        border-bottom: 1px solid var(--border-color);
-        background-color: #fafaf9;
-      }
-      .right-panel {
-        padding: 2.5rem 1.5rem;
-      }
-      .profile-image {
-        width: 120px;
-        height: 120px;
-        font-size: 2.5rem;
-      }
-    }
 
-    @media (min-width: 769px) {
-      .container {
-        flex-direction: row;
-        margin: 3rem auto;
-        border-radius: 16px;
-        overflow: hidden;
+      .brand {
+        font-size: .9rem;
       }
-      .left-panel {
-        width: 32%;
-        min-width: 280px;
-        padding: 4rem 2.5rem;
-        border-right: 1px solid var(--border-color);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        background-color: #fafaf9;
+
+      .nav {
+        gap: 2px;
       }
-      .right-panel {
-        width: 68%;
-        padding: 4rem 4rem 5rem;
-        background-color: var(--panel-bg);
+
+      .nav a {
+        padding: 7px 8px;
+        font-size: .74rem;
       }
-      .profile-image {
-        width: 140px;
-        height: 140px;
-        font-size: 3rem;
+
+      .lang {
+        padding: 6px 10px;
+        font-size: .7rem;
       }
     }
 
-    .profile-image {
-      border-radius: 50%;
-      margin: 0 auto 2rem;
-      background: var(--accent-color);
+    @media (max-width: 430px) {
+      .bar {
+        gap: 4px;
+        padding: 5px 5px 5px 12px;
+      }
+
+      .nav a {
+        padding: 6px 6px;
+        font-size: .7rem;
+      }
+
+      .lang {
+        padding: 6px 8px;
+        font-size: .66rem;
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       hero — the world is fully visible here
+    ------------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      overflow: clip;
+      z-index: 2;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      letter-spacing: -1px;
+      padding: 120px var(--pad) 96px;
     }
 
-    .mobile-header, .desktop-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      width: 100%;
-    }
-    
-    .desktop-header { display: none; }
-    @media (min-width: 769px) {
-      .mobile-header { display: none; }
-      .desktop-header { display: block; }
+    .hero-in {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 100%);
+      margin: 0 auto;
     }
 
-    h1 {
-      font-size: 1.8rem;
+    .hero h1 {
+      margin: 0;
+      font-family: var(--display);
       font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.5rem;
-      color: var(--text-primary);
+      font-size: clamp(52px, 11vw, 132px);
+      line-height: .92;
+      letter-spacing: -.045em;
+      color: var(--ink);
     }
 
-    .mobile-header p, .desktop-header p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      font-weight: 400;
-      line-height: 1.6;
+    .hero h1 .zh {
+      letter-spacing: -.02em;
     }
 
-    .contact-info {
-      width: 100%;
-      margin-top: 1rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .contact-info p {
-      margin-bottom: 0.75rem;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .skills {
-      width: 100%;
-      margin-top: 2rem;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border-color);
-      text-align: center;
-    }
-
-    .skills h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 1.25rem;
-      font-weight: 600;
-    }
-
-    .skill-tags {
+    .hero-role {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem;
-    }
-
-    .skill-tag {
-      background-color: var(--tag-bg);
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--tag-text);
-      transition: background-color 0.2s;
-    }
-    
-    .skill-tag:hover {
-      background-color: #e2e8f0;
-    }
-
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    section:last-child {
-      margin-bottom: 0;
-    }
-
-    section h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-      margin-bottom: 1.5rem;
-      display: flex;
       align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      font-size: clamp(.95rem, 1.4vw, 1.06rem);
+      color: var(--fg);
     }
 
-    section h2::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-color);
-      margin-left: 1rem;
+    .hero-role .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    section > p {
-      color: var(--text-secondary);
+    .hero-lede {
+      margin-top: 26px;
+      max-width: 40ch;
       font-size: 1rem;
-      line-height: 1.8;
+      color: var(--muted);
     }
 
-    ul {
-      list-style-type: none;
-    }
-
-    li {
-      margin-bottom: 2.5rem;
-      position: relative;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-title {
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: var(--text-primary);
-    }
-
-    .item-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-top: 0.25rem;
-      margin-bottom: 0.75rem;
+    .actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 12px;
+      margin-top: 34px;
     }
 
-    .item-desc {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.7;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-family: var(--text);
+      font-size: .9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
     }
-    
-    .item-desc strong {
-      color: var(--text-primary);
+
+    .btn-solid {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-solid:hover {
+      background: var(--accent-deep);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: rgba(255, 255, 255, .5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    /* ------------------------------------------------------------------
+       the stage — everything below the hero sits on a solid surface
+    ------------------------------------------------------------------ */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      background: rgba(255, 255, 255, .93);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 60px 120px -70px rgba(15, 23, 42, .5);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      overflow: hidden;
+    }
+
+    .section {
+      padding: clamp(40px, 5vw, 68px) var(--pad);
+      border-top: 1px solid var(--line);
+    }
+
+    .section:first-child {
+      border-top: 0;
+    }
+
+    /* heading in its own column — keeps short blocks from becoming empty screens */
+    .section.split {
+      display: grid;
+      grid-template-columns: 158px minmax(0, 1fr);
+      column-gap: clamp(24px, 4vw, 52px);
+      align-items: start;
+    }
+
+    .section.split>h2 {
+      margin: 0;
+    }
+
+    @media (max-width: 820px) {
+      .section.split {
+        grid-template-columns: 1fr;
+        row-gap: 26px;
+      }
+    }
+
+    h2 {
+      margin: 0 0 34px;
+      font-family: var(--display);
       font-weight: 600;
+      font-size: clamp(22px, 2.6vw, 30px);
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+
+    .lede {
+      max-width: 62ch;
+      font-size: 1.02rem;
+      color: var(--fg);
+    }
+
+    /* work ---------------------------------------------------------- */
+    .feature {
+      display: grid;
+      gap: 34px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .feature {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+    }
+
+    .feature h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(26px, 3.4vw, 40px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      color: var(--ink);
+    }
+
+    .when {
       display: block;
-      margin-top: 0.75rem;
-      margin-bottom: 0.25rem;
+      margin-top: 12px;
+      font-size: .84rem;
+      color: var(--muted);
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-top: auto;
+    .feature-body {
+      display: grid;
+      gap: 18px;
     }
 
-    [data-lang="zh"] .en { display: none !important; }
-    [data-lang="en"] .zh { display: none !important; }
+    .feature-body>p {
+      font-size: 1rem;
+      color: var(--fg);
+    }
+
+    .points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: .95rem;
+      color: var(--fg);
+      max-width: 46em;
+    }
+
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .62em;
+      width: 6px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .diagram {
+      display: block;
+      width: min(320px, 100%);
+      height: auto;
+      margin: 28px 0 10px;
+      overflow: visible;
+    }
+
+    .diagram-note {
+      max-width: 30em;
+      margin: 0 0 22px;
+      font-size: .8rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .stack i {
+      font-style: normal;
+    }
+
+    .stack i::after {
+      content: "·";
+      margin-left: 14px;
+      color: var(--muted-2);
+    }
+
+    .stack i:last-child::after {
+      content: "";
+    }
+
+    /* second project — deliberately quieter / denser ------------- */
+    .quiet {
+      margin-top: clamp(44px, 6vw, 72px);
+      padding-top: clamp(32px, 4vw, 48px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 16px;
+    }
+
+    .quiet h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.22rem;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+
+    .quiet .row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    @media (max-width: 720px) {
+      .quiet .row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .quiet .row dt {
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .quiet .row dd {
+      margin: 0;
+      font-size: .95rem;
+      color: var(--fg);
+      max-width: 44em;
+    }
+
+    /* experience --------------------------------------------------- */
+    .job {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 200px;
+      gap: 28px;
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .job:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .job h3 {
+      margin: 0 0 4px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.16rem;
+      letter-spacing: -.02em;
+      color: var(--ink);
+    }
+
+    .job .role {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .job .when {
+      margin: 0;
+      text-align: right;
+    }
+
+    .job .points {
+      grid-column: 1 / -1;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .job {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .job .when {
+        text-align: left;
+      }
+
+      .job .points {
+        margin-top: 14px;
+      }
+    }
+
+    /* toolkit / education ------------------------------------------ */
+    .rows {
+      display: grid;
+      gap: 0;
+    }
+
+    .rows .row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .rows .row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .rows dt {
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .rows dd {
+      margin: 0;
+      font-size: .95rem;
+      color: var(--fg);
+    }
+
+    @media (max-width: 720px) {
+      .rows .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    /* inside a split section the label sits above its value, so the block
+       keeps one clean left edge under the heading */
+    .section.split .rows .row {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      padding: 15px 0;
+    }
+
+    .section.split .rows dt {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .section.split .rows dd {
+      font-size: 1rem;
+    }
+
+    /* contact ------------------------------------------------------ */
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: clamp(48px, 6vw, 96px);
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        align-items: start;
+      }
+    }
+
+    .contact h2 {
+      margin-bottom: 14px;
+    }
+
+    .contact p {
+      max-width: 44ch;
+      color: var(--muted);
+    }
+
+    .cta-card {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+      justify-self: end;
+      padding-top: 0;
+    }
+
+    @media (max-width: 780px) {
+      .cta-card {
+        gap: 10px;
+      }
+    }
+
+    .cta-card a.mail {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .cta-card a.mail:hover {
+      color: var(--accent-deep);
+    }
+
+    .cta-card .alt {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: .86rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .cta-card .alt a {
+      text-decoration: none;
+      color: var(--fg);
+    }
+
+    .cta-card .alt a:hover {
+      color: var(--accent-deep);
+    }
+
+    /* footer ------------------------------------------------------- */
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px var(--pad) 30px;
+      border-top: 1px solid var(--line);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .foot a {
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .foot a:hover {
+      color: var(--ink);
+    }
+
+    /* progress ----------------------------------------------------- */
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      opacity: .85;
+    }
+
+    /* reveal ------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      #scene {
+        transition: none;
+      }
+    }
+
+    @media print {
+      #scene,
+      .poster,
+      .grain,
+      .topbar,
+      .progress {
+        display: none;
+      }
+
+      .stage {
+        box-shadow: none;
+        border: 0;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <button class="lang-toggle" onclick="toggleLanguage()">中文</button>
+  <a class="skip" href="#work"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
 
-  <div class="container">
-    <div class="left-panel">
-      <div class="profile-image">F</div>
+  <div class="poster" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
-      <div class="mobile-header">
-        <h1 class="en">Hi, I'm Fuxing</h1>
-        <h1 class="zh">你好，我是付兴</h1>
-        <p class="en">AI Undergraduate | Python Engineer | Web Developer</p>
-        <p class="zh">人工智能本科生 | Python工程师 | Web开发者</p>
-      </div>
-
-      <div class="desktop-header">
-        <h1 class="en">Hi, I'm Fuxing</h1>
-        <h1 class="zh">你好，我是付兴</h1>
-        <p class="en">AI Undergraduate | Python Engineer | Web Developer</p>
-        <p class="zh">人工智能本科生 | Python工程师 | Web开发者</p>
-      </div>
-
-      <div class="contact-info">
-        <p>📧 fuxing0419@gmail.com</p>
-        <p>📱 +86 184-3948-9480</p>
-        <p>📍 Hangzhou, China</p>
-      </div>
-
-      <div class="skills">
-        <h3>Skills</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">Django</span>
-          <span class="skill-tag">LangChain</span>
-          <span class="skill-tag">LangGraph</span>
-          <span class="skill-tag">OpenAI API</span>
-          <span class="skill-tag">Machine Learning</span>
-          <span class="skill-tag">Redis</span>
-          <span class="skill-tag">MySQL</span>
-          <span class="skill-tag">MongoDB</span>
-          <span class="skill-tag">Vue</span>
-          <span class="skill-tag">Docker</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="right-panel">
-      <section>
-        <h2 class="en">About Me</h2>
-        <h2 class="zh">关于我</h2>
-        <p class="en">
-          I'm a university student majoring in Artificial Intelligence. I specialize in Python backend development, and
-          I'm passionate about building clean, scalable, and user-friendly LLM applications.
-        </p>
-        <p class="zh">
-          我是一名人工智能专业的本科生，主攻Python后端开发，热衷于构建简洁、可扩展、用户友好的大模型应用程序。
-        </p>
-      </section>
-
-      <section>
-        <h2 class="en">Internship Experience</h2>
-        <h2 class="zh">实习经历</h2>
-        <ul>
-          <li>
-            <div class="item-title en">Zhejiang Lingdi Digital Technology Co., Ltd.</div>
-            <div class="item-title zh">浙江凌迪数字科技有限公司</div>
-            <div class="item-subtitle en">LLM Application Development | Apr 2025 - Oct 2025</div>
-            <div class="item-subtitle zh">LLM应用开发 | 2025年4月 - 2025年10月</div>
-            <div class="item-desc en">
-              <strong>LLM2SQL</strong><br>
-              • Generated database query statements through natural language, lowering data query barriers. Followed OpenAI API specifications, implemented stable and fast natural language query functionality based on LangChain framework.<br>
-              • Query stability optimization: Ensured LLM outputs fixed JSON format data through normalized Prompt design; extracted and manually constructed fuzzy, precise, and range queries based on different field types, avoiding direct SQL generation to improve stability and query speed.<br>
-              • Automated testing and optimization: Designed and implemented custom Python scripts for automated unit and integration testing,By traversing multiple test cases, the system's accuracy is ensured to reach 95%.<br>
-              • Data visualization: Visualized database query results through charts and statistical indicators, improving interaction experience and decision-making efficiency.
-            </div>
-            <div class="item-desc zh">
-              <strong>LLM2SQL</strong><br>
-              • 通过自然语言生成数据库查询语句，降低数据查询门槛。遵循OpenAI API规范，基于LangChain框架实现稳定、快速的自然语言查询功能。<br>
-              • 优化查询稳定性：通过规范化Prompt设计，确保LLM输出固定格式的JSON数据；根据不同字段类型抽取并手动构建模糊、精准和范围查询，避免直接生成查询语句，从而提升稳定性和查询速度。<br>
-              • 自动化测试与优化：设计并实现自定义Python脚本，自动化执行单元测试与集成测试，通过遍历多种测试用例，确保系统准确率达到95%。<br>
-              • 数据可视化：对数据库查询结果做可视化处理，通过图表、统计指标等形式直观呈现数据分析结果，从而提升交互体验与决策效率。
-            </div>
-          </li>
-          <li>
-            <div class="item-desc en">
-              <strong>Agent Tools Development</strong><br>
-              • Participated in intelligent agent Tools development, mainly focused on information extraction and PPT generation tasks.<br>
-              • Web parsing and information extraction: Simulated browsers for web information crawling, combined with multi-threaded concurrent image acquisition, achieving average 15-second data crawling completion. Supported HTML parsing, body text extraction, table recognition and other data processing methods.<br>
-              • PDF document parsing: Converted each PDF page to images and extracted page text as descriptions, adaptable to PDFs with complex layouts and content.<br>
-              • PPT generation: Developed automated PPT generation tools, designed templates for different quantities of image-text layouts, and ultimately generated PPT files meeting requirements through LLM parameter passing.
-            </div>
-            <div class="item-desc zh">
-              <strong>Agent Tools 研发</strong><br>
-              • 参与智能体Tools的研发，主要面向信息抽取与PPT生成任务。<br>
-              • 网页解析与信息抽取：模拟浏览器进行网页信息爬取，并结合多线程并发获取图片，做到平均15秒内完成数据爬取。且支持HTML解析、正文抽取、表格识别等多种数据处理方式。<br>
-              • PDF文档解析：通过解析PDF文档，将每页转为图片并提取页面文字作为该页描述，可适配有复杂排版与内容的PDF。<br>
-              • PPT生成：开发PPT自动化生成工具，设计模板以适应不同数量的图文布局，最终通过LLM传参的方式生成符合需求的PPT文件。
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="en">Projects</h2>
-        <h2 class="zh">项目经历</h2>
-        <ul>
-          <li>
-            <div class="item-title en">DeepSearchAgent</div>
-            <div class="item-title zh">DeepSearchAgent 深度搜索智能体</div>
-            <div class="item-subtitle en">Aug 2025 - Sep 2025</div>
-            <div class="item-subtitle zh">2025年8月 - 2025年9月</div>
-            <div class="item-desc en">
-              Tech Stack: OpenAI | Multi-LLM Integration | Prompt Engineering | Tavily Search<br>
-              • Project overview: Built a framework-free AI Agent system from scratch, supporting intent recognition, multi-round search and reflection mechanisms, integrated with LLM2SQL module, capable of combining private data to automatically generate high-quality research reports. The system adopts a self-designed node-based architecture and hierarchical state management, supporting multiple LLMs (such as Qwen and OpenAI), with strong fault tolerance and scalability.<br>
-              • Architecture design: Designed six core processing nodes (structure generation, search, summary, reflection, supplementary summary, report formatting), and implemented unified interfaces through BaseNode and BaseLLM abstract base classes. Constructed hierarchical state structure including State → Paragraph → Research → Search four levels, facilitating state management and breakpoint continuation.<br>
-              • Algorithms and mechanisms: Implemented configurable multi-round reflection mechanism, capable of automatically identifying information omissions and generating supplementary search queries, iteratively optimizing research depth and report quality through repeated iterations. Recorded every round of reasoning and search history, improving agent interpretability and transparency.<br>
-              • Prompt engineering: Designed dedicated system prompts and JSONSchema constraints for each node, ensuring structured and modular output results, facilitating later maintenance and optimization.
-            </div>
-            <div class="item-desc zh">
-              技术栈：OpenAI | 多LLM集成 | Prompt Engineering | Tavily Search<br>
-              • 项目概述：从零构建无框架AI Agent系统，支持意图识别、多轮搜索与反思机制，并集成LLM2SQL模块，能结合私有数据，自动生成高质量研究报告。系统采用自主设计的节点化架构与层次化状态管理，支持多种LLM（如Qwen和OpenAI），具有较强的容错性与可扩展性。<br>
-              • 架构设计：设计了六个核心处理节点（结构生成、搜索、总结、反思、补充总结、报告格式化），并通过BaseNode与BaseLLM抽象基类实现统一接口。并构建层次化的状态结构，包含State→Paragraph→Research→Search四个层级，方便状态管理与断点续传。<br>
-              • 算法与机制：实现可配置的多轮反思机制，能够自动识别信息遗漏并生成补充搜索查询，通过反复迭代优化研究深度与报告质量。且记录每一轮推理与搜索历史，提升Agent的可解释性与透明度。<br>
-              • 提示词工程：为各个节点设计了专用的系统提示词和JSONSchema约束，确保输出结果的结构化和模块化，便于后期的维护与优化。
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section>
-        <h2 class="en">Technical Skills</h2>
-        <h2 class="zh">技术能力</h2>
-        <ul>
-          <li>
-            <div class="item-title en">LLM & Agent Development</div>
-            <div class="item-title zh">LLM与智能体开发</div>
-            <div class="item-desc en">Familiar with LangChain and LangGraph frameworks and OpenAI API specifications, skilled in Prompt Engineering</div>
-            <div class="item-desc zh">熟悉LangChain、LangGraph框架和OpenAI API规范，擅长Prompt Engineering</div>
-          </li>
-          <li>
-            <div class="item-title en">Backend Development</div>
-            <div class="item-title zh">后端开发</div>
-            <div class="item-desc en">Familiar with FastAPI/Django/Flask frameworks, experienced in RESTful API design; familiar with SSE streaming output mechanism; proficient in MySQL/MongoDB data storage</div>
-            <div class="item-desc zh">熟悉FastAPI/Django/Flask框架，具备RESTful API设计经验；熟悉SSE流式输出机制；掌握MySQL/MongoDB数据存储</div>
-          </li>
-          <li>
-            <div class="item-title en">DevOps</div>
-            <div class="item-title zh">DevOps</div>
-            <div class="item-desc en">Familiar with Docker containerized deployment and Docker Compose environment orchestration, proficient in Git version control and team collaboration workflows</div>
-            <div class="item-desc zh">熟悉Docker容器化部署与Docker Compose环境编排，掌握Git版本控制与团队协作流程</div>
-          </li>
-          <li>
-            <div class="item-title en">Certifications</div>
-            <div class="item-title zh">证书</div>
-            <div class="item-desc en">CET-6</div>
-            <div class="item-desc zh">大学英语六级</div>
-          </li>
-        </ul>
-      </section>
-    </div>
+  <div class="topbar">
+    <header class="bar">
+      <a class="brand" href="#top">Felix</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work"><span class="en">Work</span><span class="zh">项目</span></a>
+        <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
+        <a href="#toolkit"><span class="en">Toolkit</span><span class="zh">技术</span></a>
+        <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+      </nav>
+      <button class="lang" id="langToggle" type="button" aria-label="切换到中文">中文</button>
+    </header>
   </div>
-  <footer>
-    © 2026 Felix · Powered by GitHub Pages
-  </footer>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="ocean" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <h1>
+          <span class="en">Felix</span>
+          <span class="zh">付兴</span>
+        </h1>
+
+        <p class="hero-role">
+          <span class="en">AI Application Development Engineer</span>
+          <span class="zh">AI 应用开发工程师</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="en">Python backend</span>
+          <span class="zh">Python 后端</span>
+        </p>
+
+        <p class="hero-lede">
+          <span class="en">AI graduate, 2025. I build LLM applications that hold up in production — retrieval, agents,
+            and the backend underneath them.</span>
+          <span class="zh">2025 年人工智能专业本科毕业，做能真正跑起来的 LLM 应用：检索、Agent，以及它们背后的后端。</span>
+        </p>
+
+        <div class="actions">
+          <a class="btn btn-solid" href="#work"><span class="en">See the work</span><span class="zh">看项目</span></a>
+          <a class="btn btn-ghost" href="mailto:fuxing0419@gmail.com"><span class="en">Get in touch</span><span
+              class="zh">联系我</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="stage">
+      <!-- 01 work -->
+      <section class="section reveal" id="work">
+        <h2><span class="en">Work</span><span class="zh">项目</span></h2>
+
+        <article class="feature">
+          <div>
+            <h3>DeepSearchAgent</h3>
+            <span class="when">2025.08 — 2025.09 · <span class="en">personal project</span><span
+                class="zh">个人项目</span></span>
+
+            <svg class="diagram" viewBox="0 0 248 178" role="img"
+              aria-label="节点链路：State、Paragraph、Research、Search；Search 之后回到 Research 再检索">
+              <line x1="17" y1="26" x2="17" y2="152" stroke="#cbd5e1" stroke-width="1" />
+              <g fill="#94a3b8">
+                <circle cx="17" cy="26" r="3" />
+                <circle cx="17" cy="68" r="3" />
+                <circle cx="17" cy="152" r="3" />
+              </g>
+              <circle cx="17" cy="110" r="5" fill="none" stroke="#ea580c" stroke-width="1.2" />
+              <g font-family="Space Grotesk, sans-serif" font-size="12.5" fill="#0f172a">
+                <text x="34" y="30">State</text>
+                <text x="34" y="72">Paragraph</text>
+                <text x="34" y="114">Research</text>
+                <text x="34" y="156">Search</text>
+              </g>
+              <g font-family="Space Grotesk, sans-serif" font-size="10.5" fill="#94a3b8">
+                <text x="82" y="30">session</text>
+                <text x="112" y="72">outline</text>
+                <text x="104" y="114">rounds</text>
+                <text x="86" y="156">queries</text>
+              </g>
+              <path d="M17 152 C 78 152, 78 110, 20 110" fill="none" stroke="#cbd5e1" stroke-width="1"
+                stroke-dasharray="3 4" marker-end="url(#loopArrow)" />
+              <defs>
+                <marker id="loopArrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7"
+                  orient="auto">
+                  <path d="M8 4 L0 0.6 L0 7.4 Z" fill="#cbd5e1" />
+                </marker>
+              </defs>
+              <text x="92" y="138" font-family="Space Grotesk, sans-serif" font-size="10.5" fill="#94a3b8"
+                class="en">reflect</text>
+              <text x="92" y="138" font-family="Space Grotesk, sans-serif" font-size="10.5" fill="#94a3b8"
+                class="zh">反思</text>
+            </svg>
+
+            <p class="diagram-note">
+              <span class="en">When a search comes back thin, the agent goes back to Research and runs another
+                round.</span>
+              <span class="zh">检索结果不够时，Agent 回到 Research 再补一轮。</span>
+            </p>
+
+            <div class="stack">
+              <i>OpenAI API</i><i>Qwen</i><i>Tavily</i><i>JSON Schema</i>
+            </div>
+          </div>
+
+          <div class="feature-body">
+            <p>
+              <span class="en">A framework-free research agent: it plans a report, searches, notices what it missed,
+                and searches again — then writes the report with your private data in the loop.</span>
+              <span class="zh">一个不用现成框架搭出来的研究型 Agent：先拆报告结构，再检索，自己判断漏了什么、补搜一轮，最后结合私有数据把报告写出来。</span>
+            </p>
+            <ul class="points">
+              <li>
+                <span class="en">Six processing nodes behind two base classes (<em>BaseNode</em>, <em>BaseLLM</em>), so
+                  swapping an LLM is a config change.</span>
+                <span class="zh">六个处理节点、两个基类（<em>BaseNode</em>、<em>BaseLLM</em>），换模型只改配置。</span>
+              </li>
+              <li>
+                <span class="en">Hierarchical state — State → Paragraph → Research → Search — which also gives
+                  breakpoint recovery for long runs.</span>
+                <span class="zh">分层状态 State → Paragraph → Research → Search，顺带解决了长任务的断点续传。</span>
+              </li>
+              <li>
+                <span class="en">Multi-round reflection writes down every query and conclusion, so a bad answer can be
+                  traced instead of guessed at.</span>
+                <span class="zh">多轮反思会记录每一轮查询与结论，答案不好时能追溯，而不是靠猜。</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="quiet">
+          <h3>LLM2SQL</h3>
+          <dl>
+            <div class="row">
+              <dt><span class="en">Context</span><span class="zh">背景</span></dt>
+              <dd>
+                <span class="en">Zhejiang Lingdi Digital Technology · LLM application development, 2025</span>
+                <span class="zh">浙江凌迪数字科技 · LLM 应用开发，2025</span>
+              </dd>
+            </div>
+            <div class="row">
+              <dt><span class="en">What it does</span><span class="zh">做了什么</span></dt>
+              <dd>
+                <span class="en">Turns a plain-language question into a database query, and puts the answer on a chart.
+                  Test coverage pushed accuracy to 95%.</span>
+                <span class="zh">把一句话问题变成数据库查询，再把结果画成图表；用自动化测试把准确率压到 95%。</span>
+              </dd>
+            </div>
+            <div class="row">
+              <dt><span class="en">The interesting part</span><span class="zh">关键取舍</span></dt>
+              <dd>
+                <span class="en">The model never writes SQL. It returns fixed JSON, and the query is assembled per field
+                  type — fuzzy, exact or range. Slower to design, far more stable in practice.</span>
+                <span class="zh">不让模型直接写 SQL：模型只输出固定 JSON，再按字段类型拼成模糊、精确或范围查询。设计成本更高，但线上稳定得多。</span>
+              </dd>
+            </div>
+            <div class="row">
+              <dt><span class="en">Stack</span><span class="zh">技术</span></dt>
+              <dd>Python · LangChain · OpenAI API · MySQL · MongoDB</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 02 experience -->
+      <section class="section split reveal" id="experience">
+        <h2><span class="en">Experience</span><span class="zh">经历</span></h2>
+
+        <div class="job">
+          <div>
+            <h3>
+              <span class="en">Zhejiang Lingdi Digital Technology</span>
+              <span class="zh">浙江凌迪数字科技有限公司</span>
+            </h3>
+            <p class="role">
+              <span class="en">LLM application development · intern</span>
+              <span class="zh">LLM 应用开发 · 实习</span>
+            </p>
+          </div>
+          <p class="when">2025.04 — 2025.10</p>
+
+          <ul class="points">
+            <li>
+              <span class="en">Shipped LLM2SQL end to end — prompt design, query assembly, evaluation.</span>
+              <span class="zh">独立完成 LLM2SQL 全链路：提示词设计、查询拼装、效果评估。</span>
+            </li>
+            <li>
+              <span class="en">Built the agent's web tool: a headless browser crawler with concurrent image fetching,
+                averaging 15 seconds per page, plus HTML, body-text and table extraction.</span>
+              <span class="zh">做了 Agent 的网页工具：无头浏览器抓取 + 图片并发下载，平均 15 秒抓完一页，支持 HTML 解析、正文抽取与表格识别。</span>
+            </li>
+            <li>
+              <span class="en">PDF ingestion: page-by-page rasterisation with per-page text as the description, so
+                messy layouts survive.</span>
+              <span class="zh">PDF 解析：逐页转图、以该页文字作为描述，复杂排版的文档也能处理。</span>
+            </li>
+            <li>
+              <span class="en">PPT generation tool driven by LLM parameters, with templates for different image-text
+                counts.</span>
+              <span class="zh">PPT 自动生成工具：按图文数量准备多套模板，由 LLM 传参调用。</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03 toolkit -->
+      <section class="section split reveal" id="toolkit">
+        <h2><span class="en">Toolkit</span><span class="zh">技术</span></h2>
+
+        <dl class="rows">
+          <div class="row">
+            <dt><span class="en">LLM &amp; agents</span><span class="zh">LLM 与 Agent</span></dt>
+            <dd>LangChain · LangGraph · OpenAI API · Prompt engineering · Multi-LLM orchestration</dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Backend</span><span class="zh">后端</span></dt>
+            <dd>Python · FastAPI · Django · Flask · RESTful API · SSE streaming</dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Data</span><span class="zh">数据</span></dt>
+            <dd>MySQL · MongoDB · Redis</dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Engineering</span><span class="zh">工程</span></dt>
+            <dd>Docker · Docker Compose · Git · Vue</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 04 education -->
+      <section class="section split reveal" id="education">
+        <h2><span class="en">Education</span><span class="zh">教育</span></h2>
+
+        <dl class="rows">
+          <div class="row">
+            <dt><span class="en">Degree</span><span class="zh">学历</span></dt>
+            <dd>
+              <span class="en">B.Eng. in Artificial Intelligence, graduated 2025</span>
+              <span class="zh">人工智能专业 · 本科 · 2025 年毕业</span>
+            </dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Certificate</span><span class="zh">证书</span></dt>
+            <dd>CET-6</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 05 contact -->
+      <section class="section reveal" id="contact">
+        <div class="contact">
+          <div>
+            <h2>
+              <span class="en">Say hello</span>
+              <span class="zh">聊聊</span>
+            </h2>
+            <p>
+              <span class="en">Hiring for AI engineering, or want a second pair of eyes on an LLM feature? Email is
+                fastest — I usually reply within a day.</span>
+              <span class="zh">在招 AI 工程方向的同学，或者想找人一起看看 LLM 功能的实现？邮件最快，一般一天内回。</span>
+            </p>
+          </div>
+
+          <div class="cta-card">
+            <a class="mail" href="mailto:fuxing0419@gmail.com">fuxing0419@gmail.com</a>
+            <div class="alt">
+              <a href="tel:+8618439489480">+86 184-3948-9480</a>
+              <a href="https://github.com/fuxingg" target="_blank" rel="noopener">github.com/fuxingg</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>
+          <span class="en">© 2026 Felix · Guangdong, China</span>
+          <span class="zh">© 2026 付兴 · 广东</span>
+        </span>
+        <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span></a>
+      </footer>
+    </div>
+  </main>
 
   <script>
-    function toggleLanguage() {
-      const html = document.documentElement;
-      const currentLang = html.getAttribute('data-lang');
-      const newLang = currentLang === 'en' ? 'zh' : 'en';
-      html.setAttribute('data-lang', newLang);
+    /* ------------------------------------------------------------------
+       language, reveal, nav, progress
+    ------------------------------------------------------------------ */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('langToggle');
 
-      const btn = document.querySelector('.lang-toggle');
-      btn.textContent = newLang === 'en' ? '中文' : 'English';
+      function apply(lang) {
+        root.setAttribute('data-lang', lang);
+        root.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+        btn.textContent = lang === 'zh' ? 'English' : '中文';
+        btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+      }
 
-      localStorage.setItem('preferredLang', newLang);
-    }
+      var saved = null;
+      try { saved = localStorage.getItem('preferredLang'); } catch (e) { }
+      var lang = saved || ((navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+      apply(lang);
 
-    document.addEventListener('DOMContentLoaded', function() {
-      const savedLang = localStorage.getItem('preferredLang') || 'en';
-      document.documentElement.setAttribute('data-lang', savedLang);
-      document.querySelector('.lang-toggle').textContent = savedLang === 'en' ? '中文' : 'English';
-    });
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+        apply(next);
+        try { localStorage.setItem('preferredLang', next); } catch (e) { }
+      });
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        Array.prototype.forEach.call(items, function (el) { el.classList.add('in'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              io.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+        Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+      }
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var bar = document.getElementById('progressBar');
+
+      function sync() {
+        if (targets.length) {
+          var best = null, bestDist = Infinity;
+          targets.forEach(function (t) {
+            var d = Math.abs(t.getBoundingClientRect().top - 120);
+            if (d < bestDist) { bestDist = d; best = t; }
+          });
+          if (best) {
+            links.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === '#' + best.id);
+            });
+          }
+        }
+        if (bar) {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (max > 0 ? Math.min(1, window.pageYOffset / max) * 100 : 0).toFixed(2) + '%';
+        }
+      }
+
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { sync(); ticking = false; });
+      }, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+
+      var barEl = document.querySelector('.bar');
+      function syncBar() {
+        if (barEl) barEl.classList.toggle('is-scrolled', window.scrollY > 24);
+      }
+      window.addEventListener('scroll', syncBar, { passive: true });
+      syncBar();
+    })();
+
+    /* ------------------------------------------------------------------
+       the ocean — character fish + whales, hero background
+    ------------------------------------------------------------------ */
   </script>
+  <!--
+    Hero background ocean: bundled from character-ocean (https://github.com/jiezi1234/character-ocean),
+    whose simulation core derives from ascii-sharks (https://github.com/stackedlol/ascii-sharks).
+    Credited here and in README.md. Build output only, no modification of the visual algorithm.
+  -->
+  <script src="./ocean.js?v=11" defer></script>
 </body>
 
 </html>
