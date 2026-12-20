@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1010" width="900" height="1010" role="img" aria-label="2021 至 2026 年 AI 发展时间线">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 600 34px "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .sub { font: 400 17px "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #64748b; }
+      .axis { stroke: #cbd5e1; stroke-width: 2; }
+      .year { font: 600 27px "Archivo", sans-serif; fill: #0f172a; }
+      .tag { font: 500 13px "Archivo", "PingFang SC", sans-serif; fill: #c2410c; letter-spacing: .1em; }
+      .h { font: 600 21px "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .body { font: 400 17px "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .note { font: 400 15px "Space Grotesk", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #94a3b8; }
+      .card { fill: #ffffff; stroke: #e2e8f0; stroke-width: 2; }
+      .card-hi { fill: #fff7ed; stroke: #fdba74; stroke-width: 2; }
+      .dot { fill: #ffffff; stroke: #ea580c; stroke-width: 3.5; }
+      .dot-hi { fill: #ea580c; stroke: #ffffff; stroke-width: 3.5; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="900" height="1010"/>
+
+  <text class="title" x="46" y="66">AI 的五年：2021 — 2026</text>
+  <text class="sub" x="46" y="100">从「补全一段代码」到「替你跑完一个闭环」</text>
+
+  <line class="axis" x1="110" y1="146" x2="110" y2="900"/>
+
+  <!-- 2021 -->
+  <circle class="dot" cx="110" cy="186" r="8"/>
+  <text class="year" x="88" y="195" text-anchor="end">2021</text>
+  <rect class="card" x="150" y="136" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="166">起 点</text>
+  <text class="h" x="176" y="196">Copilot 技术预览</text>
+  <text class="body" x="176" y="222">AI 第一次进入写代码的流程，从补全插件变成上下文预测</text>
+
+  <!-- 2022 -->
+  <circle class="dot" cx="110" cy="316" r="8"/>
+  <text class="year" x="88" y="325" text-anchor="end">2022</text>
+  <rect class="card" x="150" y="266" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="296">出 圈</text>
+  <text class="h" x="176" y="326">ChatGPT 发布</text>
+  <text class="body" x="176" y="352">5 天 100 万用户，2 个月 1 亿；Stable Diffusion 开源跟进</text>
+
+  <!-- 2023 -->
+  <circle class="dot" cx="110" cy="446" r="8"/>
+  <text class="year" x="88" y="455" text-anchor="end">2023</text>
+  <rect class="card" x="150" y="396" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="426">竞 赛</text>
+  <text class="h" x="176" y="456">GPT-4 与百模大战</text>
+  <text class="body" x="176" y="482">微软、谷歌、Meta、百度、阿里、腾讯全部入场，开源阵营并行推进</text>
+
+  <!-- 2024 -->
+  <circle class="dot" cx="110" cy="576" r="8"/>
+  <text class="year" x="88" y="585" text-anchor="end">2024</text>
+  <rect class="card" x="150" y="526" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="556">多 模 态</text>
+  <text class="h" x="176" y="586">GPT-4o 与推理模型</text>
+  <text class="body" x="176" y="612">能看、能听、能说；算力从训练阶段挪到推理阶段「多想一会儿」</text>
+
+  <!-- 2025 -->
+  <circle class="dot-hi" cx="110" cy="706" r="8"/>
+  <text class="year" x="88" y="715" text-anchor="end">2025</text>
+  <rect class="card-hi" x="150" y="656" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="686">转 折</text>
+  <text class="h" x="176" y="716">DeepSeek-R1 与 Agent 元年</text>
+  <text class="body" x="176" y="742">低成本 + 高性能 + 开源同时成立；Agent 开始接管真实任务</text>
+
+  <!-- 2026 -->
+  <circle class="dot-hi" cx="110" cy="836" r="8"/>
+  <text class="year" x="88" y="845" text-anchor="end">2026</text>
+  <rect class="card-hi" x="150" y="786" width="704" height="100" rx="14"/>
+  <text class="tag" x="176" y="816">以 周 计</text>
+  <text class="h" x="176" y="846">前沿模型轮转，护栏与反弹</text>
+  <text class="body" x="176" y="872">两个月三次榜首更替；限制与反制同时出现，许可证被武器化</text>
+
+  <text class="note" x="46" y="940">能力重心：预测代码 → 对话生成 → 推理与多模态 → 执行任务并闭环交付</text>
+  <text class="note" x="46" y="966">人的角色：写代码 → 写提示词 → 组织上下文 → 定义规则、验证结果</text>
+  <text class="note" x="46" y="992">数据点：ChatGPT 5 天 100 万用户；DeepSeek-R1 据报道训练成本不足 600 万美元。</text>
+</svg>

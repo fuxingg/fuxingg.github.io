@@ -1,5 +1,14 @@
 [
   {
+    "slug": "ai-five-years-2021-2026",
+    "chapter": "agent-engineering",
+    "title": "AI 的五年：从 Copilot 到 MITNC",
+    "date": "2026-12-20",
+    "minutes": 12,
+    "tags": ["Agent", "行业观察", "开源", "Anthropic"],
+    "summary": "把 2021—2026 的模型演进摆成一条时间线，再记下这一周发生的事：限制预训练研究、MITNC 许可证、817 个仓库响应，以及一个入职一年几乎没手写过代码的程序员的真实处境。"
+  },
+  {
     "slug": "harness-engineering",
     "chapter": "agent-engineering",
     "title": "Harness Engineering 是什么：从提示词、上下文到包裹大模型的工程外壳",
