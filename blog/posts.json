@@ -1,5 +1,14 @@
 [
   {
+    "slug": "harness-engineering",
+    "chapter": "agent-engineering",
+    "title": "Harness Engineering 是什么：从提示词、上下文到包裹大模型的工程外壳",
+    "date": "2026-12-20",
+    "minutes": 13,
+    "tags": ["Agent", "Harness", "提示词工程", "上下文工程", "OpenAI"],
+    "summary": "串联提示词工程、上下文工程与驾驭工程，结合 OpenAI Codex 五个月从零写出约百万行代码的内部实验，拆解 Agent = 模型 + 工程外壳，以及记忆层、执行层、反馈层、编排层如何落地。"
+  },
+  {
     "slug": "minimax-code-token-efficiency",
     "chapter": "agent-engineering",
     "title": "MiniMax Code：把 Agent Harness 的效率量化成三层目标",
