@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="付兴 (Felix) 的技术博客 — Agent、RAG、记忆架构与 Python 工程实践。" />
   <title>博客 · Felix</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea580c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -484,7 +485,25 @@
       margin: 2.4em 0;
     }
 
-    .prose img { max-width: 100%; border-radius: 14px; }
+    .prose img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 26px auto;
+      padding: clamp(10px, 2vw, 18px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 720px) {
+      .prose img {
+        margin: 20px -4px;
+        padding: 8px;
+        border-radius: 14px;
+      }
+    }
 
     /* TOC */
     .toc {
@@ -587,7 +606,6 @@
         <p class="lede">
           两个章节：<strong>Personal Agent</strong> 记录长期在线、主动行动的个人智能体架构；
           <strong>Agent 工程笔记</strong> 记录检索、记忆、工具调用与 Python 后端的落地实践。
-          文章以 Markdown 维护，在浏览器端渲染，后续可平滑迁移到 VitePress 一类的静态生成器。
         </p>
       </div>
       <div class="filters" id="filters" role="tablist" aria-label="按标签筛选"></div>
@@ -804,6 +822,17 @@
         var clean = DOMPurify.sanitize(rawHtml, { ADD_ATTR: ['target', 'rel'] });
         var root = $('content');
         root.innerHTML = clean;
+
+        root.querySelectorAll('img').forEach(function (img) {
+          var src = img.getAttribute('src') || '';
+          if (!src || /^(https?:|data:|mailto:|\/|#)/.test(src)) return;
+          var normalized = src.replace(/^(?:\.\.\/)+/, '').replace(/^\.\//, '');
+          if (normalized.indexOf('images/') !== 0 && normalized.indexOf('posts/') !== 0) {
+            normalized = 'images/' + normalized;
+          }
+          img.setAttribute('src', normalized);
+          img.setAttribute('loading', 'lazy');
+        });
 
         root.querySelectorAll('a[href^="http"]').forEach(function (a) {
           a.setAttribute('target', '_blank');

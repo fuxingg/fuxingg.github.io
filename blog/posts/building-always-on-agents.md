@@ -6,14 +6,7 @@
 
 ## 先记住这张全景图
 
-```text
-什么唤醒 run          一次 run 依赖什么              run 结束后
-Timers ──到期──► Event Inbox ──► Run（在 Session 中）──► Outbox ──► 用户
-                     ▲              │  ▲                    │
-                     │              ▼  │                    │
-                  用户回复等事件    Memory  Permissions      延迟调用/审批
-                     └──────────── 结果再作为事件回到 Inbox ──┘
-```
+![Always-on Agent 的事件驱动循环与五个核心原语](images/always-on-agent-loop.svg)
 
 - 每个 run 都由 inbox 中的一个事件启动（用户消息、webhook、定时触发等）。
 - 需要延续上下文的事件（如用户回复）**恢复已有 session**；其他事件开启新 session。

@@ -47,18 +47,7 @@ Efficiency = 交付的有效工作（accepted work） / 稀缺资源成本（sca
 
 围绕“人”，效率被拆成递进的三层：
 
-```text
-1. Token Efficiency      替人类省算力账单
-   Prefix Freeze · Tool Search · PTC · CU/Batching
-            │ 更瘦的上下文 → 更长的自主运行
-            ▼
-2. Attention Efficiency  替人类省盯屏与切换
-   Coordinator · Non-blocking · Self-check
-            │ 释放注意力 → 把流程打包复用
-            ▼
-3. Leverage Efficiency   替人类攒复利
-   Skills · Plugins · Mini Apps · Shared Context
-```
+![MiniMax Code 的 Token、Attention、Leverage 三层效率框架](images/minimax-three-layer-efficiency.svg)
 
 ### 1. Token Efficiency：拆掉重复付费
 

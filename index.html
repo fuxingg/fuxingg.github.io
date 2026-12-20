@@ -5,7 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="付兴 (Felix) — AI 应用开发工程师，专注 LLM 应用与 Python 后端。" />
-  <title>付兴 / Felix — AI 应用开发工程师</title>
+  <title>Felix - AI应用开发工程师</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ea580c'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='36' font-weight='700' fill='white'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -753,14 +754,6 @@
       align-items: center;
     }
 
-    @media (max-width: 780px) {
-      .contact {
-        grid-template-columns: 1fr;
-        gap: 26px;
-        align-items: start;
-      }
-    }
-
     .contact h2 {
       margin-bottom: 14px;
     }
@@ -776,12 +769,6 @@
       min-width: 0;
       justify-self: end;
       padding-top: 0;
-    }
-
-    @media (max-width: 780px) {
-      .cta-card {
-        gap: 10px;
-      }
     }
 
     .cta-card a.mail {
@@ -815,6 +802,35 @@
 
     .cta-card .alt a:hover {
       color: var(--accent-deep);
+    }
+
+    @media (max-width: 780px) {
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .contact p {
+        max-width: none;
+      }
+
+      .cta-card {
+        width: 100%;
+        justify-self: stretch;
+        gap: 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      .cta-card a.mail {
+        font-size: 1.08rem;
+      }
+
+      .cta-card .alt {
+        gap: 9px;
+        font-size: .92rem;
+      }
     }
 
     /* footer ------------------------------------------------------- */
@@ -942,8 +958,8 @@
           <span class="en">AI Application Development Engineer</span>
           <span class="zh">AI 应用开发工程师</span>
           <span class="dot" aria-hidden="true"></span>
-          <span class="en">Python backend</span>
-          <span class="zh">Python 后端</span>
+          <span class="en">Agent Harness · Python backend</span>
+          <span class="zh">Harness 二次开发 · Python 后端</span>
         </p>
 
         <p class="hero-lede">
@@ -954,7 +970,7 @@
 
         <div class="actions">
           <a class="btn btn-solid" href="#work"><span class="en">See the work</span><span class="zh">看项目</span></a>
-          <a class="btn btn-ghost" href="mailto:fuxing0419@gmail.com"><span class="en">Get in touch</span><span
+          <a class="btn btn-ghost" href="#contact"><span class="en">Get in touch</span><span
               class="zh">联系我</span></a>
         </div>
 
@@ -1125,20 +1141,42 @@
 
         <dl class="rows">
           <div class="row">
-            <dt><span class="en">LLM &amp; agents</span><span class="zh">LLM 与 Agent</span></dt>
-            <dd>LangChain · LangGraph · OpenAI API · Prompt engineering · Multi-LLM orchestration</dd>
+            <dt><span class="en">Agent harness</span><span class="zh">Agent 框架与扩展</span></dt>
+            <dd>
+              <span class="en">OpenCode and similar production harnesses · Custom agents · Plugins &amp; Skills · MCP
+                servers · Slash commands · Permissions, approvals and sandbox workflows</span>
+              <span class="zh">OpenCode 等成熟 Agent Harness · 自定义 Agent · 插件与 Skills · MCP Server · 自定义命令 · 权限、审批与沙箱流程</span>
+            </dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Enterprise integration</span><span class="zh">企业级集成</span></dt>
+            <dd>
+              <span class="en">Model/provider integration · Session &amp; context management · Tool calling · SSE streaming ·
+                Permission and approval flows · Internal API integration</span>
+              <span class="zh">模型供应商接入 · 会话和上下文管理 · 工具调用 · SSE 流式输出 · 权限审批流程 · 内部 API 集成</span>
+            </dd>
+          </div>
+          <div class="row">
+            <dt><span class="en">Custom AI flows</span><span class="zh">定制 AI 流程</span></dt>
+            <dd>
+              <span class="en">RAG · Agent memory · Prompt design · LangChain/LangGraph when an explicit state machine
+                or custom orchestration is needed</span>
+              <span class="zh">RAG · Agent 记忆 · Prompt 设计；需要显式状态机或深度编排时使用 LangChain / LangGraph，而非默认从零搭建</span>
+            </dd>
           </div>
           <div class="row">
             <dt><span class="en">Backend</span><span class="zh">后端</span></dt>
-            <dd>Python · FastAPI · Django · Flask · RESTful API · SSE streaming</dd>
+            <dd>
+              <span class="en">Python · FastAPI · Django · Flask · RESTful API · SSE / streaming responses</span>
+              <span class="zh">Python · FastAPI · Django · Flask · RESTful API · SSE / 流式响应</span>
+            </dd>
           </div>
           <div class="row">
-            <dt><span class="en">Data</span><span class="zh">数据</span></dt>
-            <dd>MySQL · MongoDB · Redis</dd>
-          </div>
-          <div class="row">
-            <dt><span class="en">Engineering</span><span class="zh">工程</span></dt>
-            <dd>Docker · Docker Compose · Git · Vue</dd>
+            <dt><span class="en">Data &amp; delivery</span><span class="zh">数据与交付</span></dt>
+            <dd>
+              <span class="en">MySQL · MongoDB · Redis · Docker · Docker Compose · Git · Vue</span>
+              <span class="zh">MySQL · MongoDB · Redis · Docker · Docker Compose · Git · Vue</span>
+            </dd>
           </div>
         </dl>
       </section>
@@ -1241,7 +1279,10 @@
       }
 
       var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var targets = links.map(function (a) {
+        var href = a.getAttribute('href');
+        return href && href.charAt(0) === '#' ? document.querySelector(href) : null;
+      }).filter(Boolean);
       var bar = document.getElementById('progressBar');
 
       function sync() {
@@ -1271,6 +1312,24 @@
       }, { passive: true });
       window.addEventListener('resize', sync);
       sync();
+
+      Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (anchor) {
+        anchor.addEventListener('click', function (event) {
+          var hash = anchor.getAttribute('href');
+          if (!hash || hash === '#') return;
+          var target = document.getElementById(hash.slice(1));
+          if (!target) return;
+
+          event.preventDefault();
+          target.scrollIntoView({
+            behavior: reduce ? 'auto' : 'smooth',
+            block: 'start'
+          });
+          if (window.history && window.history.pushState) {
+            window.history.pushState(null, '', hash);
+          }
+        });
+      });
 
       var barEl = document.querySelector('.bar');
       function syncBar() {

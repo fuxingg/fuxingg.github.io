@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">MiniMax Code 的三层 Agent 效率框架</title>
+  <desc id="desc">效率等于有效交付除以稀缺成本，并在质量不退化、失败任务也计入成本的约束下，分为 Token、Attention 和 Leverage 三层。</desc>
+  <defs>
+    <marker id="mmArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" rx="24" fill="#ffffff"/>
+  <text x="40" y="50" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#0f172a">Agent Harness 效率：三层成本一起优化</text>
+  <text x="40" y="78" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">不是单纯少调用模型，而是同时减少算力、人的注意力和重复建设。</text>
+
+  <g font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="102" width="560" height="54" rx="16" fill="#0f172a"/>
+    <text x="62" y="136" font-size="17" font-weight="700" fill="#ffffff">Efficiency = 交付的有效工作 / 付出的稀缺成本</text>
+
+    <rect x="628" y="102" width="292" height="54" rx="16" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="774" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">质量门槛</text>
+    <text x="774" y="144" text-anchor="middle" font-size="12" fill="#9a3412">失败任务仍计成本，不能靠弃题刷低消耗</text>
+
+    <!-- cards -->
+    <rect x="40" y="190" width="280" height="270" rx="20" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="40" y="190" width="280" height="6" rx="3" fill="#ea580c"/>
+    <text x="62" y="232" font-size="20" font-weight="700" fill="#0f172a">Token Efficiency</text>
+    <text x="62" y="256" font-size="13" fill="#64748b">拆掉每轮重复支付的上下文税</text>
+    <text x="62" y="292" font-size="14" fill="#334155">· Prefix / Window Freeze 缓存</text>
+    <text x="62" y="320" font-size="14" fill="#334155">· Compact History 压缩输出</text>
+    <text x="62" y="348" font-size="14" fill="#334155">· Tool Search 按需加载工具</text>
+    <text x="62" y="376" font-size="14" fill="#334155">· PTC / Batching 批量执行</text>
+    <rect x="62" y="408" width="236" height="34" rx="17" fill="#fff7ed"/>
+    <text x="180" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">报告口径：单任务 token −57.1%</text>
+
+    <line x1="326" y1="325" x2="338" y2="325" stroke="#ea580c" stroke-width="2.4" marker-end="url(#mmArrow)"/>
+
+    <rect x="340" y="190" width="280" height="270" rx="20" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="340" y="190" width="280" height="6" rx="3" fill="#ea580c"/>
+    <text x="362" y="232" font-size="20" font-weight="700" fill="#0f172a">Attention Efficiency</text>
+    <text x="362" y="256" font-size="13" fill="#64748b">减少盯屏、复制报错和频繁接管</text>
+    <text x="362" y="292" font-size="14" fill="#334155">· Coordinator + Worker 分工</text>
+    <text x="362" y="320" font-size="14" fill="#334155">· Non-blocking 后台执行</text>
+    <text x="362" y="348" font-size="14" fill="#334155">· Self-check 内部验证闭环</text>
+    <text x="362" y="376" font-size="14" fill="#334155">· 只在关键决策点请求人工</text>
+    <rect x="362" y="408" width="236" height="34" rx="17" fill="#fff7ed"/>
+    <text x="480" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">可拆分任务：强协调 + 廉执行</text>
+
+    <line x1="626" y1="325" x2="638" y2="325" stroke="#ea580c" stroke-width="2.4" marker-end="url(#mmArrow)"/>
+
+    <rect x="640" y="190" width="280" height="270" rx="20" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="640" y="190" width="280" height="6" rx="3" fill="#ea580c"/>
+    <text x="662" y="232" font-size="20" font-weight="700" fill="#0f172a">Leverage Efficiency</text>
+    <text x="662" y="256" font-size="13" fill="#64748b">让一次跑通变成可复用资产</text>
+    <text x="662" y="292" font-size="14" fill="#334155">· Skills 沉淀操作流程</text>
+    <text x="662" y="320" font-size="14" fill="#334155">· Plugins / Mini Apps 封装能力</text>
+    <text x="662" y="348" font-size="14" fill="#334155">· Shared Context 共享背景</text>
+    <text x="662" y="376" font-size="14" fill="#334155">· 懒加载降低封装新工具成本</text>
+    <rect x="662" y="408" width="236" height="34" rx="17" fill="#fff7ed"/>
+    <text x="780" y="430" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">收益随复用次数形成复利</text>
+
+    <!-- bottom evidence -->
+    <rect x="40" y="492" width="880" height="82" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="62" y="522" font-size="14" font-weight="700" fill="#0f172a">报告给出的典型交互压缩</text>
+    <text x="62" y="548" font-size="14" fill="#475569">Browser：132 → 26 requests，15.9M → 1.43M tokens</text>
+    <text x="470" y="548" font-size="14" fill="#475569">Desktop：439 → 79 requests，129.7M → 16.9M tokens</text>
+    <text x="62" y="568" font-size="12" fill="#64748b">数字来自 MiniMax 官方报告与统一自动判分口径，落地时应在自己的任务集上重新做受控对照。</text>
+  </g>
+</svg>

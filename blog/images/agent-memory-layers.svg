@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-labelledby="title desc">
+  <title id="title">Agent 记忆分层与 Dreaming 整理流程</title>
+  <desc id="desc">记忆从会话记录、记忆笔记、wiki 表示到注入上下文逐层精炼，Dreaming 在会话间完成纠错、合并、建链和提升。</desc>
+  <defs>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowSlate" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="580" rx="24" fill="#ffffff"/>
+  <text x="40" y="50" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#0f172a">记忆不是一个大向量库，而是分层精炼系统</text>
+  <text x="40" y="78" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" fill="#64748b">越往上越短、越稳定、每次会话越容易被加载；越往下越原始、越可追溯。</text>
+
+  <!-- Left stack -->
+  <g font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="40" y="112" width="530" height="82" rx="16" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="62" y="145" font-size="18" font-weight="700" fill="#9a3412">Injected context</text>
+    <text x="62" y="171" font-size="14" fill="#7c2d12">每次新会话自动加载：少量铁律、索引和当前目标</text>
+
+    <rect x="40" y="212" width="530" height="82" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="62" y="245" font-size="18" font-weight="700" fill="#0f172a">Memory representations</text>
+    <text x="62" y="271" font-size="14" fill="#64748b">互相链接的 wiki / 主题页 / 项目地图，服务跨文档综合</text>
+
+    <rect x="40" y="312" width="530" height="82" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="62" y="345" font-size="18" font-weight="700" fill="#0f172a">Memory notes</text>
+    <text x="62" y="371" font-size="14" fill="#64748b">会话中写入的规则、决策、偏好与未验证假设</text>
+
+    <rect x="40" y="412" width="530" height="82" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="62" y="445" font-size="18" font-weight="700" fill="#0f172a">Transcripts</text>
+    <text x="62" y="471" font-size="14" fill="#64748b">完整事件日志：最原始的事实底座，可搜索、可回放</text>
+
+    <line x1="305" y1="404" x2="305" y2="396" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <line x1="305" y1="304" x2="305" y2="296" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <line x1="305" y1="204" x2="305" y2="196" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+    <text x="322" y="306" font-size="13" fill="#c2410c">提炼 / 压缩 / 建索引</text>
+
+    <path d="M72 112 C72 96, 92 94, 112 94 L498 94" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 6" marker-end="url(#arrowSlate)"/>
+    <text x="170" y="88" font-size="13" fill="#64748b">关键结论被提升到自动注入层</text>
+  </g>
+
+  <!-- Dreaming panel -->
+  <g font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="620" y="112" width="300" height="382" rx="20" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="644" y="148" font-size="20" font-weight="700" fill="#0f172a">Dreaming</text>
+    <text x="644" y="172" font-size="13" fill="#64748b">会话空闲时的离线整理循环</text>
+
+    <rect x="644" y="198" width="252" height="52" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="664" y="230" font-size="14" font-weight="600" fill="#334155">1. 重读原始 transcript</text>
+
+    <line x1="770" y1="250" x2="770" y2="266" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <rect x="644" y="268" width="252" height="52" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="664" y="300" font-size="14" font-weight="600" fill="#334155">2. 纠错并标注证据状态</text>
+
+    <line x1="770" y1="320" x2="770" y2="336" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <rect x="644" y="338" width="252" height="52" rx="13" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="664" y="370" font-size="14" font-weight="600" fill="#334155">3. 合并笔记、修补 wiki 链接</text>
+
+    <line x1="770" y1="390" x2="770" y2="406" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+
+    <rect x="644" y="408" width="252" height="52" rx="13" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="664" y="440" font-size="14" font-weight="700" fill="#9a3412">4. 提升高置信规则与索引</text>
+
+    <path d="M620 434 C585 434, 585 170, 620 170" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 6" marker-end="url(#arrowSlate)"/>
+  </g>
+
+  <text x="40" y="535" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">原则：能从当前工具或界面重新查到的状态不必长期记忆；记忆重点是策略、决策、证据、失败教训与跨会话目标。</text>
+</svg>
