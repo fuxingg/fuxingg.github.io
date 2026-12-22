@@ -1,5 +1,14 @@
 [
   {
+    "slug": "elad-gil-ai-10x-2027",
+    "chapter": "agent-engineering",
+    "title": "AI 10X in 2027：三个真判断，和一个没写进正文的前提",
+    "date": "2026-12-23",
+    "minutes": 11,
+    "tags": ["行业观察", "Agent", "RSI"],
+    "summary": "先看原文怎么定调——副标题写着“many probably wrong”。再拆它真正有结构的三处：两道鸿沟、三档人、弱 RSI 与 S 曲线叠加。最后补上一句国内转述几乎都没提的前提：文中点名的公司，大多是作者自己的持仓。"
+  },
+  {
     "slug": "meituan-aide-data-agent",
     "chapter": "agent-engineering",
     "title": "SQL 写完之后：美团 AIDE 的数据研发 Agent 到底解决了什么",

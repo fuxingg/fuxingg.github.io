@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" width="760" height="472" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="472" fill="#FFFFFF"/>
+
+  <text x="30" y="36" font-size="15" font-weight="600" fill="#1C1917">三档人，活在不同的时间维度里</text>
+  <text x="30" y="58" font-size="11.5" fill="#A8A29E">横轴不是人数，是每个人所处的"时间"位置</text>
+
+  <!-- 卡片 1 -->
+  <g>
+    <rect x="50" y="84" width="200" height="176" rx="10" fill="#FDFDFC" stroke="#E7E5E4" stroke-width="1.5"/>
+    <rect x="50" y="84" width="200" height="4" rx="2" fill="#78716C"/>
+    <text x="66" y="120" font-size="20" font-weight="700" fill="#57534E">99%</text>
+    <text x="66" y="144" font-size="11" fill="#78716C">用现成产品的绝大多数</text>
+    <line x1="66" y1="156" x2="234" y2="156" stroke="#E7E5E4" stroke-dasharray="3,3"/>
+    <text x="66" y="180" font-size="11" fill="#44403C">ChatGPT / Claude /</text>
+    <text x="66" y="196" font-size="11" fill="#44403C">Muse / Instinct</text>
+    <text x="66" y="222" font-size="11" fill="#A8A29E">会聊 AI 帮了自己什么</text>
+    <text x="66" y="238" font-size="11" fill="#A8A29E">也可能被网安新闻吓到</text>
+  </g>
+
+  <!-- 卡片 2 -->
+  <g>
+    <rect x="280" y="84" width="200" height="176" rx="10" fill="#FCFCFD" stroke="#BFDBFE" stroke-width="1.5"/>
+    <rect x="280" y="84" width="200" height="4" rx="2" fill="#2563EB"/>
+    <text x="296" y="120" font-size="20" font-weight="700" fill="#1D4ED8">1%</text>
+    <text x="296" y="144" font-size="11" fill="#78716C">AI 原生，激进采用</text>
+    <line x1="296" y1="156" x2="464" y2="156" stroke="#E7E5E4" stroke-dasharray="3,3"/>
+    <text x="296" y="180" font-size="11" fill="#44403C">围绕 AI 重做工作流</text>
+    <text x="296" y="196" font-size="11" fill="#44403C">不等工具成熟就上手</text>
+    <text x="296" y="222" font-size="11" fill="#1D4ED8">用 AI 建数据中心、</text>
+    <text x="296" y="238" font-size="11" fill="#1D4ED8">做新药、啃数学题</text>
+  </g>
+
+  <!-- 卡片 3 -->
+  <g>
+    <rect x="510" y="84" width="200" height="176" rx="10" fill="#FFFCFA" stroke="#F0D3C3" stroke-width="1.5"/>
+    <rect x="510" y="84" width="200" height="4" rx="2" fill="#C2410C"/>
+    <text x="526" y="120" font-size="20" font-weight="700" fill="#C2410C">0.0001%</text>
+    <text x="526" y="144" font-size="11" fill="#78716C">在 2–4 家 SOTA 实验室工作</text>
+    <line x1="526" y1="156" x2="694" y2="156" stroke="#E7E5E4" stroke-dasharray="3,3"/>
+    <text x="526" y="180" font-size="11" fill="#44403C">能提前拿到未发布模型</text>
+    <text x="526" y="196" font-size="11" fill="#44403C">先证明定理、先合成分子</text>
+    <text x="526" y="222" font-size="11" fill="#C2410C">硬条件不是水平</text>
+    <text x="526" y="238" font-size="11" fill="#C2410C">是雇佣关系</text>
+  </g>
+
+  <!-- 连接线 -->
+  <line x1="150" y1="260" x2="150" y2="332" stroke="#D6D3D1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="380" y1="260" x2="380" y2="332" stroke="#D6D3D1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="610" y1="260" x2="610" y2="332" stroke="#D6D3D1" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- 时间轴 -->
+  <line x1="50" y1="332" x2="710" y2="332" stroke="#A8A29E" stroke-width="1.5" marker-end="url(#a2)"/>
+  <circle cx="150" cy="332" r="6" fill="#78716C"/>
+  <circle cx="380" cy="332" r="6" fill="#2563EB"/>
+  <circle cx="610" cy="332" r="6" fill="#C2410C"/>
+
+  <text x="150" y="356" text-anchor="middle" font-size="11" fill="#78716C">活在一两年前</text>
+  <text x="380" y="356" text-anchor="middle" font-size="11" fill="#2563EB">活在今天</text>
+  <text x="610" y="356" text-anchor="middle" font-size="11" fill="#C2410C">活在未来</text>
+  <text x="50" y="356" font-size="10" fill="#A8A29E">过去</text>
+  <text x="710" y="356" text-anchor="end" font-size="10" fill="#A8A29E">未来</text>
+
+  <!-- 追赶箭头 -->
+  <path d="M256 172 L274 172" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a3)"/>
+  <path d="M486 172 L504 172" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#a4)"/>
+
+  <!-- 底部注 -->
+  <rect x="30" y="378" width="700" height="76" rx="8" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="46" y="400" font-size="11.5" fill="#44403C">原文说这三群人 2–5 年内会合流，因为线性机构竞争不过指数机构 —— 这组数字的用途不是分类，是紧迫感。</text>
+  <text x="46" y="422" font-size="11.5" fill="#78716C">能动的只有第二档：从"会用 AI"到"围绕 AI 重做流程"，中间隔的不是工具，是你愿意先拆哪一段。</text>
+  <text x="46" y="442" font-size="10.5" fill="#A8A29E">三档定义均引自 blog.eladgil.com《AI 10X in 2027》。</text>
+
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#A8A29E"/>
+    </marker>
+    <marker id="a3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#2563EB"/>
+    </marker>
+    <marker id="a4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#C2410C"/>
+    </marker>
+  </defs>
+</svg>
