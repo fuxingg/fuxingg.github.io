@@ -505,6 +505,26 @@
       }
     }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 3vw;
+      background: rgba(8, 11, 18, .94);
+      cursor: zoom-out;
+    }
+    .lightbox.on { display: flex; }
+    .lightbox > img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
+    }
+
     /* TOC */
     .toc {
       position: sticky;
@@ -816,6 +836,24 @@
           });
       }
 
+      function openLightbox(src, alt) {
+        var lb = document.getElementById('lightbox');
+        if (!lb) return;
+        var img = lb.querySelector('img');
+        img.src = src;
+        img.alt = alt || '';
+        bindLightboxOnce();
+        lb.classList.add('on');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('lightbox');
+        if (!lb) return;
+        lb.classList.remove('on');
+        document.body.style.overflow = '';
+      }
+
       function renderMarkdown(md) {
         marked.setOptions({ gfm: true, breaks: false });
         var rawHtml = marked.parse(md);
@@ -832,6 +870,11 @@
           }
           img.setAttribute('src', normalized);
           img.setAttribute('loading', 'lazy');
+        });
+
+        root.querySelectorAll('img').forEach(function (img) {
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', function () { openLightbox(img.src, img.alt); });
         });
 
         root.querySelectorAll('a[href^="http"]').forEach(function (a) {
@@ -914,6 +957,16 @@
       window.addEventListener('hashchange', route);
       window.addEventListener('scroll', onScroll, { passive: true });
 
+      function bindLightboxOnce() {
+        var lb = document.getElementById('lightbox');
+        if (!lb || lb.dataset.bound) return;
+        lb.dataset.bound = '1';
+        lb.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      }
+
       fetch('./posts.json', { cache: 'no-cache' })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -931,6 +984,7 @@
         });
     })();
   </script>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 </body>
 
 </html>

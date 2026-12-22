@@ -1,11 +1,28 @@
 [
   {
+    "slug": "sleep-is-all-you-need",
+    "chapter": "agent-engineering",
+    "title": "Sleep Is All You Need",
+    "date": "2026-12-23",
+    "minutes": 12,
+    "tags": [
+      "行业观察",
+      "Agent",
+      "工程方法"
+    ],
+    "summary": "12 月 22 日一条推文按小时记了八件事，我逐条核实全对。八件事分属模型、制造、安全、航天、立法五条线，却共享同一套底座。最反直觉的是那辆 2.5 万美元的皮卡——它是那天唯一做减法的事。文章最后一节讲清“sleep”的三层意思，以及今晚能做完的三个动作。"
+  },
+  {
     "slug": "elad-gil-ai-10x-2027",
     "chapter": "agent-engineering",
     "title": "AI 10X in 2027：三个真判断，和一个没写进正文的前提",
     "date": "2026-12-23",
     "minutes": 11,
-    "tags": ["行业观察", "Agent", "RSI"],
+    "tags": [
+      "行业观察",
+      "Agent",
+      "RSI"
+    ],
     "summary": "先看原文怎么定调——副标题写着“many probably wrong”。再拆它真正有结构的三处：两道鸿沟、三档人、弱 RSI 与 S 曲线叠加。最后补上一句国内转述几乎都没提的前提：文中点名的公司，大多是作者自己的持仓。"
   },
   {
@@ -14,7 +31,12 @@
     "title": "SQL 写完之后：美团 AIDE 的数据研发 Agent 到底解决了什么",
     "date": "2026-12-22",
     "minutes": 14,
-    "tags": ["Agent", "Text2SQL", "数据工程", "评测"],
+    "tags": [
+      "Agent",
+      "Text2SQL",
+      "数据工程",
+      "评测"
+    ],
     "summary": "从 Text2SQL 的天花板讲起：一次数据研发涉及 6+ 系统、20+ 操作，SQL 只是中间产物。拆 AIDE 的三套上下文、两类校验、语义层三段与三层评测，以及写操作超时这类 demo 里永远不会出现的生产问题。"
   },
   {
@@ -23,7 +45,13 @@
     "title": "Router 不干活，Worker 不见人：DeepSeek 的 Super-agent 在解决什么",
     "date": "2026-12-22",
     "minutes": 15,
-    "tags": ["Agent", "Super-agent", "DeepSeek", "多智能体", "架构"],
+    "tags": [
+      "Agent",
+      "Super-agent",
+      "DeepSeek",
+      "多智能体",
+      "架构"
+    ],
     "summary": "拆解 DeepSeek Super-agent 的双层架构、事件驱动、异步多信道、存算分离与 Watchdog，并从开源原型的领域模型看它如何把授权做成一等公民；同时说明它与 always-on agent 是上下两层，而非同一件事。"
   },
   {
@@ -32,7 +60,12 @@
     "title": "AI 的五年：从 Copilot 到 MITNC",
     "date": "2026-12-20",
     "minutes": 12,
-    "tags": ["Agent", "行业观察", "开源", "Anthropic"],
+    "tags": [
+      "Agent",
+      "行业观察",
+      "开源",
+      "Anthropic"
+    ],
     "summary": "把 2021—2026 的模型演进摆成一条时间线，再记下这一周发生的事：限制预训练研究、MITNC 许可证、817 个仓库响应，以及一个入职一年几乎没手写过代码的程序员的真实处境。"
   },
   {
@@ -41,7 +74,13 @@
     "title": "Harness Engineering 是什么：从提示词、上下文到包裹大模型的工程外壳",
     "date": "2026-12-20",
     "minutes": 13,
-    "tags": ["Agent", "Harness", "提示词工程", "上下文工程", "OpenAI"],
+    "tags": [
+      "Agent",
+      "Harness",
+      "提示词工程",
+      "上下文工程",
+      "OpenAI"
+    ],
     "summary": "串联提示词工程、上下文工程与驾驭工程，结合 OpenAI Codex 五个月从零写出约百万行代码的内部实验，拆解 Agent = 模型 + 工程外壳，以及记忆层、执行层、反馈层、编排层如何落地。"
   },
   {
@@ -50,7 +89,12 @@
     "title": "MiniMax Code：把 Agent Harness 的效率量化成三层目标",
     "date": "2026-12-09",
     "minutes": 11,
-    "tags": ["Agent", "Harness", "成本优化", "评测"],
+    "tags": [
+      "Agent",
+      "Harness",
+      "成本优化",
+      "评测"
+    ],
     "summary": "同一模型、230 个任务、8 款 Harness 对照：MiniMax 用 Token / Attention / Leverage 三层效率拆解“上下文税”，并给出缓存冻结、历史压缩、工具检索、程序化批量调用等可复现手段。"
   },
   {
@@ -59,7 +103,11 @@
     "title": "构建永远在线的 Agent：五个核心原语",
     "date": "2026-11-13",
     "minutes": 11,
-    "tags": ["Personal Agent", "架构", "工程化"],
+    "tags": [
+      "Personal Agent",
+      "架构",
+      "工程化"
+    ],
     "summary": "Always-on 不是真的一直运行，而是“被事件唤醒、短暂执行、再休眠”的无限循环。Anthropic 把它拆成事件收件箱、定时器、记忆、权限和发件箱五个原语。"
   },
   {
@@ -68,7 +116,11 @@
     "title": "Agent 记忆的组成部分：从日志、笔记到 Dreaming",
     "date": "2026-11-06",
     "minutes": 13,
-    "tags": ["Agent", "Memory", "LLM"],
+    "tags": [
+      "Agent",
+      "Memory",
+      "LLM"
+    ],
     "summary": "上下文窗口不是记忆。Anthropic 把记忆分为会话记录、记忆笔记、记忆表示（wiki）和注入上下文四层，并用空闲期的 Dreaming 完成纠错、整合与提升。"
   },
   {
@@ -77,7 +129,11 @@
     "title": "Agent Memory 架构：从上下文窗口到长期记忆",
     "date": "2026-12-15",
     "minutes": 12,
-    "tags": ["Agent", "Memory", "LLM"],
+    "tags": [
+      "Agent",
+      "Memory",
+      "LLM"
+    ],
     "summary": "把 Agent 的记忆拆成短期、情节、语义与程序四层，再谈写入、检索、压缩与遗忘，才能避免“什么都记、什么都记不住”。"
   },
   {
@@ -86,7 +142,11 @@
     "title": "RAG 没有被淘汰，它只是不再等于“向量库 + TopK”",
     "date": "2026-11-28",
     "minutes": 10,
-    "tags": ["RAG", "检索", "LLM"],
+    "tags": [
+      "RAG",
+      "检索",
+      "LLM"
+    ],
     "summary": "长上下文解决的是“一次能读多少”，RAG 解决的是“该读哪几份、如何溯源与更新”。真正被淘汰的是最朴素的 Naive RAG。"
   },
   {
@@ -95,7 +155,11 @@
     "title": "流式 Function Calling 的半包问题与状态机处理",
     "date": "2026-11-10",
     "minutes": 7,
-    "tags": ["Agent", "工程化", "Python"],
+    "tags": [
+      "Agent",
+      "工程化",
+      "Python"
+    ],
     "summary": "tool_calls 的参数是一段段字符串碎片到达的，直接 json.loads 必炸。用索引归并、增量拼接和显式状态机，才能稳住流式工具调用。"
   }
 ]

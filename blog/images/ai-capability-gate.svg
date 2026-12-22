@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect width="700" height="380" fill="#F7F8FB"/>
+<rect x="461" y="62" width="179" height="120" fill="#F1F3F7" stroke="#DBE0E9" stroke-width="1" stroke-dasharray="4 4" rx="7"/>
+<text x="548" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#77808F">又强 · 又人人可用</text>
+<text x="548" y="112" text-anchor="middle" font-size="11" fill="#9BA3B2">这块是空的</text>
+<rect x="90" y="246" width="146" height="66" fill="#FBFBFC" stroke="#E6EAF0" stroke-width="1" stroke-dasharray="4 4" rx="7"/>
+<text x="163" y="289" text-anchor="middle" font-size="11" fill="#B0B7C3">又弱 · 又难拿</text>
+<text x="163" y="305" text-anchor="middle" font-size="10.5" fill="#BFC5CE">没人做这块</text>
+<line x1="82" y1="318" x2="640" y2="318" stroke="#C6CCD8" stroke-width="1.2"/>
+<line x1="82" y1="318" x2="82" y2="62" stroke="#C6CCD8" stroke-width="1.2"/>
+<text x="640" y="340" text-anchor="end" font-size="11.5" fill="#727B8C">模型能力 →</text>
+<text x="82" y="30" font-size="13.5" font-weight="700" fill="#3C4250">能力越强，越拿不到</text><text x="82" y="46" font-size="10.5" fill="#8A93A3">横轴是能力，纵轴是谁能拿到</text>
+<line x1="305" y1="82" x2="634" y2="318" stroke="#C6CCD8" stroke-width="1.2" stroke-dasharray="6 5"/>
+
+<circle cx="294" cy="75" r="13" fill="#1F9A6A" opacity=".10"/>
+<circle cx="294" cy="75" r="6.5" fill="#1F9A6A"/>
+<text x="277" y="74" text-anchor="end" font-size="12.5" font-weight="600" fill="#1F9A6A">DeepSeek</text>
+<text x="277" y="90" text-anchor="end" font-size="11" fill="#727B8C">开源权重，谁都能下</text>
+<circle cx="428" cy="108" r="13" fill="#C0714A" opacity=".10"/>
+<circle cx="428" cy="108" r="6.5" fill="#C0714A"/>
+<text x="411" y="107" text-anchor="end" font-size="12.5" font-weight="600" fill="#C0714A">Claude Opus 5.6</text>
+<text x="411" y="123" text-anchor="end" font-size="11" fill="#727B8C">公开卖，$4 / $20</text>
+<circle cx="562" cy="292" r="13" fill="#5B4BC4" opacity=".10"/>
+<circle cx="562" cy="292" r="6.5" fill="#5B4BC4"/>
+<text x="545" y="291" text-anchor="end" font-size="12.5" font-weight="600" fill="#5B4BC4">GPT-6.2 Cyber</text>
+<text x="545" y="307" text-anchor="end" font-size="11" fill="#727B8C">Daybreak Red，三重审核</text>
+<circle cx="618" cy="236" r="13" fill="#2E6BE6" opacity=".10"/>
+<circle cx="618" cy="236" r="6.5" fill="#2E6BE6"/>
+<text x="601" y="235" text-anchor="end" font-size="12.5" font-weight="600" fill="#2E6BE6">GPT-Ada</text>
+<text x="601" y="251" text-anchor="end" font-size="11" fill="#727B8C">Voyager 邀请制</text>
+<line x1="50" y1="350" x2="650" y2="350" stroke="#EBEEF3" stroke-width="1"/>
+<text x="350.0" y="370" text-anchor="middle" font-size="11" fill="#828B9C">这一周最强的三个模型都要过闸门；唯一敞开卖的那个，能力并不是最强。</text>
+</svg>
