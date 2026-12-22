@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 636" width="760" height="636" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="636" fill="#FFFFFF"/>
+
+  <text x="30" y="36" font-size="15" font-weight="600" fill="#1C1917">语义层要补的缺口：从"业务在问什么"到"该查什么"</text>
+  <text x="30" y="58" font-size="11.5" fill="#A8A29E">字段名能对上，不等于口径对得上</text>
+
+  <!-- 段 1：业务语言 -->
+  <g>
+    <rect x="30" y="80" width="700" height="128" rx="10" fill="#FDFDFC" stroke="#E7E5E4" stroke-width="1.5"/>
+    <rect x="30" y="80" width="4" height="128" rx="2" fill="#7C3AED"/>
+    <text x="48" y="106" font-size="12.5" font-weight="600" fill="#7C3AED">业务语言</text>
+    <text x="48" y="132" font-size="12" fill="#1C1917">业务问："上周华东退款为什么涨了？"</text>
+    <text x="48" y="158" font-size="11.5" fill="#A8A29E">这句话里藏着两件事：</text>
+    <text x="48" y="180" font-size="11.5" fill="#44403C">实体<tspan fill="#78716C" dx="10">退款、订单、商家、区域</tspan></text>
+    <text x="48" y="200" font-size="11.5" fill="#44403C">口径<tspan fill="#C2410C" dx="10">按申请算还是按到账算？部分退款算多少？</tspan></text>
+  </g>
+
+  <!-- 箭头 1 -->
+  <g>
+    <line x1="380" y1="212" x2="380" y2="236" stroke="#D6D3D1" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="394" y="229" font-size="10.5" fill="#A8A29E">业务在问什么</text>
+  </g>
+
+  <!-- 段 2：显式映射 -->
+  <g>
+    <rect x="30" y="244" width="700" height="140" rx="10" fill="#FFFCFA" stroke="#F0D3C3" stroke-width="1.5"/>
+    <rect x="30" y="244" width="4" height="140" rx="2" fill="#C2410C"/>
+    <text x="48" y="270" font-size="12.5" font-weight="600" fill="#C2410C">显式映射</text>
+    <text x="150" y="270" font-size="11" fill="#A8A29E">在什么业务条件下，该用哪个资产</text>
+    <text x="48" y="296" font-size="11.5" fill="#1C1917">退款金额<tspan fill="#78716C" dx="8">→</tspan><tspan fill="#44403C" dx="8">按到账时间计算，剔除测试单与内部单</tspan></text>
+    <text x="48" y="322" font-size="11.5" fill="#78716C">这段知识通常只存在于某个人的脑子里，和一句"就按老规矩"。</text>
+    <text x="48" y="348" font-size="11.5" fill="#C2410C">没写下来的部分，就是 Text2SQL 的失分区。</text>
+    <text x="48" y="370" font-size="10.5" fill="#A8A29E">它要回答的不是"有哪些字段"，而是"业务这句话该落到哪个口径上"。</text>
+  </g>
+
+  <!-- 箭头 2 -->
+  <g>
+    <line x1="380" y1="388" x2="380" y2="412" stroke="#D6D3D1" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="394" y="405" font-size="10.5" fill="#A8A29E">应该查什么</text>
+  </g>
+
+  <!-- 段 3：数据资产 -->
+  <g>
+    <rect x="30" y="420" width="700" height="112" rx="10" fill="#FCFDFD" stroke="#E7E5E4" stroke-width="1.5"/>
+    <rect x="30" y="420" width="4" height="112" rx="2" fill="#047857"/>
+    <text x="48" y="446" font-size="12.5" font-weight="600" fill="#047857">数据资产</text>
+    <text x="48" y="472" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1C1917">dwd_refund_detail.refund_amt</text>
+    <text x="48" y="494" font-size="11.5" fill="#78716C">定义：字段含义、加工关系、所属模型——由知识提供</text>
+    <text x="48" y="514" font-size="11.5" fill="#047857">状态：血缘、权限、是否可用——必须实时查，历史快照不算数</text>
+  </g>
+
+  <!-- 底部结论 -->
+  <rect x="30" y="550" width="700" height="60" rx="8" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="46" y="572" font-size="11.5" fill="#44403C">字段名对了、口径错了，返回的结果是"看起来正确"的 —— 这比找不到字段危险得多。</text>
+  <text x="46" y="593" font-size="11.5" fill="#78716C">知识建设与召回策略组合改进后，原文报告准确率 73% → 90%+（未给拆分实验）。</text>
+
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#D6D3D1"/>
+    </marker>
+  </defs>
+</svg>

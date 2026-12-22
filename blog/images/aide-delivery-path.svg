@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 648" width="760" height="648" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="648" fill="#FFFFFF"/>
+
+  <text x="30" y="36" font-size="15" font-weight="600" fill="#1C1917">一次数据研发在 AIDE 中的执行路径</text>
+
+  <!-- 图例 -->
+  <g font-size="11">
+    <rect x="30" y="50" width="14" height="14" rx="3" fill="#FEF2F2" stroke="#E7B9A8"/>
+    <text x="50" y="61" fill="#78716C">人确认</text>
+    <rect x="100" y="50" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="120" y="61" fill="#78716C">Agent 推进</text>
+    <rect x="190" y="50" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="210" y="61" fill="#78716C">平台校验</text>
+  </g>
+
+  <!-- 竖轴 -->
+  <line x1="44" y1="96" x2="44" y2="596" stroke="#E7E5E4" stroke-width="2"/>
+
+  <!-- 1 -->
+  <g>
+    <circle cx="44" cy="112" r="13" fill="#C2410C"/>
+    <text x="44" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">1</text>
+    <text x="70" y="108" font-size="14" font-weight="600" fill="#1C1917">提目标</text>
+    <text x="70" y="126" font-size="11.5" fill="#78716C">一句话需求："商家日报加一个退款金额"</text>
+    <rect x="620" y="99" width="110" height="26" rx="13" fill="#FEF2F2" stroke="#E7B9A8"/>
+    <text x="675" y="116" text-anchor="middle" font-size="11" font-weight="500" fill="#C2410C">人提出</text>
+  </g>
+
+  <!-- 2 -->
+  <g>
+    <circle cx="44" cy="182" r="13" fill="#C2410C"/>
+    <text x="44" y="186" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">2</text>
+    <text x="70" y="178" font-size="14" font-weight="600" fill="#1C1917">对口径</text>
+    <text x="70" y="196" font-size="11.5" fill="#78716C">Agent 追问边界：按申请还是按到账，部分退款怎么算</text>
+    <rect x="620" y="169" width="110" height="26" rx="13" fill="#FEF2F2" stroke="#E7B9A8"/>
+    <text x="675" y="186" text-anchor="middle" font-size="11" font-weight="500" fill="#C2410C">人确认</text>
+  </g>
+
+  <!-- 3 -->
+  <g>
+    <circle cx="44" cy="252" r="13" fill="#1D4ED8"/>
+    <text x="44" y="256" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">3</text>
+    <text x="70" y="248" font-size="14" font-weight="600" fill="#1C1917">出方案</text>
+    <text x="70" y="266" font-size="11.5" fill="#78716C">生成方案与影响面：改哪张表、谁受影响、要不要回刷</text>
+    <rect x="620" y="239" width="110" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="675" y="256" text-anchor="middle" font-size="11" font-weight="500" fill="#1D4ED8">Agent 生成</text>
+  </g>
+
+  <!-- 4 -->
+  <g>
+    <circle cx="44" cy="322" r="13" fill="#1D4ED8"/>
+    <text x="44" y="326" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">4</text>
+    <text x="70" y="318" font-size="14" font-weight="600" fill="#1C1917">写与自检</text>
+    <text x="70" y="336" font-size="11.5" fill="#78716C">生成 SQL 与配置，自检环节问题检出率约 20%</text>
+    <rect x="620" y="309" width="110" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="675" y="326" text-anchor="middle" font-size="11" font-weight="500" fill="#1D4ED8">Agent 执行</text>
+  </g>
+
+  <!-- 5 -->
+  <g>
+    <circle cx="44" cy="392" r="13" fill="#047857"/>
+    <text x="44" y="396" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">5</text>
+    <text x="70" y="388" font-size="14" font-weight="600" fill="#1C1917">验证</text>
+    <text x="70" y="406" font-size="11.5" fill="#78716C">跑真实测试，校验权限、规范与执行结果</text>
+    <rect x="620" y="379" width="110" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="675" y="396" text-anchor="middle" font-size="11" font-weight="500" fill="#047857">平台校验</text>
+  </g>
+
+  <!-- 6 -->
+  <g>
+    <circle cx="44" cy="462" r="13" fill="#C2410C"/>
+    <text x="44" y="466" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">6</text>
+    <text x="70" y="458" font-size="14" font-weight="600" fill="#1C1917">上线</text>
+    <text x="70" y="476" font-size="11.5" fill="#78716C">按风险分级拦截，关键变更需人确认</text>
+    <rect x="620" y="449" width="110" height="26" rx="13" fill="#FEF2F2" stroke="#E7B9A8"/>
+    <text x="675" y="466" text-anchor="middle" font-size="11" font-weight="500" fill="#C2410C">人确认</text>
+  </g>
+
+  <!-- 7 -->
+  <g>
+    <circle cx="44" cy="532" r="13" fill="#047857"/>
+    <text x="44" y="536" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">7</text>
+    <text x="70" y="528" font-size="14" font-weight="600" fill="#1C1917">沉淀</text>
+    <text x="70" y="546" font-size="11.5" fill="#78716C">经验编译进 LLM Wiki 与资产白皮书，下次可追溯</text>
+    <rect x="620" y="519" width="110" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="675" y="536" text-anchor="middle" font-size="11" font-weight="500" fill="#047857">平台承载</text>
+  </g>
+
+  <!-- 底部注 -->
+  <rect x="30" y="580" width="700" height="48" rx="8" fill="#FAFAF9" stroke="#E7E5E4"/>
+  <text x="46" y="600" font-size="11.5" fill="#44403C">人确认业务口径，平台校验权限与结果。两条都必须过，才算一次交付。</text>
+  <text x="46" y="618" font-size="11.5" fill="#78716C">模型判断不能替代真实测试，用户确认也不能替代平台安全检查。</text>
+</svg>

@@ -1,5 +1,14 @@
 [
   {
+    "slug": "meituan-aide-data-agent",
+    "chapter": "agent-engineering",
+    "title": "SQL 写完之后：美团 AIDE 的数据研发 Agent 到底解决了什么",
+    "date": "2026-12-22",
+    "minutes": 14,
+    "tags": ["Agent", "Text2SQL", "数据工程", "评测"],
+    "summary": "从 Text2SQL 的天花板讲起：一次数据研发涉及 6+ 系统、20+ 操作，SQL 只是中间产物。拆 AIDE 的三套上下文、两类校验、语义层三段与三层评测，以及写操作超时这类 demo 里永远不会出现的生产问题。"
+  },
+  {
     "slug": "super-agent-router-worker",
     "chapter": "agent-engineering",
     "title": "Router 不干活，Worker 不见人：DeepSeek 的 Super-agent 在解决什么",
