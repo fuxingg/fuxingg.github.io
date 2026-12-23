@@ -126,7 +126,7 @@ BM25 今天还在用，不是因为没人替换它，是因为它占的位置别
 
 对 agent 来说，这三点更重要：查询是碎片、检索可以迭代、上下文预算紧张。BM25 在这三件事上都不吃亏，配一个好的检索接口甚至领先。
 
-如果想看它在 RAG 里的位置，可以顺着看这两篇：[RAG 没死，死的是它当初的假设](/#/post/rag-is-not-dead)、[Agent 的记忆该怎么分层](/#/post/agent-memory-architecture)。
+如果想看它在 RAG 里的位置，可以顺着看这两篇：[RAG 没死，死的是它当初的假设](#/post/rag-is-not-dead)、[Agent 的记忆该怎么分层](#/post/agent-memory-architecture)。
 
 ## 参考
 
