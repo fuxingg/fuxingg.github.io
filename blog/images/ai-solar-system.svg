@@ -1,150 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="760" height="540" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" role="img" aria-labelledby="title desc" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<title id="title">AI 太阳系全景图</title>
+<desc id="desc">2026 年末 AI 竞争格局天体图：GPT 在中心，Gemini 与 Claude 在内圈，DeepSeek、Kimi、Qwen、GLM、Llama 等分布在外圈。</desc>
 <defs>
-<radialGradient id="bg" cx="46%" cy="48%" r="76%"><stop offset="0%" stop-color="#151C32"/><stop offset="55%" stop-color="#0C1120"/><stop offset="100%" stop-color="#060910"/></radialGradient>
-<radialGradient id="sun" cx="38%" cy="34%" r="70%"><stop offset="0%" stop-color="#FFEFC9"/><stop offset="45%" stop-color="#FFB43D"/><stop offset="100%" stop-color="#DE7610"/></radialGradient>
-<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFB43D" stop-opacity=".40"/><stop offset="55%" stop-color="#FF8A1F" stop-opacity=".11"/><stop offset="100%" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient>
-<radialGradient id="kimi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#CFC2FF"/><stop offset="100%" stop-color="#7C3AED"/></radialGradient>
+<radialGradient id="bg" cx="50%" cy="46%" r="78%"><stop offset="0%" stop-color="#17203C"/><stop offset="52%" stop-color="#0C1224"/><stop offset="100%" stop-color="#05080F"/></radialGradient>
+<radialGradient id="sun" cx="36%" cy="30%" r="78%"><stop offset="0%" stop-color="#FFF3D6"/><stop offset="38%" stop-color="#FFC24D"/><stop offset="78%" stop-color="#F58A1F"/><stop offset="100%" stop-color="#D95F0E"/></radialGradient>
+<radialGradient id="sunglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFB43D" stop-opacity=".42"/><stop offset="55%" stop-color="#FF8A1F" stop-opacity=".12"/><stop offset="100%" stop-color="#FF8A1F" stop-opacity="0"/></radialGradient>
+<radialGradient id="blue" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#9CC8FF"/><stop offset="48%" stop-color="#3D7BFF"/><stop offset="100%" stop-color="#173E9E"/></radialGradient>
+<radialGradient id="deepblue" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#7FB2FF"/><stop offset="50%" stop-color="#2E6BE6"/><stop offset="100%" stop-color="#122E73"/></radialGradient>
+<radialGradient id="purple" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#E2D6FF"/><stop offset="48%" stop-color="#9B6BFF"/><stop offset="100%" stop-color="#5B21B6"/></radialGradient>
+<radialGradient id="violet" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#C4B5FD"/><stop offset="52%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#3B1478"/></radialGradient>
+<radialGradient id="terra" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#F4C7A1"/><stop offset="52%" stop-color="#D97742"/><stop offset="100%" stop-color="#8A3B16"/></radialGradient>
+<radialGradient id="orange" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#FFD29A"/><stop offset="52%" stop-color="#F97316"/><stop offset="100%" stop-color="#9A3412"/></radialGradient>
+<radialGradient id="green" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#A7F3C9"/><stop offset="52%" stop-color="#22A06B"/><stop offset="100%" stop-color="#065F46"/></radialGradient>
+<radialGradient id="blackp" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#5B6070"/><stop offset="52%" stop-color="#23242E"/><stop offset="100%" stop-color="#07080C"/></radialGradient>
+<radialGradient id="cyanp" cx="34%" cy="28%" r="82%"><stop offset="0%" stop-color="#A5F3FC"/><stop offset="52%" stop-color="#0891B2"/><stop offset="100%" stop-color="#164E63"/></radialGradient>
+<linearGradient id="tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#C4B5FD" stop-opacity="0"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity=".85"/></linearGradient>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="34"/></filter>
 </defs>
-<rect width="760" height="540" fill="url(#bg)"/>
-<circle cx="702.9" cy="512.2" r="0.6" fill="#CBD5F5" opacity="0.11"/>
-<circle cx="203.2" cy="7.6" r="1.3" fill="#CBD5F5" opacity="0.46"/>
-<circle cx="80.5" cy="529.9" r="1.3" fill="#CBD5F5" opacity="0.27"/>
-<circle cx="272.8" cy="31.1" r="0.6" fill="#CBD5F5" opacity="0.34"/>
-<circle cx="737.8" cy="195.9" r="1.0" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="213.8" cy="526.3" r="0.6" fill="#CBD5F5" opacity="0.43"/>
-<circle cx="135.0" cy="260.9" r="1.3" fill="#CBD5F5" opacity="0.37"/>
-<circle cx="124.3" cy="431.5" r="1.0" fill="#CBD5F5" opacity="0.37"/>
-<circle cx="62.6" cy="230.1" r="1.0" fill="#CBD5F5" opacity="0.48"/>
-<circle cx="82.9" cy="486.1" r="1.0" fill="#CBD5F5" opacity="0.46"/>
-<circle cx="345.6" cy="117.9" r="0.8" fill="#CBD5F5" opacity="0.14"/>
-<circle cx="629.7" cy="128.5" r="0.8" fill="#CBD5F5" opacity="0.47"/>
-<circle cx="450.4" cy="510.6" r="0.8" fill="#CBD5F5" opacity="0.28"/>
-<circle cx="25.7" cy="340.7" r="1.3" fill="#CBD5F5" opacity="0.11"/>
-<circle cx="615.3" cy="371.1" r="0.8" fill="#CBD5F5" opacity="0.42"/>
-<circle cx="721.1" cy="290.8" r="1.3" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="263.1" cy="526.2" r="1.3" fill="#CBD5F5" opacity="0.30"/>
-<circle cx="28.1" cy="142.7" r="0.8" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="348.8" cy="159.6" r="0.6" fill="#CBD5F5" opacity="0.14"/>
-<circle cx="402.0" cy="91.6" r="0.8" fill="#CBD5F5" opacity="0.20"/>
-<circle cx="320.5" cy="486.5" r="1.3" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="125.5" cy="333.2" r="1.3" fill="#CBD5F5" opacity="0.13"/>
-<circle cx="730.1" cy="484.7" r="0.8" fill="#CBD5F5" opacity="0.32"/>
-<circle cx="653.9" cy="329.3" r="0.6" fill="#CBD5F5" opacity="0.43"/>
-<circle cx="82.4" cy="340.9" r="1.0" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="125.6" cy="356.7" r="1.0" fill="#CBD5F5" opacity="0.32"/>
-<circle cx="411.8" cy="126.9" r="1.3" fill="#CBD5F5" opacity="0.42"/>
-<circle cx="751.1" cy="146.9" r="1.0" fill="#CBD5F5" opacity="0.25"/>
-<circle cx="597.1" cy="76.6" r="1.3" fill="#CBD5F5" opacity="0.18"/>
-<circle cx="517.7" cy="93.5" r="1.3" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="725.6" cy="226.8" r="1.0" fill="#CBD5F5" opacity="0.29"/>
-<circle cx="226.3" cy="485.3" r="0.6" fill="#CBD5F5" opacity="0.19"/>
-<circle cx="47.3" cy="480.6" r="1.3" fill="#CBD5F5" opacity="0.41"/>
-<circle cx="729.4" cy="184.3" r="1.3" fill="#CBD5F5" opacity="0.12"/>
-<circle cx="674.0" cy="360.7" r="1.0" fill="#CBD5F5" opacity="0.32"/>
-<circle cx="678.8" cy="533.5" r="0.8" fill="#CBD5F5" opacity="0.30"/>
-<circle cx="83.9" cy="249.9" r="0.6" fill="#CBD5F5" opacity="0.21"/>
-<circle cx="585.0" cy="4.1" r="0.6" fill="#CBD5F5" opacity="0.20"/>
-<circle cx="646.7" cy="133.7" r="1.3" fill="#CBD5F5" opacity="0.12"/>
-<circle cx="613.5" cy="148.8" r="1.0" fill="#CBD5F5" opacity="0.33"/>
-<circle cx="472.7" cy="421.2" r="0.8" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="222.7" cy="42.3" r="0.8" fill="#CBD5F5" opacity="0.12"/>
-<circle cx="91.4" cy="402.7" r="0.6" fill="#CBD5F5" opacity="0.15"/>
-<circle cx="519.1" cy="503.4" r="1.0" fill="#CBD5F5" opacity="0.29"/>
-<circle cx="585.7" cy="443.7" r="0.6" fill="#CBD5F5" opacity="0.23"/>
-<circle cx="101.9" cy="49.9" r="0.8" fill="#CBD5F5" opacity="0.18"/>
-<circle cx="652.9" cy="235.5" r="1.0" fill="#CBD5F5" opacity="0.31"/>
-<circle cx="501.4" cy="516.1" r="0.8" fill="#CBD5F5" opacity="0.24"/>
-<circle cx="746.3" cy="167.6" r="0.6" fill="#CBD5F5" opacity="0.30"/>
-<circle cx="266.2" cy="113.6" r="0.8" fill="#CBD5F5" opacity="0.18"/>
-<circle cx="309.2" cy="31.6" r="1.0" fill="#CBD5F5" opacity="0.39"/>
-<circle cx="359.1" cy="86.6" r="1.3" fill="#CBD5F5" opacity="0.25"/>
-<circle cx="725.9" cy="18.9" r="1.0" fill="#CBD5F5" opacity="0.28"/>
-<circle cx="131.6" cy="443.7" r="1.3" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="698.3" cy="529.9" r="1.3" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="346.9" cy="1.7" r="1.3" fill="#CBD5F5" opacity="0.20"/>
-<circle cx="266.2" cy="509.2" r="1.0" fill="#CBD5F5" opacity="0.39"/>
-<circle cx="109.1" cy="531.3" r="1.3" fill="#CBD5F5" opacity="0.32"/>
-<circle cx="92.2" cy="36.5" r="1.3" fill="#CBD5F5" opacity="0.37"/>
-<circle cx="744.0" cy="431.3" r="0.6" fill="#CBD5F5" opacity="0.35"/>
-<circle cx="404.0" cy="106.6" r="1.0" fill="#CBD5F5" opacity="0.41"/>
-<circle cx="327.0" cy="492.6" r="1.0" fill="#CBD5F5" opacity="0.24"/>
-<circle cx="561.6" cy="118.9" r="0.8" fill="#CBD5F5" opacity="0.13"/>
-<circle cx="593.3" cy="75.4" r="0.6" fill="#CBD5F5" opacity="0.38"/>
-<circle cx="236.0" cy="135.3" r="0.6" fill="#CBD5F5" opacity="0.43"/>
-<circle cx="731.1" cy="18.3" r="1.3" fill="#CBD5F5" opacity="0.48"/>
-<circle cx="754.3" cy="349.2" r="0.8" fill="#CBD5F5" opacity="0.47"/>
-<circle cx="499.3" cy="71.1" r="0.8" fill="#CBD5F5" opacity="0.30"/>
-<circle cx="559.7" cy="484.7" r="1.0" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="0.0" cy="437.1" r="0.6" fill="#CBD5F5" opacity="0.33"/>
-<circle cx="434.7" cy="430.9" r="0.6" fill="#CBD5F5" opacity="0.16"/>
-<circle cx="605.6" cy="191.1" r="1.3" fill="#CBD5F5" opacity="0.10"/>
-<circle cx="26.2" cy="89.9" r="1.0" fill="#CBD5F5" opacity="0.42"/>
-<circle cx="604.7" cy="77.2" r="0.8" fill="#CBD5F5" opacity="0.43"/>
-<circle cx="508.6" cy="59.9" r="1.3" fill="#CBD5F5" opacity="0.40"/>
-<circle cx="149.5" cy="92.5" r="0.8" fill="#CBD5F5" opacity="0.44"/>
-<circle cx="625.5" cy="387.8" r="0.8" fill="#CBD5F5" opacity="0.15"/>
-<circle cx="327.0" cy="34.7" r="1.3" fill="#CBD5F5" opacity="0.49"/>
-<circle cx="583.9" cy="53.5" r="0.8" fill="#CBD5F5" opacity="0.16"/>
-<circle cx="602.8" cy="181.1" r="0.6" fill="#CBD5F5" opacity="0.41"/>
-<circle cx="559.5" cy="82.4" r="1.0" fill="#CBD5F5" opacity="0.35"/>
-<circle cx="40.5" cy="501.0" r="1.0" fill="#CBD5F5" opacity="0.24"/>
-<text x="38" y="42" font-size="20" font-weight="700" fill="#F2F5FF" letter-spacing=".8">AI 太阳系</text>
-<text x="38" y="61" font-size="10.5" fill="#6F7A96">2026 年末 · 竞争格局的天体图</text>
-<line x1="38" y1="72" x2="150" y2="72" stroke="#2A3350" stroke-width="1.2"/>
-<ellipse cx="378" cy="272" rx="128" ry="78" fill="none" stroke="#2C3656" stroke-width="1" stroke-dasharray="4 5" opacity=".9"/>
-<ellipse cx="378" cy="272" rx="246" ry="148" fill="none" stroke="#242E49" stroke-width="1" stroke-dasharray="4 5" opacity=".8"/>
-<circle cx="378" cy="272" r="104" fill="url(#glow)"/>
-<circle cx="378" cy="272" r="31" fill="url(#sun)"/>
-<text x="378" y="277" text-anchor="middle" font-size="15" font-weight="700" fill="#3A1E00">GPT</text>
-<text x="378" y="322" text-anchor="middle" font-size="10.5" fill="#A98B5C">自转一圈＝一个新模型</text>
-<circle cx="378.0" cy="194.0" r="6" fill="#4C8DFF" stroke="#8FB8FF" stroke-width="1.3"/>
-<text x="378.0" y="164.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#DCE6FF">Gemini</text>
-<text x="378.0" y="179.0" text-anchor="middle" font-size="10.5" fill="#7C89A8">发布新模型，「震惊全场」</text>
-<circle cx="506.0" cy="272.0" r="5.5" fill="#5B6480" stroke="#8A93AD" stroke-width="1.3"/>
-<text x="519.0" y="270.0" font-size="11.5" fill="#B9C2D8">算力顶不住</text>
-<text x="519.0" y="285.0" font-size="10.5" fill="#6F7A96">开始偷偷降智</text>
-<circle cx="364.6" cy="349.6" r="6" fill="#C97B4A" stroke="#E8A87C" stroke-width="1.3"/>
-<text x="364.6203567017403" y="371.5727078387253" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F0D3BE">Claude 阵营</text>
-<text x="364.6203567017403" y="386.5727078387253" text-anchor="middle" font-size="10.5" fill="#8A7566">长文本与编码</text>
-<circle cx="250.0" cy="272.0" r="5" fill="#5B6480" stroke="#8A93AD" stroke-width="1.3"/>
-<text x="237.0" y="276.0" text-anchor="end" font-size="11.5" fill="#B9C2D8">仓促更新</text>
-<text x="237.0" y="291.0" text-anchor="end" font-size="10.5" fill="#6F7A96">引发群嘲</text>
-<circle cx="233.4" cy="152.3" r="7.5" fill="#2E6BE6" stroke="#8FB8FF" stroke-width="1.3"/>
-<text x="221.40482793605165" y="146.26548483250778" text-anchor="end" font-size="13.5" font-weight="700" fill="#A9C8FF">DeepSeek</text>
-<text x="221.40482793605165" y="162.26548483250778" text-anchor="end" font-size="10.5" fill="#6F8FC9">重登王座</text>
-<path d="M582,94 L516,143" stroke="#7C3AED" stroke-width="2.2" opacity=".32" stroke-linecap="round"/>
-<path d="M554,116 L513,145" stroke="#A78BFA" stroke-width="1.4" opacity=".48" stroke-linecap="round"/>
-<circle cx="508" cy="146" r="8" fill="url(#kimi)" stroke="#DDD6FE" stroke-width="1"/>
-<text x="521.3601390013685" y="141.48888176884896" font-size="13.5" font-weight="700" fill="#D8CCFF">Kimi</text>
-<text x="521.3601390013685" y="156.48888176884896" font-size="10.5" fill="#8E82B8">长周期彗星，突然回归</text>
-<circle cx="623.4" cy="261.7" r="2.6" fill="#22D3EE" opacity="0.45"/>
-<circle cx="622.0" cy="252.9" r="3.8" fill="#22D3EE" opacity="0.62"/>
-<circle cx="619.6" cy="244.3" r="5.2" fill="#22D3EE" opacity="0.78"/>
-<circle cx="616.5" cy="235.7" r="7" fill="#22D3EE" opacity="0.95"/>
-<text x="620" y="213" font-size="12.5" font-weight="600" fill="#9BE8F5">Qwen 家族</text>
-<text x="620" y="228" font-size="10" fill="#5E9CA8">0.5B→72B 全尺寸</text>
-<circle cx="543" cy="382" r="6.5" fill="#15151C" stroke="#474758" stroke-width="1.3"/>
-<text x="554.6061291642791" y="379.98543417065434" font-size="12" font-weight="600" fill="#C7CBD8">MiniMax</text>
-<text x="554.6061291642791" y="394.98543417065434" font-size="10" fill="#6B6F80">黑色小行星</text>
-<ellipse cx="378" cy="436" rx="118" ry="13" fill="none" stroke="#3A3F55" stroke-width=".9" stroke-dasharray="3 4" opacity=".6"/>
-<circle cx="326" cy="433" r="1.5" fill="#4A5068"/>
-<circle cx="412" cy="441" r="1.9" fill="#4A5068"/>
-<circle cx="452" cy="431" r="1.3" fill="#4A5068"/>
-<text x="366" y="431" text-anchor="middle" font-size="11" font-weight="600" fill="#8E96AC">Apple 失落行星带</text>
-<text x="366" y="470" text-anchor="middle" font-size="10" fill="#5F667C">理论上这里该有一颗行星</text>
-<circle cx="189.6" cy="367.1" r="6.5" fill="#2FA36B" stroke="#8BE0B5" stroke-width="1.3"/>
-<text x="178.55306699273143" y="365.13256623360786" text-anchor="end" font-size="12.5" font-weight="600" fill="#9CEBC2">GLM</text>
-<text x="178.55306699273143" y="380.13256623360786" text-anchor="end" font-size="10" fill="#5E9C7C">异常变轨，逼近内圈</text>
-<circle cx="149.9" cy="216.6" r="9" fill="#233A6B" stroke="#5C7FB8" stroke-width="1.3"/>
-<text x="135.9127717765703" y="214.558224174445" text-anchor="end" font-size="12.5" font-weight="600" fill="#A8C0E8">Llama</text>
-<text x="135.9127717765703" y="229.558224174445" text-anchor="end" font-size="10" fill="#5F7396">气态巨行星，失去动力</text>
-<path d="M564,425 C542,409 522,397 515,393" fill="none" stroke="#FF5A5F" stroke-width="1.2" stroke-dasharray="3 3" opacity=".7"/>
-<circle cx="516" cy="395" r="4" fill="#FF5A5F"/>
-<circle cx="516" cy="395" r="8.5" fill="none" stroke="#FF5A5F" stroke-width=".9" opacity=".35"/>
-<text x="568" y="430" font-size="11.5" font-weight="600" fill="#FF8589">你在这里</text>
-<text x="568" y="445" font-size="10" fill="#8A5C5E">外环，离太阳一整圈</text>
-<text x="722" y="104" text-anchor="end" font-size="10" fill="#5A6480">数据与算力，是恒星燃料</text>
-<text x="722" y="119" text-anchor="end" font-size="10" fill="#5A6480">轨道越外，离能力中心越远</text>
-<line x1="36" y1="496" x2="724" y2="496" stroke="#1E2740" stroke-width="1"/>
-<text x="380.0" y="520" text-anchor="middle" font-size="12" fill="#8E96AC">苹果：我们不急于成为第一颗行星。</text>
+<rect width="1400" height="920" fill="url(#bg)"/>
+<ellipse cx="250" cy="180" rx="300" ry="150" fill="#2E4BFF" opacity=".12" filter="url(#soft)"/>
+<ellipse cx="1160" cy="250" rx="320" ry="170" fill="#7C3AED" opacity=".13" filter="url(#soft)"/>
+<ellipse cx="700" cy="820" rx="460" ry="150" fill="#0E7490" opacity=".10" filter="url(#soft)"/>
+<circle cx="166" cy="363" r="1.5" fill="#DCE6FF" opacity="0.44"/><circle cx="390" cy="291" r="2" fill="#DCE6FF" opacity="0.21"/><circle cx="786" cy="8" r="0.7" fill="#DCE6FF" opacity="0.58"/><circle cx="327" cy="892" r="1.1" fill="#DCE6FF" opacity="0.60"/><circle cx="704" cy="883" r="2" fill="#DCE6FF" opacity="0.62"/><circle cx="329" cy="130" r="1.1" fill="#DCE6FF" opacity="0.19"/><circle cx="188" cy="573" r="2" fill="#DCE6FF" opacity="0.14"/><circle cx="447" cy="494" r="0.9" fill="#DCE6FF" opacity="0.21"/><circle cx="833" cy="355" r="0.9" fill="#DCE6FF" opacity="0.18"/><circle cx="282" cy="393" r="0.9" fill="#DCE6FF" opacity="0.63"/><circle cx="893" cy="614" r="1.1" fill="#DCE6FF" opacity="0.37"/><circle cx="596" cy="81" r="1.1" fill="#DCE6FF" opacity="0.24"/><circle cx="1038" cy="203" r="1.1" fill="#DCE6FF" opacity="0.20"/><circle cx="1104" cy="389" r="2" fill="#DCE6FF" opacity="0.26"/><circle cx="460" cy="756" r="1.5" fill="#DCE6FF" opacity="0.60"/><circle cx="441" cy="253" r="1.1" fill="#DCE6FF" opacity="0.19"/><circle cx="1310" cy="270" r="0.7" fill="#DCE6FF" opacity="0.51"/><circle cx="935" cy="768" r="0.9" fill="#DCE6FF" opacity="0.22"/><circle cx="444" cy="72" r="2" fill="#DCE6FF" opacity="0.37"/><circle cx="746" cy="761" r="0.7" fill="#DCE6FF" opacity="0.57"/><circle cx="1139" cy="73" r="2" fill="#DCE6FF" opacity="0.44"/><circle cx="1035" cy="674" r="0.7" fill="#DCE6FF" opacity="0.52"/><circle cx="555" cy="126" r="0.7" fill="#DCE6FF" opacity="0.63"/><circle cx="672" cy="669" r="2" fill="#DCE6FF" opacity="0.40"/><circle cx="758" cy="236" r="1.5" fill="#DCE6FF" opacity="0.29"/><circle cx="1071" cy="518" r="0.9" fill="#DCE6FF" opacity="0.18"/><circle cx="652" cy="440" r="2" fill="#DCE6FF" opacity="0.46"/><circle cx="709" cy="520" r="1.5" fill="#DCE6FF" opacity="0.40"/><circle cx="1170" cy="716" r="1.1" fill="#DCE6FF" opacity="0.65"/><circle cx="1324" cy="147" r="1.5" fill="#DCE6FF" opacity="0.23"/><circle cx="937" cy="86" r="1.1" fill="#DCE6FF" opacity="0.20"/><circle cx="972" cy="282" r="1.5" fill="#DCE6FF" opacity="0.23"/><circle cx="1385" cy="434" r="0.7" fill="#DCE6FF" opacity="0.54"/><circle cx="549" cy="379" r="1.1" fill="#DCE6FF" opacity="0.53"/><circle cx="288" cy="867" r="0.9" fill="#DCE6FF" opacity="0.63"/><circle cx="1185" cy="274" r="0.7" fill="#DCE6FF" opacity="0.59"/><circle cx="502" cy="200" r="2" fill="#DCE6FF" opacity="0.36"/><circle cx="496" cy="334" r="1.1" fill="#DCE6FF" opacity="0.23"/><circle cx="194" cy="249" r="0.9" fill="#DCE6FF" opacity="0.53"/><circle cx="718" cy="904" r="1.5" fill="#DCE6FF" opacity="0.32"/><circle cx="717" cy="586" r="2" fill="#DCE6FF" opacity="0.42"/><circle cx="626" cy="327" r="2" fill="#DCE6FF" opacity="0.52"/><circle cx="821" cy="694" r="2" fill="#DCE6FF" opacity="0.18"/><circle cx="1016" cy="883" r="1.1" fill="#DCE6FF" opacity="0.46"/><circle cx="1252" cy="819" r="0.7" fill="#DCE6FF" opacity="0.29"/><circle cx="884" cy="636" r="1.5" fill="#DCE6FF" opacity="0.31"/><circle cx="977" cy="590" r="0.7" fill="#DCE6FF" opacity="0.32"/><circle cx="478" cy="637" r="1.1" fill="#DCE6FF" opacity="0.13"/><circle cx="161" cy="107" r="0.9" fill="#DCE6FF" opacity="0.41"/><circle cx="227" cy="539" r="0.7" fill="#DCE6FF" opacity="0.20"/><circle cx="372" cy="133" r="2" fill="#DCE6FF" opacity="0.37"/><circle cx="1186" cy="639" r="0.7" fill="#DCE6FF" opacity="0.49"/><circle cx="471" cy="449" r="2" fill="#DCE6FF" opacity="0.16"/><circle cx="1213" cy="819" r="2" fill="#DCE6FF" opacity="0.36"/><circle cx="292" cy="482" r="1.1" fill="#DCE6FF" opacity="0.56"/><circle cx="745" cy="58" r="1.5" fill="#DCE6FF" opacity="0.53"/><circle cx="120" cy="291" r="1.1" fill="#DCE6FF" opacity="0.19"/><circle cx="547" cy="849" r="1.5" fill="#DCE6FF" opacity="0.46"/><circle cx="298" cy="187" r="0.7" fill="#DCE6FF" opacity="0.63"/><circle cx="1244" cy="841" r="1.5" fill="#DCE6FF" opacity="0.55"/><circle cx="1310" cy="342" r="1.5" fill="#DCE6FF" opacity="0.44"/><circle cx="221" cy="122" r="0.7" fill="#DCE6FF" opacity="0.50"/><circle cx="755" cy="128" r="0.7" fill="#DCE6FF" opacity="0.39"/><circle cx="11" cy="442" r="0.7" fill="#DCE6FF" opacity="0.14"/><circle cx="420" cy="576" r="2" fill="#DCE6FF" opacity="0.58"/><circle cx="1059" cy="593" r="0.7" fill="#DCE6FF" opacity="0.54"/><circle cx="867" cy="319" r="0.9" fill="#DCE6FF" opacity="0.33"/><circle cx="536" cy="884" r="0.9" fill="#DCE6FF" opacity="0.44"/><circle cx="251" cy="433" r="0.7" fill="#DCE6FF" opacity="0.33"/><circle cx="1084" cy="735" r="0.9" fill="#DCE6FF" opacity="0.31"/><circle cx="847" cy="674" r="0.9" fill="#DCE6FF" opacity="0.47"/><circle cx="1053" cy="371" r="1.1" fill="#DCE6FF" opacity="0.65"/><circle cx="941" cy="384" r="2" fill="#DCE6FF" opacity="0.52"/><circle cx="171" cy="419" r="1.1" fill="#DCE6FF" opacity="0.55"/><circle cx="305" cy="675" r="2" fill="#DCE6FF" opacity="0.52"/><circle cx="216" cy="762" r="0.7" fill="#DCE6FF" opacity="0.64"/><circle cx="420" cy="213" r="1.5" fill="#DCE6FF" opacity="0.57"/><circle cx="80" cy="416" r="1.1" fill="#DCE6FF" opacity="0.43"/><circle cx="1155" cy="171" r="2" fill="#DCE6FF" opacity="0.33"/><circle cx="898" cy="885" r="0.9" fill="#DCE6FF" opacity="0.55"/><circle cx="820" cy="206" r="1.5" fill="#DCE6FF" opacity="0.62"/><circle cx="887" cy="231" r="1.5" fill="#DCE6FF" opacity="0.17"/><circle cx="1270" cy="908" r="0.7" fill="#DCE6FF" opacity="0.37"/><circle cx="818" cy="817" r="0.7" fill="#DCE6FF" opacity="0.26"/><circle cx="261" cy="58" r="0.7" fill="#DCE6FF" opacity="0.46"/><circle cx="115" cy="768" r="2" fill="#DCE6FF" opacity="0.22"/><circle cx="825" cy="312" r="0.7" fill="#DCE6FF" opacity="0.17"/><circle cx="973" cy="452" r="1.1" fill="#DCE6FF" opacity="0.42"/><circle cx="924" cy="800" r="0.7" fill="#DCE6FF" opacity="0.45"/><circle cx="1215" cy="814" r="2" fill="#DCE6FF" opacity="0.56"/><circle cx="24" cy="876" r="0.7" fill="#DCE6FF" opacity="0.52"/><circle cx="463" cy="212" r="2" fill="#DCE6FF" opacity="0.27"/><circle cx="41" cy="19" r="0.9" fill="#DCE6FF" opacity="0.42"/><circle cx="786" cy="307" r="2" fill="#DCE6FF" opacity="0.22"/><circle cx="269" cy="143" r="2" fill="#DCE6FF" opacity="0.49"/><circle cx="823" cy="339" r="0.9" fill="#DCE6FF" opacity="0.35"/><circle cx="318" cy="625" r="0.7" fill="#DCE6FF" opacity="0.13"/><circle cx="417" cy="607" r="1.1" fill="#DCE6FF" opacity="0.41"/><circle cx="564" cy="775" r="0.7" fill="#DCE6FF" opacity="0.36"/><circle cx="1329" cy="909" r="1.1" fill="#DCE6FF" opacity="0.32"/><circle cx="1239" cy="256" r="0.9" fill="#DCE6FF" opacity="0.37"/><circle cx="466" cy="437" r="1.1" fill="#DCE6FF" opacity="0.56"/><circle cx="663" cy="585" r="1.5" fill="#DCE6FF" opacity="0.48"/><circle cx="386" cy="424" r="1.5" fill="#DCE6FF" opacity="0.31"/><circle cx="786" cy="362" r="0.7" fill="#DCE6FF" opacity="0.48"/><circle cx="345" cy="540" r="1.5" fill="#DCE6FF" opacity="0.32"/><circle cx="1342" cy="370" r="0.9" fill="#DCE6FF" opacity="0.28"/><circle cx="250" cy="778" r="1.5" fill="#DCE6FF" opacity="0.26"/><circle cx="346" cy="656" r="1.5" fill="#DCE6FF" opacity="0.38"/><circle cx="139" cy="879" r="1.5" fill="#DCE6FF" opacity="0.17"/><circle cx="957" cy="683" r="0.9" fill="#DCE6FF" opacity="0.50"/><circle cx="641" cy="695" r="1.5" fill="#DCE6FF" opacity="0.37"/><circle cx="520" cy="824" r="1.5" fill="#DCE6FF" opacity="0.32"/><circle cx="60" cy="806" r="2" fill="#DCE6FF" opacity="0.62"/><circle cx="899" cy="311" r="0.7" fill="#DCE6FF" opacity="0.58"/><circle cx="1145" cy="165" r="0.7" fill="#DCE6FF" opacity="0.25"/><circle cx="1264" cy="463" r="1.1" fill="#DCE6FF" opacity="0.48"/><circle cx="1111" cy="338" r="0.9" fill="#DCE6FF" opacity="0.63"/><circle cx="1215" cy="334" r="2" fill="#DCE6FF" opacity="0.57"/><circle cx="503" cy="235" r="2" fill="#DCE6FF" opacity="0.35"/><circle cx="1158" cy="203" r="0.7" fill="#DCE6FF" opacity="0.33"/><circle cx="639" cy="725" r="1.1" fill="#DCE6FF" opacity="0.19"/><circle cx="979" cy="71" r="1.1" fill="#DCE6FF" opacity="0.16"/><circle cx="408" cy="393" r="0.7" fill="#DCE6FF" opacity="0.38"/><circle cx="319" cy="476" r="0.9" fill="#DCE6FF" opacity="0.14"/><circle cx="155" cy="94" r="1.1" fill="#DCE6FF" opacity="0.28"/><circle cx="413" cy="71" r="1.1" fill="#DCE6FF" opacity="0.26"/><circle cx="1100" cy="427" r="1.1" fill="#DCE6FF" opacity="0.28"/><circle cx="1096" cy="588" r="0.7" fill="#DCE6FF" opacity="0.53"/><circle cx="598" cy="896" r="0.7" fill="#DCE6FF" opacity="0.56"/><circle cx="557" cy="209" r="1.1" fill="#DCE6FF" opacity="0.49"/><circle cx="45" cy="480" r="0.9" fill="#DCE6FF" opacity="0.40"/><circle cx="497" cy="513" r="2" fill="#DCE6FF" opacity="0.37"/><circle cx="1011" cy="835" r="2" fill="#DCE6FF" opacity="0.26"/><circle cx="1176" cy="428" r="0.7" fill="#DCE6FF" opacity="0.58"/><circle cx="720" cy="105" r="0.9" fill="#DCE6FF" opacity="0.52"/><circle cx="1237" cy="441" r="2" fill="#DCE6FF" opacity="0.57"/><circle cx="1317" cy="531" r="1.1" fill="#DCE6FF" opacity="0.55"/><circle cx="936" cy="213" r="2" fill="#DCE6FF" opacity="0.60"/><circle cx="746" cy="455" r="0.9" fill="#DCE6FF" opacity="0.36"/><circle cx="610" cy="206" r="0.7" fill="#DCE6FF" opacity="0.40"/><circle cx="1380" cy="477" r="1.5" fill="#DCE6FF" opacity="0.46"/><circle cx="1094" cy="151" r="0.9" fill="#DCE6FF" opacity="0.18"/><circle cx="782" cy="763" r="0.9" fill="#DCE6FF" opacity="0.12"/><circle cx="1131" cy="826" r="0.9" fill="#DCE6FF" opacity="0.13"/><circle cx="54" cy="271" r="0.9" fill="#DCE6FF" opacity="0.13"/><circle cx="78" cy="585" r="0.7" fill="#DCE6FF" opacity="0.22"/><circle cx="449" cy="361" r="1.1" fill="#DCE6FF" opacity="0.19"/><circle cx="708" cy="725" r="1.5" fill="#DCE6FF" opacity="0.33"/><circle cx="1222" cy="881" r="1.5" fill="#DCE6FF" opacity="0.13"/><circle cx="52" cy="785" r="2" fill="#DCE6FF" opacity="0.63"/><circle cx="952" cy="883" r="1.5" fill="#DCE6FF" opacity="0.49"/><circle cx="573" cy="181" r="0.9" fill="#DCE6FF" opacity="0.43"/><circle cx="141" cy="449" r="0.7" fill="#DCE6FF" opacity="0.40"/><circle cx="255" cy="390" r="0.9" fill="#DCE6FF" opacity="0.62"/><circle cx="868" cy="644" r="1.1" fill="#DCE6FF" opacity="0.56"/><circle cx="36" cy="886" r="0.7" fill="#DCE6FF" opacity="0.14"/><circle cx="91" cy="438" r="1.1" fill="#DCE6FF" opacity="0.34"/><circle cx="835" cy="337" r="0.7" fill="#DCE6FF" opacity="0.23"/><circle cx="934" cy="126" r="0.7" fill="#DCE6FF" opacity="0.15"/><circle cx="830" cy="83" r="1.1" fill="#DCE6FF" opacity="0.49"/><circle cx="679" cy="61" r="1.5" fill="#DCE6FF" opacity="0.20"/><circle cx="207" cy="126" r="1.5" fill="#DCE6FF" opacity="0.48"/><circle cx="1294" cy="711" r="2" fill="#DCE6FF" opacity="0.35"/><circle cx="925" cy="105" r="1.1" fill="#DCE6FF" opacity="0.62"/><circle cx="576" cy="417" r="1.5" fill="#DCE6FF" opacity="0.40"/><circle cx="33" cy="142" r="2" fill="#DCE6FF" opacity="0.25"/><circle cx="405" cy="757" r="2" fill="#DCE6FF" opacity="0.59"/><circle cx="1087" cy="197" r="2" fill="#DCE6FF" opacity="0.59"/><circle cx="380" cy="130" r="2" fill="#DCE6FF" opacity="0.17"/>
+<!-- orbits -->
+<ellipse cx="700" cy="470" rx="610" ry="380" fill="none" stroke="#33406B" stroke-width="1.4" stroke-dasharray="3 9" opacity=".75"/>
+<ellipse cx="700" cy="470" rx="450" ry="285" fill="none" stroke="#3B4A7D" stroke-width="1.5" stroke-dasharray="7 8" opacity=".85"/>
+<ellipse cx="700" cy="470" rx="260" ry="165" fill="none" stroke="#46588F" stroke-width="1.6" stroke-dasharray="7 8"/>
+<circle cx="978" cy="812" r="2.1" fill="#8B95B2" opacity="0.18"/><circle cx="590" cy="843" r="1.3" fill="#8B95B2" opacity="0.19"/><circle cx="1130" cy="745" r="2.6" fill="#8B95B2" opacity="0.15"/><circle cx="1214" cy="662" r="1.4" fill="#8B95B2" opacity="0.35"/><circle cx="895" cy="825" r="2.2" fill="#8B95B2" opacity="0.36"/><circle cx="1019" cy="802" r="2.5" fill="#8B95B2" opacity="0.19"/><circle cx="1249" cy="631" r="2.4" fill="#8B95B2" opacity="0.15"/><circle cx="464" cy="814" r="1.4" fill="#8B95B2" opacity="0.40"/><circle cx="934" cy="818" r="3.0" fill="#8B95B2" opacity="0.15"/><circle cx="1270" cy="592" r="1.4" fill="#8B95B2" opacity="0.25"/><circle cx="1081" cy="760" r="3.1" fill="#8B95B2" opacity="0.21"/><circle cx="461" cy="829" r="1.8" fill="#8B95B2" opacity="0.26"/><circle cx="408" cy="803" r="2.3" fill="#8B95B2" opacity="0.38"/><circle cx="392" cy="807" r="2.3" fill="#8B95B2" opacity="0.35"/><circle cx="815" cy="845" r="1.2" fill="#8B95B2" opacity="0.31"/><circle cx="110" cy="580" r="2.1" fill="#8B95B2" opacity="0.16"/><circle cx="359" cy="779" r="2.0" fill="#8B95B2" opacity="0.39"/><circle cx="882" cy="842" r="2.3" fill="#8B95B2" opacity="0.28"/><circle cx="1045" cy="788" r="3.0" fill="#8B95B2" opacity="0.33"/><circle cx="361" cy="782" r="2.0" fill="#8B95B2" opacity="0.36"/><circle cx="796" cy="853" r="2.6" fill="#8B95B2" opacity="0.33"/><circle cx="470" cy="819" r="3.1" fill="#8B95B2" opacity="0.27"/><circle cx="759" cy="851" r="1.8" fill="#8B95B2" opacity="0.35"/><circle cx="163" cy="644" r="1.3" fill="#8B95B2" opacity="0.16"/><circle cx="888" cy="833" r="2.7" fill="#8B95B2" opacity="0.28"/><circle cx="1169" cy="713" r="2.9" fill="#8B95B2" opacity="0.35"/><circle cx="334" cy="775" r="1.6" fill="#8B95B2" opacity="0.34"/><circle cx="1013" cy="800" r="2.8" fill="#8B95B2" opacity="0.24"/><circle cx="1222" cy="657" r="1.9" fill="#8B95B2" opacity="0.37"/><circle cx="261" cy="732" r="2.9" fill="#8B95B2" opacity="0.37"/><circle cx="247" cy="737" r="2.2" fill="#8B95B2" opacity="0.24"/><circle cx="1240" cy="657" r="2.9" fill="#8B95B2" opacity="0.27"/><circle cx="1256" cy="619" r="2.2" fill="#8B95B2" opacity="0.17"/><circle cx="169" cy="660" r="2.7" fill="#8B95B2" opacity="0.17"/><circle cx="105" cy="571" r="2.9" fill="#8B95B2" opacity="0.33"/><circle cx="557" cy="841" r="1.7" fill="#8B95B2" opacity="0.40"/><circle cx="168" cy="667" r="2.8" fill="#8B95B2" opacity="0.35"/><circle cx="1154" cy="726" r="2.9" fill="#8B95B2" opacity="0.39"/><circle cx="186" cy="660" r="1.7" fill="#8B95B2" opacity="0.30"/><circle cx="596" cy="850" r="2.6" fill="#8B95B2" opacity="0.32"/><circle cx="1217" cy="660" r="2.3" fill="#8B95B2" opacity="0.23"/><circle cx="425" cy="806" r="2.0" fill="#8B95B2" opacity="0.33"/><circle cx="864" cy="837" r="2.4" fill="#8B95B2" opacity="0.30"/><circle cx="792" cy="849" r="1.9" fill="#8B95B2" opacity="0.24"/><circle cx="573" cy="842" r="1.9" fill="#8B95B2" opacity="0.25"/><circle cx="1031" cy="788" r="2.3" fill="#8B95B2" opacity="0.33"/>
+<path d="M205 300 A610 380 0 0 1 330 168" fill="none" stroke="#7C8DB8" stroke-width="2" opacity=".55"/>
+<path d="M330 168 l-16 2 9 14 z" fill="#7C8DB8" opacity=".8"/>
+<text x="278" y="190" font-size="18" fill="#8FA0C4" transform="rotate(-32 278 190)">公转</text>
+
+<!-- header -->
+<text x="52" y="66" font-size="42" font-weight="800" fill="#F4F7FF" letter-spacing="1">AI 太阳系全景图</text>
+<text x="54" y="98" font-size="19" fill="#8FA0C4">2026 年末 · AI 天体物理学</text>
+<line x1="54" y1="116" x2="250" y2="116" stroke="#F58A1F" stroke-width="3" stroke-linecap="round"/>
+<text x="1348" y="58" text-anchor="end" font-size="17" fill="#7E8DB0">数据与算力，是恒星燃料</text>
+<text x="1348" y="84" text-anchor="end" font-size="17" fill="#7E8DB0">轨道越外，离能力中心越远</text>
+
+<!-- Kimi comet tail -->
+<path d="M1185 125 L1062 214" stroke="url(#tail)" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+<path d="M1195 128 L1052 222" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+<path d="M1195 165 L1070 228" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+
+<!-- sun / GPT -->
+<circle cx="700" cy="470" r="168" fill="url(#sunglow)"/>
+<circle cx="700" cy="470" r="74" fill="url(#sun)" stroke="#FFD9A0" stroke-width="1.5"/>
+<g transform="translate(672.0,420.0) scale(2.3333)" opacity="1"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#3A1E00"/></g>
+<text x="700" y="516" text-anchor="middle" font-size="27" font-weight="800" fill="#3A1E00">GPT</text>
+<text x="700" y="570" text-anchor="middle" font-size="17" fill="#C8A165">自转一圈 ＝ 一个新模型</text>
+
+<!-- inner jokes -->
+<circle cx="440" cy="470" r="10" fill="#8A93AD" stroke="#C6CDDE" stroke-width="1.5"/>
+<text x="418" y="458" text-anchor="end" font-size="20" font-weight="700" fill="#C6CDDE">仓促更新</text><text x="418" y="482" text-anchor="end" font-size="16" fill="#93A0BC">引发群嘲</text>
+<circle cx="960" cy="470" r="10" fill="#8A93AD" stroke="#C6CDDE" stroke-width="1.5"/>
+<text x="982" y="458" text-anchor="start" font-size="20" font-weight="700" fill="#C6CDDE">算力顶不住</text><text x="982" y="482" text-anchor="start" font-size="16" fill="#93A0BC">开始偷偷降智</text>
+
+<!-- Gemini / Claude -->
+<circle cx="700" cy="305" r="50" fill="#4C8DFF" opacity=".13"/>
+<circle cx="700" cy="305" r="36" fill="url(#blue)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="687" cy="290" rx="15" ry="8" fill="#fff" opacity=".20" transform="rotate(-24 687 290)"/>
+<g transform="translate(678.0,283.0) scale(1.8333)" opacity="1"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="#FFFFFF"/></g>
+<text x="700" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#DCE6FF">Gemini</text><text x="700" y="256" text-anchor="middle" font-size="17" fill="#93A0BC">发布新模型，「震惊全场」</text>
+<circle cx="700" cy="635" r="50" fill="#D97742" opacity=".13"/>
+<circle cx="700" cy="635" r="36" fill="url(#terra)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="687" cy="620" rx="15" ry="8" fill="#fff" opacity=".20" transform="rotate(-24 687 620)"/>
+<g transform="translate(679.0,614.0) scale(1.7500)" opacity="1"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#FFF7ED"/></g>
+<text x="700" y="702" text-anchor="middle" font-size="25" font-weight="700" fill="#F0D3BE">Claude 阵营</text><text x="700" y="726" text-anchor="middle" font-size="17" fill="#93A0BC">长文本与编码 · Anthropic</text>
+
+<!-- DeepSeek -->
+<circle cx="390" cy="275" r="61" fill="#2E6BE6" opacity=".13"/>
+<circle cx="390" cy="275" r="47" fill="url(#deepblue)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="373" cy="255" rx="20" ry="10" fill="#fff" opacity=".20" transform="rotate(-24 373 255)"/>
+<g transform="translate(357.0,242.0) scale(2.7500)" opacity="1"><path d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45" fill="#FFFFFF"/></g>
+<text x="326" y="258" text-anchor="end" font-size="27" font-weight="700" fill="#A9C8FF">DeepSeek</text><text x="326" y="282" text-anchor="end" font-size="17" fill="#93A0BC">重登王座</text>
+<!-- Grok satellite -->
+<g stroke="#9AA6C2" stroke-width="2" fill="#1B2338">
+<rect x="812" y="194" width="30" height="20" rx="3" transform="rotate(-14 827 204)"/>
+<rect x="908" y="194" width="30" height="20" rx="3" transform="rotate(-14 923 204)"/>
+</g>
+<circle cx="875" cy="205" r="45" fill="#94A3B8" opacity=".13"/>
+<circle cx="875" cy="205" r="31" fill="url(#blackp)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="864" cy="192" rx="13" ry="7" fill="#fff" opacity=".20" transform="rotate(-24 864 192)"/>
+<g transform="translate(858.0,188.0) scale(1.4167)" opacity="1"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#FFFFFF"/></g>
+<text x="875" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#E5E9F5">Grok 观测卫星</text><text x="875" y="164" text-anchor="middle" font-size="16" fill="#93A0BC">@Grok is this true?</text>
+<!-- Kimi -->
+<circle cx="1035" cy="235" r="57" fill="#8B5CF6" opacity=".13"/>
+<circle cx="1035" cy="235" r="43" fill="url(#purple)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="1020" cy="217" rx="18" ry="9" fill="#fff" opacity=".20" transform="rotate(-24 1020 217)"/>
+<g transform="translate(1009.0,209.0) scale(2.1667)" opacity="1"><path d="M21.765.351C22.998.351 24 1.353 24 2.586S22.998 4.82 21.765 4.82h-1.974c-.15 0-.26-.12-.26-.26V2.586A2.237 2.237 0 0 1 21.765.35M9.41 13.388l8.447-8.377c.16-.16.07-.471-.14-.471h-4.55s-.1.02-.14.06l-9.099 9.029c-.14.14-.35.02-.35-.21V4.81c0-.15-.1-.27-.221-.27H.22c-.12 0-.22.12-.22.27v18.57c0 .15.1.27.22.27h3.137c.12 0 .22-.12.22-.27v-3.79c0-.08.03-.16.08-.21l2.826-2.796c.07-.07.16-.08.241-.03l7.546 5.551a8.9 8.9 0 0 0 4.018 1.493c.12.01.23-.11.23-.27V19.76c0-.14-.08-.25-.19-.26a5.8 5.8 0 0 1-2.355-.942l-6.533-4.73c-.14-.09-.15-.32-.03-.441" fill="#FFFFFF"/></g>
+<text x="1092" y="226" text-anchor="start" font-size="27" font-weight="700" fill="#D8CCFF">Kimi</text><text x="1092" y="250" text-anchor="start" font-size="17" fill="#93A0BC">长周期彗星，突然回归</text>
+<!-- Qwen family cluster -->
+<circle cx="1185" cy="455" r="57" fill="#7C3AED" opacity=".13"/>
+<circle cx="1185" cy="455" r="43" fill="url(#violet)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="1170" cy="437" rx="18" ry="9" fill="#fff" opacity=".20" transform="rotate(-24 1170 437)"/>
+<g transform="translate(1158.0,428.0) scale(2.2500)" opacity="1"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z" fill="#FFFFFF"/></g>
+<circle cx="1118" cy="505" r="17" fill="url(#violet)" stroke="rgba(255,255,255,.3)"/>
+<circle cx="1082" cy="532" r="12" fill="url(#violet)" opacity=".85"/>
+<circle cx="1056" cy="552" r="8" fill="url(#violet)" opacity=".7"/>
+<text x="1185" y="382" text-anchor="middle" font-size="26" font-weight="700" fill="#C4B5FD">Qwen 家族</text>
+<text x="1185" y="408" text-anchor="middle" font-size="17" fill="#93A0BC">0.5B → 72B 全尺寸</text>
+<text x="1042" y="582" font-size="15" fill="#A78BFA">0.5B</text>
+<text x="1098" y="548" font-size="15" fill="#A78BFA">7B</text>
+<text x="1136" y="500" font-size="15" fill="#A78BFA">32B</text>
+<text x="1242" y="440" font-size="16" font-weight="700" fill="#C4B5FD">72B</text>
+<!-- Llama -->
+<circle cx="190" cy="490" r="65" fill="#3D7BFF" opacity=".13"/>
+<circle cx="190" cy="490" r="51" fill="url(#blue)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="172" cy="469" rx="21" ry="11" fill="#fff" opacity=".20" transform="rotate(-24 172 469)"/>
+<g transform="translate(157.0,457.0) scale(2.7500)" opacity="1"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="#FFFFFF"/></g>
+<path d="M148 512 Q190 532 232 512" fill="none" stroke="#BFE0FF" stroke-width="3" opacity=".55"/>
+<text x="190" y="578" text-anchor="middle" font-size="27" font-weight="700" fill="#A8C0E8">Llama</text><text x="190" y="602" text-anchor="middle" font-size="17" fill="#93A0BC">气态巨行星，失去动力</text>
+<!-- GLM -->
+<circle cx="320" cy="685" r="59" fill="#F97316" opacity=".13"/>
+<circle cx="320" cy="685" r="45" fill="url(#orange)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="304" cy="666" rx="19" ry="10" fill="#fff" opacity=".20" transform="rotate(-24 304 666)"/>
+<g fill="#FFFFFF">
+<rect x="296" y="661" width="13" height="13" rx="2"/><rect x="314" y="661" width="13" height="13" rx="2"/><rect x="332" y="661" width="13" height="13" rx="2" opacity=".55"/>
+<rect x="296" y="679" width="13" height="13" rx="2"/><rect x="314" y="679" width="13" height="13" rx="2" opacity=".55"/><rect x="332" y="679" width="13" height="13" rx="2"/>
+<rect x="296" y="697" width="13" height="13" rx="2" opacity=".55"/><rect x="314" y="697" width="13" height="13" rx="2"/><rect x="332" y="697" width="13" height="13" rx="2"/>
+</g>
+<text x="258" y="672" text-anchor="end" font-size="27" font-weight="700" fill="#FDBA74">GLM</text><text x="258" y="696" text-anchor="end" font-size="17" fill="#93A0BC">异常变轨，逼近内圈</text>
+<!-- MiniMax -->
+<circle cx="1045" cy="650" r="53" fill="#64748B" opacity=".13"/>
+<circle cx="1045" cy="650" r="39" fill="url(#blackp)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="1031" cy="634" rx="16" ry="9" fill="#fff" opacity=".20" transform="rotate(-24 1031 634)"/>
+<g transform="translate(1020.0,625.0) scale(2.0833)" opacity="1"><path d="M11.43 3.92a.86.86 0 1 0-1.718 0v14.236a1.999 1.999 0 0 1-3.997 0V9.022a.86.86 0 1 0-1.718 0v3.87a1.999 1.999 0 0 1-3.997 0V11.49a.57.57 0 0 1 1.139 0v1.404a.86.86 0 0 0 1.719 0V9.022a1.999 1.999 0 0 1 3.997 0v9.134a.86.86 0 0 0 1.719 0V3.92a1.998 1.998 0 1 1 3.996 0v11.788a.57.57 0 1 1-1.139 0zm10.572 3.105a2 2 0 0 0-1.999 1.997v7.63a.86.86 0 0 1-1.718 0V3.923a1.999 1.999 0 0 0-3.997 0v16.16a.86.86 0 0 1-1.719 0V18.08a.57.57 0 1 0-1.138 0v2a1.998 1.998 0 0 0 3.996 0V3.92a.86.86 0 0 1 1.719 0v12.73a1.999 1.999 0 0 0 3.996 0V9.023a.86.86 0 1 1 1.72 0v6.686a.57.57 0 0 0 1.138 0V9.022a2 2 0 0 0-1.998-1.997" fill="#FFFFFF"/></g>
+<text x="1098" y="640" text-anchor="start" font-size="25" font-weight="700" fill="#E5E9F5">MiniMax</text><text x="1098" y="664" text-anchor="start" font-size="17" fill="#93A0BC">黑色小行星</text>
+<!-- you are here -->
+<circle cx="925" cy="577" r="8" fill="#FF5A5F" stroke="#FFD1D3" stroke-width="2"/>
+<circle cx="925" cy="577" r="17" fill="none" stroke="#FF5A5F" stroke-width="1.6" opacity=".45"/>
+<text x="925" y="622" text-anchor="middle" font-size="21" font-weight="700" fill="#FF8589">你在这里</text><text x="925" y="646" text-anchor="middle" font-size="16" fill="#93A0BC">外环，离太阳一整圈</text>
+<!-- MiMo -->
+<circle cx="845" cy="752" r="42" fill="#F97316" opacity=".13"/>
+<circle cx="845" cy="752" r="28" fill="url(#orange)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="835" cy="740" rx="12" ry="6" fill="#fff" opacity=".20" transform="rotate(-24 835 740)"/>
+<g transform="translate(828.0,735.0) scale(1.4167)" opacity="1"><path d="M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z" fill="#FFFFFF"/></g>
+<text x="845" y="808" text-anchor="middle" font-size="20" font-weight="700" fill="#FDBA74">小米 MiMo</text><text x="845" y="832" text-anchor="middle" font-size="15" fill="#93A0BC">端侧小行星</text>
+<!-- Doubao: official three-color ring mark -->
+<circle cx="978" cy="792" r="44" fill="#8B5CF6" opacity=".18"/>
+<circle cx="978" cy="792" r="34" fill="#F2F5FF" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+<g transform="translate(949.5,763.5) scale(2.375)"><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"/><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"/><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"/><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"/></g>
+<text x="1026" y="786" text-anchor="start" font-size="22" font-weight="700" fill="#BAE6FD">豆包</text><text x="1026" y="810" text-anchor="start" font-size="16" fill="#93A0BC">本土应用生态密集</text>
+<!-- Mistral -->
+<circle cx="1228" cy="718" r="55" fill="#F97316" opacity=".13"/>
+<circle cx="1228" cy="718" r="41" fill="url(#orange)" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+<ellipse cx="1213" cy="701" rx="17" ry="9" fill="#fff" opacity=".20" transform="rotate(-24 1213 701)"/>
+<g transform="translate(1202.0,692.0) scale(2.1667)" opacity="1"><path d="M17.143 3.429v3.428h-3.429v3.429h-3.428V6.857H6.857V3.43H3.43v13.714H0v3.428h10.286v-3.428H6.857v-3.429h3.429v3.429h3.429v-3.429h3.428v3.429h-3.428v3.428H24v-3.428h-3.43V3.429z" fill="#FFFFFF"/></g>
+<g><rect x="1252" y="662" width="9" height="18" fill="#2563EB"/><rect x="1261" y="662" width="9" height="18" fill="#F8FAFC"/><rect x="1270" y="662" width="9" height="18" fill="#DC2626"/></g>
+<text x="1228" y="792" text-anchor="middle" font-size="24" font-weight="700" fill="#FDBA74">Mistral</text><text x="1228" y="816" text-anchor="middle" font-size="16" fill="#93A0BC">坚守轨道主权</text>
+
+<line x1="52" y1="862" x2="1348" y2="862" stroke="#263258" stroke-width="1.2"/>
+<text x="700" y="894" text-anchor="middle" font-size="20" fill="#AAB6D2">轨道位置不等于能力，但决定了你看到什么。</text>
 </svg>
