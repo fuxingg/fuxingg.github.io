@@ -485,6 +485,45 @@
       margin: 2.4em 0;
     }
 
+    .prose .eq {
+      margin: 1.5em 0;
+      padding: 16px 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      font-family: var(--mono);
+      font-size: .88rem;
+      line-height: 2.3;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    .prose .eq .row { display: block; white-space: nowrap; }
+    .prose .eq .row + .row { margin-top: 4px; }
+
+    .prose .eq .frac {
+      display: inline-block;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 .2em;
+      line-height: 1.3;
+    }
+
+    .prose .eq .frac > span { display: block; padding: 0 .4em; }
+    .prose .eq .frac .num { border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; }
+    .prose .eq .frac .den { padding-top: 3px; }
+
+    .prose .eq .cap {
+      display: block;
+      font-family: var(--text);
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 8px;
+      white-space: normal;
+    }
+
     .prose img {
       display: block;
       max-width: 100%;

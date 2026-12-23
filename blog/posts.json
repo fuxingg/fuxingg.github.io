@@ -1,5 +1,18 @@
 [
   {
+    "slug": "bm25-still-used",
+    "chapter": "agent-engineering",
+    "title": "BM25 没被淘汰：它便宜，只认字面",
+    "date": "2026-12-23",
+    "minutes": 11,
+    "tags": [
+      "检索",
+      "RAG",
+      "BM25"
+    ],
+    "summary": "BM25 还在用的两个原因：索引成本接近零，字面匹配不会错。公式、参数该取什么值，以及它在 agent 召回里为什么反而更强。"
+  },
+  {
     "slug": "sleep-is-all-you-need",
     "chapter": "agent-engineering",
     "title": "Sleep Is All You Need",
