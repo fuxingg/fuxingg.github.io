@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect width="760" height="400" fill="#0C0F11"/>
+<text x="40" y="56" font-size="18" font-weight="600" fill="#E8EFEC">世界模型的规划半径：远目标会掉多少</text>
+<text x="40" y="82" font-size="12" fill="#8E9894">Meta-World 多任务 + BridgeData V2 真实机器人数据，同一规划预算下的成功率</text>
+<line x1="186.0" y1="112" x2="186.0" y2="332" stroke="#20262A" stroke-width="1"/>
+<text x="186.0" y="350" text-anchor="middle" font-size="11" fill="#8E9894">0%</text>
+<line x1="303.0" y1="112" x2="303.0" y2="332" stroke="#20262A" stroke-width="1"/>
+<text x="303.0" y="350" text-anchor="middle" font-size="11" fill="#8E9894">25%</text>
+<line x1="420.0" y1="112" x2="420.0" y2="332" stroke="#20262A" stroke-width="1"/>
+<text x="420.0" y="350" text-anchor="middle" font-size="11" fill="#8E9894">50%</text>
+<line x1="537.0" y1="112" x2="537.0" y2="332" stroke="#20262A" stroke-width="1"/>
+<text x="537.0" y="350" text-anchor="middle" font-size="11" fill="#8E9894">75%</text>
+<line x1="654.0" y1="112" x2="654.0" y2="332" stroke="#20262A" stroke-width="1"/>
+<text x="654.0" y="350" text-anchor="middle" font-size="11" fill="#8E9894">100%</text>
+<text x="40" y="146" font-size="13" fill="#B6C0BB" font-weight="400">纯想象，不做重规划</text>
+<rect x="186" y="130" width="107.6" height="21" rx="5" fill="#3A4A44" opacity="0.9"/>
+<text x="304.6" y="146" font-size="13" font-weight="600" fill="#9AA5A0">23%</text>
+<text x="40" y="198" font-size="13" fill="#B6C0BB" font-weight="400">+ MPC 反馈闭环</text>
+<rect x="186" y="182" width="140.4" height="21" rx="5" fill="#45564F" opacity="0.9"/>
+<text x="337.4" y="198" font-size="13" font-weight="600" fill="#9AA5A0">30%</text>
+<text x="40" y="250" font-size="13" fill="#B6C0BB" font-weight="400">想象到目标位置</text>
+<rect x="186" y="234" width="220.0" height="21" rx="5" fill="#52655C" opacity="0.9"/>
+<text x="417.0" y="250" font-size="13" font-weight="600" fill="#9AA5A0">47%</text>
+<text x="40" y="302" font-size="13" fill="#B6C0BB" font-weight="600">+ 近处专家子目标</text>
+<rect x="186" y="286" width="355.7" height="21" rx="5" fill="#35D97A" opacity="1"/>
+<text x="552.7" y="302" font-size="13" font-weight="600" fill="#35D97A">76%</text>
+<line x1="40" y1="368" x2="720" y2="368" stroke="#20262A" stroke-width="1"/>
+<text x="40" y="386" font-size="11" fill="#8E9894">有效半径：5 步 rollout 的预测器只对 5–10 步内目标可靠，而任务目标距离 16–53 步</text>
+<text x="720" y="386" text-anchor="end" font-size="11" fill="#8E9894">完美预测器（真实模拟器）：5 步 92% → 20 步 41%</text>
+</svg>

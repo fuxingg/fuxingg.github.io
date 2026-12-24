@@ -477,6 +477,8 @@
       line-height: 1.85;
       color: var(--fg);
       min-width: 0;
+      /* 长 URL 在窄屏会撑破页面，允许在无断点处折行 */
+      overflow-wrap: break-word;
     }
 
     .prose > *:first-child { margin-top: 0; }
@@ -644,6 +646,20 @@
         margin: 20px -4px;
         padding: 8px;
         border-radius: 14px;
+      }
+
+      /* 表格列宽会撑破窄屏，改为横向滚动 */
+      .prose table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .prose table::-webkit-scrollbar { height: 5px; }
+      .prose table::-webkit-scrollbar-thumb {
+        background: rgba(120, 130, 140, .35);
+        border-radius: 99px;
       }
     }
 

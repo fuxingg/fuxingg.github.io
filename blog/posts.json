@@ -1,5 +1,18 @@
 [
   {
+    "slug": "llm-vs-world-model",
+    "chapter": "agent-engineering",
+    "title": "LLM 在吞应用层，世界模型还没吞下物理世界",
+    "date": "2026-12-25",
+    "minutes": 13,
+    "tags": [
+      "世界模型",
+      "JEPA",
+      "行业观察"
+    ],
+    "summary": "GPT-6 Astra 把越界率从 48% 压到 0，V-JEPA 2 用 62 小时机器人数据学会抓放；但世界模型的规划半径只有 5 到 10 步。两边都有硬数字，两边都有天花板。"
+  },
+  {
     "slug": "bm25-still-used",
     "chapter": "agent-engineering",
     "title": "BM25 没被淘汰：它便宜，只认字面",
