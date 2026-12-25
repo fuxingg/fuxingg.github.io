@@ -2060,8 +2060,9 @@
 
           var self = this;
           var W = window.innerWidth, H = window.innerHeight;
-          var N = W < 640 ? 4 : 5;
-          var segW = W / N;
+          // 单张完整纸页：避免多段切片拼缝与多页错觉
+          var N = 1;
+          var segW = W;
           var curScroll = window.scrollY || window.pageYOffset || 0;
           var curSlug = currentSlug();
 
@@ -2103,17 +2104,14 @@
           this.wrapStyle(snap);
           snap.style.top = (-curScroll) + 'px';
 
-          var slicesOffset = [];
-          for (var k = 0; k < N; k++) {
-            slicesOffset.push(dir === 1 ? -k * segW : -(N - 1 - k) * segW);
-          }
+          var slicesOffset = [0];
 
           var segs = [], fronts = [], backs = [], frontShades = [], backShades = [];
           var parent = scene;
           for (var j = 0; j < N; j++) {
             var seg = document.createElement('div');
             seg.className = 'pf-seg';
-            seg.style.width = segW + 0.35 + 'px'; // 轻微重叠，避免 3D 拼缝出现发丝缝
+            seg.style.width = W + 'px';
             seg.style.height = H + 'px';
             if (dir === 1) {
               if (j === 0) { seg.style.left = '0'; seg.style.transformOrigin = '0% 50%'; }
@@ -2148,12 +2146,13 @@
             bSheet.className = 'pf-back-sheet';
             bSheet.style.width = W + 'px';
             bSheet.style.height = H + 'px';
-            bSheet.style.transform = 'translate3d(' + slicesOffset[j] + 'px,0,0)';
             var wm = document.createElement('div');
             wm.className = 'pf-watermark';
+            wm.style.transform = 'translate(-50%, -50%) scaleX(-1)';
             wm.textContent = 'f';
             var bf = document.createElement('div');
             bf.className = 'pf-back-foot';
+            bf.style.transform = 'scaleX(-1)';
             bf.textContent = dir === 1 ? 'FELIX · NEXT NOTE' : 'FELIX · PREVIOUS NOTE';
             bSheet.appendChild(wm);
             bSheet.appendChild(bf);
@@ -2245,15 +2244,8 @@
 
         renderState: function (st) {
           var p = st.p, N = st.N, dir = st.dir;
-          var A = 180 * Math.pow(p, 1.45);
-          var bend = (N < 5 ? 58 : 50) * Math.sin(Math.PI * p);
-          var cum = [];
-          for (var k = 0; k < N; k++) {
-            var u = N > 1 ? k / (N - 1) : 0;
-            // 根段角度恒为 A（单调不反转），弯曲量向自由端递增，模拟纸张卷起
-            var curl = A + bend * Math.pow(u, 1.3);
-            cum.push(dir === 1 ? -curl : curl);
-          }
+          var A = 180 * p;
+          var cum = [dir === 1 ? -A : A];
 
           var x = dir === 1 ? 0 : st.W, z = 0;
           var joints = [{ x: x, z: z }];
@@ -2267,7 +2259,7 @@
             var rad = cum[j] * Math.PI / 180;
             var cosA = Math.cos(rad), sinA = Math.sin(rad);
             var light = Math.abs(cosA);
-            var fAlpha = (0.06 + 0.24 * (1 - light)) * Math.sin(Math.PI * Math.min(1, p * 1.05)) + 0.04 * (1 - light);
+            var fAlpha = 0.04 + 0.16 * (1 - light);
             // 显式按法线方向用 display 开关正反面，避免嵌套 preserve-3d 下 backface-visibility 失效/缓存残影
             var frontFacing = Math.cos(rad) >= 0;
             if (st.fronts[j].style.display !== (frontFacing ? 'block' : 'none')) {
@@ -2275,17 +2267,18 @@
               st.backs[j].style.display = frontFacing ? 'none' : 'block';
             }
 
+            var lift = Math.max(0, -dir * sinA) * 0.06;
             if (dir === 1) {
               st.frontShades[j].style.background =
-                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 1.25).toFixed(3) + '), rgba(255,255,255,' +
-                (Math.max(0, -sinA) * 0.08).toFixed(3) + ') 45%, rgba(15,23,42,' + (fAlpha * 0.55).toFixed(3) + '))';
+                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 0.35).toFixed(3) + '), rgba(255,255,255,' +
+                lift.toFixed(3) + ') 60%, rgba(15,23,42,' + (fAlpha * 0.75).toFixed(3) + '))';
             } else {
               st.frontShades[j].style.background =
-                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 0.55).toFixed(3) + '), rgba(255,255,255,' +
-                (Math.max(0, sinA) * 0.08).toFixed(3) + ') 55%, rgba(15,23,42,' + (fAlpha * 1.25).toFixed(3) + '))';
+                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 0.75).toFixed(3) + '), rgba(255,255,255,' +
+                lift.toFixed(3) + ') 40%, rgba(15,23,42,' + (fAlpha * 0.35).toFixed(3) + '))';
             }
             st.backShades[j].style.background =
-              'linear-gradient(' + (dir === 1 ? '90deg' : '270deg') + ', rgba(15,23,42,' + (fAlpha * 1.2).toFixed(3) + '), rgba(15,23,42,' + (fAlpha * 0.35).toFixed(3) + '))';
+              'linear-gradient(' + (dir === 1 ? '90deg' : '270deg') + ', rgba(15,23,42,' + (fAlpha * 0.8).toFixed(3) + '), rgba(15,23,42,' + (fAlpha * 0.25).toFixed(3) + '))';
 
             var dx = dir === 1 ? st.segW : -st.segW;
             var rj = cum[j] * Math.PI / 180;
@@ -2302,7 +2295,7 @@
           });
           var edge = dir === 1 ? Math.max.apply(null, sxs) : Math.min.apply(null, sxs);
           var fadeEdge = dir === 1 ? Math.min(1, Math.max(0, edge) / 160) : Math.min(1, Math.max(0, st.W - edge) / 160);
-          var op = 0.8 * Math.sin(Math.PI * p) * fadeEdge;
+          var op = 0.55 * Math.sin(Math.PI * p) * fadeEdge;
           var peakRatio = dir === 1 ? 0.82 : 0.18;
           st.cast.style.opacity = op.toFixed(3);
           st.cast.style.transform = 'translate3d(' + (edge - st.cast.offsetWidth * peakRatio).toFixed(1) + 'px,0,0)';
@@ -2316,7 +2309,8 @@
           function frame(now) {
             if (st.done) return;
             var t = Math.min(1, (now - startT) / duration);
-            st.p = from + (to - from) * t;
+            var e = st.interactive ? t : (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+            st.p = from + (to - from) * e;
             self.renderState(st);
             if (t < 1) st.raf = requestAnimationFrame(frame);
             else {
