@@ -885,6 +885,218 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+
+    /* ---------- 上下篇纸页翻页 ---------- */
+    .post-pager {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      max-width: 968px;
+    }
+    .pager-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pager-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 124px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .85);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+      box-shadow:
+        0 1px 0 rgba(15, 23, 42, .04),
+        0 14px 30px -24px rgba(15, 23, 42, .28);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform .24s cubic-bezier(.2, .7, .3, 1), box-shadow .24s ease, border-color .2s ease;
+    }
+    /* 卡片底下垫一张纸，hover 时露出页边 */
+    .pager-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px 8px -6px 8px;
+      z-index: -1;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #eef3f8;
+      transition: transform .24s cubic-bezier(.2, .7, .3, 1);
+    }
+    .pager-card:hover:not(.is-disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(234, 88, 12, .32);
+      box-shadow: 0 18px 36px -24px rgba(15, 23, 42, .32);
+    }
+    .pager-card.is-prev:hover:not(.is-disabled)::before { transform: translate(-4px, 4px) rotate(-.8deg); }
+    .pager-card.is-next:hover:not(.is-disabled)::before { transform: translate(4px, 4px) rotate(.8deg); }
+    .pager-card.is-next { text-align: right; align-items: flex-end; }
+
+    .pager-dir {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pager-arrow { display: inline-block; transition: transform .24s ease; }
+    .pager-card.is-prev:hover:not(.is-disabled) .pager-arrow { transform: translateX(-3px); }
+    .pager-card.is-next:hover:not(.is-disabled) .pager-arrow { transform: translateX(3px); }
+
+    .pager-title {
+      font-family: var(--display);
+      font-weight: 650;
+      font-size: 1rem;
+      line-height: 1.42;
+      letter-spacing: -.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pager-meta {
+      margin-top: auto;
+      font-size: .76rem;
+      color: var(--muted-2);
+      font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pager-card.is-disabled {
+      background: rgba(255, 255, 255, .42);
+      border-color: var(--line);
+      box-shadow: none;
+      cursor: default;
+    }
+    .pager-card.is-disabled .pager-dir { color: var(--muted-2); }
+    .pager-card.is-disabled .pager-title { color: var(--muted-2); font-weight: 500; font-size: .92rem; }
+
+    .pager-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 16px;
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--muted-2);
+    }
+
+    /* 翻页动画层：只存在于动画期间，盖在真实 DOM 上 */
+    .pf-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .pf-stage *, .pf-stage *::before, .pf-stage *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+    .pf-under {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .pf-under-inner { position: absolute; left: 0; right: 0; margin: 0 auto; }
+    .pf-cast-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pf-cast {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .pf-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .pf-seg {
+      position: absolute;
+      top: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .pf-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .pf-front { background: #eef3f8; transform: translateZ(1px); }
+    .pf-slice {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      will-change: auto;
+    }
+    .pf-snap { position: absolute; margin: 0 auto; }
+    .pf-back {
+      transform: rotateY(180deg) translateZ(1px);
+      background: #f6f2e8;
+    }
+    .pf-back-sheet {
+      position: relative;
+      background-color: #f6f2e8;
+      background-image: repeating-linear-gradient(180deg, rgba(15, 23, 42, .022) 0, rgba(15, 23, 42, .022) 1px, transparent 1px, transparent 4px);
+      box-shadow: inset 0 0 90px rgba(15, 23, 42, .05);
+    }
+    .pf-watermark {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 150px;
+      line-height: 1;
+      color: rgba(15, 23, 42, .065);
+    }
+    .pf-back-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      text-align: center;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: rgba(15, 23, 42, .32);
+    }
+    .pf-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      .post-pager { margin-top: 48px; padding-top: 22px; }
+      .pager-grid { gap: 10px; }
+      .pager-card { min-height: 112px; padding: 14px 14px 12px; border-radius: 14px; }
+      .pager-title { font-size: .86rem; line-height: 1.4; }
+      .pager-meta { font-size: .68rem; }
+      .pager-foot { font-size: .7rem; }
+      .pf-watermark { font-size: 96px; }
+    }
     /* ================= 主题切换按钮 ================= */
     .theme-toggle {
       display: inline-flex;
@@ -1084,6 +1296,34 @@
       border-color: var(--line-strong);
     }
 
+
+    html[data-theme="dark"] .pager-card {
+      background: rgba(255, 255, 255, .045);
+      border-color: var(--line);
+      box-shadow: var(--glass-hi), 0 18px 34px -26px rgba(0, 0, 0, .9);
+    }
+    html[data-theme="dark"] .pager-card::before {
+      background: rgba(255, 255, 255, .02);
+      border-color: var(--line);
+    }
+    html[data-theme="dark"] .pager-card:hover:not(.is-disabled) {
+      border-color: rgba(53, 217, 122, .32);
+      background: rgba(255, 255, 255, .06);
+    }
+    html[data-theme="dark"] .pager-card.is-disabled {
+      background: rgba(255, 255, 255, .018);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+    html[data-theme="dark"] .pf-back,
+    html[data-theme="dark"] .pf-back-sheet {
+      background-color: #121715;
+      background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, .018) 0, rgba(255, 255, 255, .018) 1px, transparent 1px, transparent 4px);
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, .35);
+    }
+    html[data-theme="dark"] .pf-watermark { color: rgba(255, 255, 255, .04); }
+    html[data-theme="dark"] .pf-back-foot { color: rgba(255, 255, 255, .26); }
+
     @media (max-width: 960px) {
       html[data-theme="dark"] .toc {
         padding: 0 18px 16px;
@@ -1183,6 +1423,25 @@
           <nav id="tocNav"></nav>
         </aside>
       </div>
+
+      <nav class="post-pager" id="postPager" aria-label="上一篇与下一篇">
+        <div class="pager-grid">
+          <a class="pager-card is-prev" id="pagerPrev">
+            <span class="pager-dir"><span class="pager-arrow">←</span> 上一篇</span>
+            <span class="pager-title" id="pagerPrevTitle"></span>
+            <span class="pager-meta" id="pagerPrevMeta"></span>
+          </a>
+          <a class="pager-card is-next" id="pagerNext">
+            <span class="pager-dir">下一篇 <span class="pager-arrow">→</span></span>
+            <span class="pager-title" id="pagerNextTitle"></span>
+            <span class="pager-meta" id="pagerNextMeta"></span>
+          </a>
+        </div>
+        <div class="pager-foot">
+          <span id="pagerPos"></span>
+          <span id="pagerHint">左右滑动或按 ← → 键翻页</span>
+        </div>
+      </nav>
     </article>
 
 
@@ -1213,6 +1472,10 @@
       var tagsExpanded = false;
       var tocHeads = [];
       var tocLinks = [];
+      var mdCache = Object.create(null);
+      var mdInflight = Object.create(null);
+      var renderToken = 0;
+      var lastSwipeAt = 0;
 
       var CHAPTER_ORDER = ['personal-agent', 'agent-engineering'];
       var CHAPTERS = {
@@ -1394,16 +1657,87 @@
         box.textContent = msg;
       }
 
-      function showPost(slug) {
-        var p = posts.filter(function (x) { return x.slug === slug; })[0];
-        if (!p) { showError('没有找到这篇文章。'); return; }
+      function findPost(slug) {
+        return posts.filter(function (x) { return x.slug === slug; })[0] || null;
+      }
 
-        closeToc();
-        $('listView').hidden = true;
-        $('postView').hidden = false;
-        $('errorBox').hidden = true;
-        $('progress').classList.add('on');
+      function postIndex(slug) {
+        for (var i = 0; i < posts.length; i++) if (posts[i].slug === slug) return i;
+        return -1;
+      }
 
+      function neighborOf(slug, dir) {
+        var i = postIndex(slug);
+        if (i < 0) return null;
+        var n = posts[i + dir]; // dir = +1 下一篇（列表中靠后），-1 上一篇
+        return n || null;
+      }
+
+      function fetchMd(slug) {
+        if (mdCache[slug]) return Promise.resolve(mdCache[slug]);
+        if (mdInflight[slug]) return mdInflight[slug];
+        var pr = fetch('./posts/' + encodeURIComponent(slug) + '.md', { cache: 'no-cache' })
+          .then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          })
+          .then(function (md) {
+            mdCache[slug] = md;
+            delete mdInflight[slug];
+            return md;
+          })
+          .catch(function (err) {
+            delete mdInflight[slug];
+            throw err;
+          });
+        mdInflight[slug] = pr;
+        return pr;
+      }
+
+      function prefetchNeighbors(slug) {
+        var targets = [neighborOf(slug, -1), neighborOf(slug, 1)].filter(Boolean);
+        targets.forEach(function (t, i) {
+          var run = function () { fetchMd(t.slug).catch(function () {}); };
+          setTimeout(run, 320 + i * 180);
+        });
+      }
+
+      function jumpToTop() {
+        var prevBehavior = document.documentElement.style.scrollBehavior;
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        document.documentElement.style.scrollBehavior = prevBehavior;
+      }
+
+      function setPagerCard(aEl, titleEl, metaEl, target, dir) {
+        if (!target) {
+          aEl.removeAttribute('href');
+          aEl.classList.add('is-disabled');
+          aEl.setAttribute('aria-disabled', 'true');
+          titleEl.textContent = dir === -1 ? '已经是最新一篇' : '已经是最后一篇';
+          metaEl.textContent = dir === -1 ? '没有更新的文章了' : '已经读到尽头了';
+          return;
+        }
+        aEl.setAttribute('href', '#/post/' + target.slug);
+        aEl.classList.remove('is-disabled');
+        aEl.removeAttribute('aria-disabled');
+        titleEl.textContent = target.title;
+        var ch = CHAPTERS[chapterOf(target)];
+        metaEl.textContent = (ch ? ch.label : '') + ' · ' + target.date;
+      }
+
+      function renderPager(p) {
+        var idx = postIndex(p.slug);
+        var prev = neighborOf(p.slug, -1);
+        var next = neighborOf(p.slug, 1);
+        setPagerCard($('pagerPrev'), $('pagerPrevTitle'), $('pagerPrevMeta'), prev, -1);
+        setPagerCard($('pagerNext'), $('pagerNextTitle'), $('pagerNextMeta'), next, 1);
+        $('pagerPos').textContent = idx >= 0 ? '第 ' + (idx + 1) + ' / ' + posts.length + ' 篇 · 按时间倒序' : '';
+        var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        $('pagerHint').textContent = finePointer ? '左右滑动或按 ← → 键翻页' : '左右滑动切换上下篇';
+      }
+
+      function setPostChrome(p) {
         document.title = p.title + ' · Felix';
         $('postTitle').textContent = p.title;
         $('postSummary').textContent = p.summary || '';
@@ -1415,20 +1749,81 @@
         $('postTags').innerHTML = (p.tags || []).map(function (t) {
           return '<span class="mini-tag">' + escapeHtml(t) + '</span>';
         }).join('');
-        $('content').innerHTML = '<p style="color:var(--muted)">加载中…</p>';
-        $('toc').hidden = true;
+        renderPager(p);
+      }
 
-        fetch('./posts/' + encodeURIComponent(slug) + '.md', { cache: 'no-cache' })
-          .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.text();
+      function enterPostView() {
+        closeToc();
+        $('listView').hidden = true;
+        $('postView').hidden = false;
+        $('errorBox').hidden = true;
+        $('progress').classList.add('on');
+        $('toc').hidden = true;
+      }
+
+      function renderInto(md, root) {
+        renderMarkdownInto(md, root);
+      }
+
+      function mountPost(p, md) {
+        $('toc').hidden = true;
+        setPostChrome(p);
+        renderMarkdownInto(md, $('content'));
+        buildToc();
+        placeToc();
+      }
+
+      // 非动画切换（首次进入、hash 改变、前进后退）
+      function showPost(slug) {
+        var p = findPost(slug);
+        if (!p) { showError('没有找到这篇文章。'); return; }
+
+        var token = ++renderToken;
+        enterPostView();
+        setPostChrome(p);
+        jumpToTop();
+
+        if (mdCache[slug]) {
+          mountPost(p, mdCache[slug]);
+          prefetchNeighbors(slug);
+          return;
+        }
+
+        $('content').innerHTML = '<p style="color:var(--muted)">加载中…</p>';
+        fetchMd(slug)
+          .then(function (md) {
+            if (token !== renderToken || currentSlug() !== slug) return;
+            mountPost(p, md);
+            jumpToTop();
+            prefetchNeighbors(slug);
           })
-          .then(function (md) { renderMarkdown(md); buildToc(); window.scrollTo(0, 0); })
           .catch(function () {
+            if (token !== renderToken) return;
             $('content').innerHTML =
               '<div class="error-box">文章文件 <code>posts/' + escapeHtml(slug) + '.md</code> 加载失败。<br>' +
               '如果是直接双击打开的 HTML，请改用本地静态服务器访问（例如 <code>python -m http.server</code>）。</div>';
           });
+      }
+
+      // 动画翻到一半/落定时，把真实文章替换为目标文章（不触发 hashchange）
+      function commitPostImmediate(slug) {
+        var p = findPost(slug);
+        if (!p) return;
+        ++renderToken;
+        enterPostView();
+        if (mdCache[slug]) {
+          mountPost(p, mdCache[slug]);
+        } else {
+          setPostChrome(p);
+          $('content').innerHTML = '<p style="color:var(--muted)">加载中…</p>';
+          fetchMd(slug).then(function (md) {
+            if (currentSlug() === slug) mountPost(p, md);
+          });
+        }
+        history.pushState(null, '', '#/post/' + encodeURIComponent(slug));
+        jumpToTop();
+        onScroll();
+        prefetchNeighbors(slug);
       }
 
       function openLightbox(src, alt) {
@@ -1449,11 +1844,10 @@
         document.body.style.overflow = '';
       }
 
-      function renderMarkdown(md) {
+      function renderMarkdownInto(md, root) {
         marked.setOptions({ gfm: true, breaks: false });
         var rawHtml = marked.parse(md);
         var clean = DOMPurify.sanitize(rawHtml, { ADD_ATTR: ['target', 'rel'] });
-        var root = $('content');
         root.innerHTML = clean;
 
         root.querySelectorAll('img').forEach(function (img) {
@@ -1469,7 +1863,10 @@
 
         root.querySelectorAll('img').forEach(function (img) {
           img.style.cursor = 'zoom-in';
-          img.addEventListener('click', function () { openLightbox(img.src, img.alt); });
+          img.addEventListener('click', function () {
+            if (Date.now() - lastSwipeAt < 400) return;
+            openLightbox(img.src, img.alt);
+          });
         });
 
         root.querySelectorAll('a[href^="http"]').forEach(function (a) {
@@ -1575,6 +1972,14 @@
       }
 
       function route() {
+        // 外部 hash 变化（浏览器前进后退、文章内链跳转）优先：中止仍在进行的自动翻页
+        if (typeof turnCtl !== 'undefined' && turnCtl && turnCtl.active) {
+          var st0 = turnCtl.active;
+          st0.done = true;
+          cancelAnimationFrame(st0.raf);
+          if (st0.stage && st0.stage.parentNode) st0.stage.remove();
+          turnCtl.active = null;
+        }
         var m = location.hash.match(/^#\/post\/([\w-]+)/);
         if (m) { showPost(decodeURIComponent(m[1])); }
         else { showList(); }
@@ -1597,6 +2002,500 @@
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
       function escapeAttr(s) { return escapeHtml(s); }
+
+
+      /* ---------------- 纸页翻页与左右滑动手势 ----------------
+       * 参考开源几何：StPageFlip 的折痕投影思路 + 长文场景自适配。
+       * 长文不强行分页：用 N 段 3D 串联页片模拟“纸的弯曲”，翻过去时露出下方真实目标文章。
+       */
+      var turnCtl = {
+        active: null,
+        reduced: function () {
+          return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        },
+
+        ease: function (t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        },
+
+        // 构造当前文章的像素级快照（按当前滚动位置）
+        snapshotOf: function (slug, md, scrollTop) {
+          var pv = $('postView').cloneNode(true);
+          pv.removeAttribute('id');
+          pv.hidden = false;
+          var ids = pv.querySelectorAll('[id]');
+          for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+
+          var wrapClone = document.querySelector('main.wrap').cloneNode(false);
+          wrapClone.className = 'wrap pf-snap';
+          wrapClone.appendChild(pv);
+          return wrapClone;
+        },
+
+        wrapStyle: function (el) {
+          var real = document.querySelector('main.wrap');
+          var cs = window.getComputedStyle(real);
+          el.style.width = real.getBoundingClientRect().width + 'px';
+          el.style.padding = cs.padding;
+          el.style.boxSizing = 'border-box';
+          el.style.top = '0';
+          el.style.left = '0';
+          el.style.right = '0';
+          el.style.margin = '0 auto';
+        },
+
+        pageBg: function () {
+          var bodyBg = window.getComputedStyle(document.body).backgroundColor;
+          var bgImg = '';
+          try { bgImg = window.getComputedStyle(document.body, '::before').backgroundImage || ''; } catch (e) {}
+          return { color: bodyBg, image: bgImg };
+        },
+
+        start: function (target, dir, interactive) {
+          if (this.active || !target) return null;
+          if (this.reduced()) {
+            commitPostImmediate(target.slug);
+            return null;
+          }
+
+          var self = this;
+          var W = window.innerWidth, H = window.innerHeight;
+          var N = W < 640 ? 4 : 5;
+          var segW = W / N;
+          var curScroll = window.scrollY || window.pageYOffset || 0;
+          var curSlug = currentSlug();
+
+          closeToc();
+
+          var stage = document.createElement('div');
+          stage.className = 'pf-stage';
+          stage.setAttribute('aria-hidden', 'true');
+
+          var under = document.createElement('div');
+          under.className = 'pf-under';
+          var bg = this.pageBg();
+          under.style.backgroundColor = bg.color;
+          if (bg.image && bg.image !== 'none') {
+            under.style.backgroundImage = bg.image;
+            under.style.backgroundSize = W + 'px ' + H + 'px';
+          }
+          stage.appendChild(under);
+
+          // 投射在下方新页面上的移动阴影
+          var castWrap = document.createElement('div');
+          castWrap.className = 'pf-cast-wrap';
+          var cast = document.createElement('div');
+          cast.className = 'pf-cast';
+          cast.style.background = dir === 1
+            ? 'linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,.22) 55%, rgba(15,23,42,.30) 82%, rgba(15,23,42,0) 100%)'
+            : 'linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,.30) 18%, rgba(15,23,42,.22) 45%, rgba(15,23,42,0) 100%)';
+          castWrap.appendChild(cast);
+          stage.appendChild(castWrap);
+
+          var scene = document.createElement('div');
+          scene.className = 'pf-scene';
+          scene.style.perspective = Math.max(1650, W * 1.65) + 'px';
+          scene.style.perspectiveOrigin = (W / 2) + 'px ' + (H / 2) + 'px';
+          stage.appendChild(scene);
+
+          // 当前页快照（放入每段 front face 的不同切片）
+          var snap = this.snapshotOf(curSlug, mdCache[curSlug], curScroll);
+          this.wrapStyle(snap);
+          snap.style.top = (-curScroll) + 'px';
+
+          var slicesOffset = [];
+          for (var k = 0; k < N; k++) {
+            slicesOffset.push(dir === 1 ? -k * segW : -(N - 1 - k) * segW);
+          }
+
+          var segs = [], fronts = [], backs = [], frontShades = [], backShades = [];
+          var parent = scene;
+          for (var j = 0; j < N; j++) {
+            var seg = document.createElement('div');
+            seg.className = 'pf-seg';
+            seg.style.width = segW + 0.35 + 'px'; // 轻微重叠，避免 3D 拼缝出现发丝缝
+            seg.style.height = H + 'px';
+            if (dir === 1) {
+              if (j === 0) { seg.style.left = '0'; seg.style.transformOrigin = '0% 50%'; }
+              else { seg.style.left = '100%'; seg.style.transformOrigin = '0% 50%'; }
+            } else {
+              if (j === 0) { seg.style.right = '0'; seg.style.transformOrigin = '100% 50%'; }
+              else { seg.style.right = '100%'; seg.style.transformOrigin = '100% 50%'; }
+            }
+
+            var front = document.createElement('div');
+            front.className = 'pf-face pf-front';
+            var fSlice = document.createElement('div');
+            fSlice.className = 'pf-slice';
+            fSlice.style.width = W + 'px';
+            fSlice.style.height = H + 'px';
+            fSlice.style.backgroundColor = bg.color;
+            if (bg.image && bg.image !== 'none') {
+              fSlice.style.backgroundImage = bg.image;
+              fSlice.style.backgroundSize = W + 'px ' + H + 'px';
+            }
+            fSlice.style.transform = 'translate3d(' + slicesOffset[j] + 'px,0,0)';
+            fSlice.appendChild(j === 0 ? snap : snap.cloneNode(true));
+            var fShade = document.createElement('div');
+            fShade.className = 'pf-shade';
+            front.appendChild(fSlice);
+            front.appendChild(fShade);
+            seg.appendChild(front);
+
+            var back = document.createElement('div');
+            back.className = 'pf-face pf-back';
+            var bSheet = document.createElement('div');
+            bSheet.className = 'pf-back-sheet';
+            bSheet.style.width = W + 'px';
+            bSheet.style.height = H + 'px';
+            bSheet.style.transform = 'translate3d(' + slicesOffset[j] + 'px,0,0)';
+            var wm = document.createElement('div');
+            wm.className = 'pf-watermark';
+            wm.textContent = 'f';
+            var bf = document.createElement('div');
+            bf.className = 'pf-back-foot';
+            bf.textContent = dir === 1 ? 'FELIX · NEXT NOTE' : 'FELIX · PREVIOUS NOTE';
+            bSheet.appendChild(wm);
+            bSheet.appendChild(bf);
+            var bShade = document.createElement('div');
+            bShade.className = 'pf-shade';
+            back.appendChild(bSheet);
+            back.appendChild(bShade);
+            seg.appendChild(back);
+
+            fronts.push(front);
+            backs.push(back);
+            frontShades.push(fShade);
+            backShades.push(bShade);
+            segs.push(seg);
+            parent.appendChild(seg);
+            parent = seg;
+          }
+
+          // 用页面内联脚本立即挂载快照，确保首帧无闪烁
+          document.body.appendChild(stage);
+          // 首帧前强制同步当前页样式（如暗色图切换由 MutationObserver 异步执行，手动补一次）
+          stage.querySelectorAll('img[data-dark-src]').forEach(function () {});
+
+          var state = {
+            stage: stage, under: under, cast: cast, segs: segs,
+            fronts: fronts, backs: backs,
+            frontShades: frontShades, backShades: backShades,
+            W: W, H: H, N: N, segW: segW, dir: dir, target: target,
+            p: 0, interactive: !!interactive, committed: false, done: false,
+            raf: 0, underReady: false
+          };
+
+          this.active = state;
+          this.renderState(state);
+
+          // 把目标文章预渲染到下层，交互拖拽松手取消时下方仍是原文章，不会露馅
+          var underWrap = document.createElement('div');
+          underWrap.className = 'under-mount';
+          under.appendChild(underWrap);
+
+          var fillUnder = function (md) {
+            if (state.done) return;
+            // 构造一个与真实页面一致的 postView 预览放在 underWrap
+            var pv = document.createElement('article');
+            pv.hidden = false;
+
+            var backLink = document.createElement('span');
+            backLink.className = 'back';
+            backLink.textContent = '← 返回全部文章';
+            pv.appendChild(backLink);
+
+            var hdr = document.createElement('header');
+            hdr.className = 'post-head';
+            var ch = CHAPTERS[chapterOf(target)];
+            hdr.innerHTML =
+              '<div class="meta">' +
+                (ch ? '<span class="chapter-badge">' + escapeHtml(ch.label) + '</span>' : '') +
+                '<span>' + escapeHtml(target.date) + '</span>' +
+                '<span>' + (target.minutes || 5) + ' 分钟阅读</span>' +
+              '</div>' +
+              '<h1>' + escapeHtml(target.title) + '</h1>' +
+              '<p class="summary">' + escapeHtml(target.summary || '') + '</p>' +
+              '<div class="tags">' + (target.tags || []).map(function (t) {
+                return '<span class="mini-tag">' + escapeHtml(t) + '</span>';
+              }).join('') + '</div>';
+            pv.appendChild(hdr);
+
+            var grid = document.createElement('div');
+            grid.className = 'post-grid';
+            var prose = document.createElement('div');
+            prose.className = 'prose';
+            renderMarkdownInto(md, prose);
+            grid.appendChild(prose);
+            pv.appendChild(grid);
+
+            underWrap.className = 'wrap pf-snap';
+            self.wrapStyle(underWrap);
+            underWrap.style.top = '0';
+            underWrap.innerHTML = '';
+            underWrap.appendChild(pv);
+            state.underReady = true;
+          };
+
+          if (mdCache[target.slug]) fillUnder(mdCache[target.slug]);
+          else fetchMd(target.slug).then(fillUnder).catch(function () {});
+
+          return state;
+        },
+
+        renderState: function (st) {
+          var p = st.p, N = st.N, dir = st.dir;
+          var A = 180 * Math.pow(p, 1.45);
+          var bend = (N < 5 ? 58 : 50) * Math.sin(Math.PI * p);
+          var cum = [];
+          for (var k = 0; k < N; k++) {
+            var u = N > 1 ? k / (N - 1) : 0;
+            // 根段角度恒为 A（单调不反转），弯曲量向自由端递增，模拟纸张卷起
+            var curl = A + bend * Math.pow(u, 1.3);
+            cum.push(dir === 1 ? -curl : curl);
+          }
+
+          var x = dir === 1 ? 0 : st.W, z = 0;
+          var joints = [{ x: x, z: z }];
+          var localAngles = [];
+          for (var j = 0; j < N; j++) {
+            var local = j === 0 ? cum[0] : (cum[j] - cum[j - 1]);
+            localAngles.push(local);
+            st.segs[j].style.transform = 'rotateY(' + local.toFixed(2) + 'deg)';
+
+            // 正/背面受光渐变：折弯内侧偏暗，凸面有高光
+            var rad = cum[j] * Math.PI / 180;
+            var cosA = Math.cos(rad), sinA = Math.sin(rad);
+            var light = Math.abs(cosA);
+            var fAlpha = (0.06 + 0.24 * (1 - light)) * Math.sin(Math.PI * Math.min(1, p * 1.05)) + 0.04 * (1 - light);
+            // 显式按法线方向用 display 开关正反面，避免嵌套 preserve-3d 下 backface-visibility 失效/缓存残影
+            var frontFacing = Math.cos(rad) >= 0;
+            if (st.fronts[j].style.display !== (frontFacing ? 'block' : 'none')) {
+              st.fronts[j].style.display = frontFacing ? 'block' : 'none';
+              st.backs[j].style.display = frontFacing ? 'none' : 'block';
+            }
+
+            if (dir === 1) {
+              st.frontShades[j].style.background =
+                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 1.25).toFixed(3) + '), rgba(255,255,255,' +
+                (Math.max(0, -sinA) * 0.08).toFixed(3) + ') 45%, rgba(15,23,42,' + (fAlpha * 0.55).toFixed(3) + '))';
+            } else {
+              st.frontShades[j].style.background =
+                'linear-gradient(90deg, rgba(15,23,42,' + (fAlpha * 0.55).toFixed(3) + '), rgba(255,255,255,' +
+                (Math.max(0, sinA) * 0.08).toFixed(3) + ') 55%, rgba(15,23,42,' + (fAlpha * 1.25).toFixed(3) + '))';
+            }
+            st.backShades[j].style.background =
+              'linear-gradient(' + (dir === 1 ? '90deg' : '270deg') + ', rgba(15,23,42,' + (fAlpha * 1.2).toFixed(3) + '), rgba(15,23,42,' + (fAlpha * 0.35).toFixed(3) + '))';
+
+            var dx = dir === 1 ? st.segW : -st.segW;
+            var rj = cum[j] * Math.PI / 180;
+            x += dx * Math.cos(rj);
+            z += -dx * Math.sin(rj);
+            joints.push({ x: x, z: z });
+          }
+
+          // 投射阴影贴着纸页最外侧可见边缘，并随纸页转出屏幕而淡出
+          var persp = Math.max(1650, st.W * 1.65);
+          var perspOX = st.W / 2;
+          var sxs = joints.map(function (pt) {
+            return perspOX + (pt.x - perspOX) * (persp / Math.max(200, persp - pt.z));
+          });
+          var edge = dir === 1 ? Math.max.apply(null, sxs) : Math.min.apply(null, sxs);
+          var fadeEdge = dir === 1 ? Math.min(1, Math.max(0, edge) / 160) : Math.min(1, Math.max(0, st.W - edge) / 160);
+          var op = 0.8 * Math.sin(Math.PI * p) * fadeEdge;
+          var peakRatio = dir === 1 ? 0.82 : 0.18;
+          st.cast.style.opacity = op.toFixed(3);
+          st.cast.style.transform = 'translate3d(' + (edge - st.cast.offsetWidth * peakRatio).toFixed(1) + 'px,0,0)';
+        },
+
+        animateTo: function (st, to, duration, onDone) {
+          var self = this;
+          cancelAnimationFrame(st.raf);
+          var from = st.p;
+          var startT = performance.now();
+          function frame(now) {
+            if (st.done) return;
+            var t = Math.min(1, (now - startT) / duration);
+            st.p = from + (to - from) * t;
+            self.renderState(st);
+            if (t < 1) st.raf = requestAnimationFrame(frame);
+            else {
+              st.p = to;
+              self.renderState(st);
+              if (onDone) onDone();
+            }
+          }
+          st.raf = requestAnimationFrame(frame);
+        },
+
+        // 点击卡片或按键：直接翻到底
+        trigger: function (dir) {
+          if (this.active || $('postView').hidden) return;
+          var target = neighborOf(currentSlug(), dir);
+          if (!target) return;
+          var st = this.start(target, dir, false);
+          if (!st) return;
+          var self = this;
+          this.animateTo(st, 1, 680, function () {
+            commitPostImmediate(target.slug);
+            st.done = true;
+            st.stage.remove();
+            if (self.active === st) self.active = null;
+          });
+        },
+
+        finishInteractive: function (st, commit) {
+          var self = this;
+          var to = commit ? 1 : 0;
+          var dur = commit
+            ? Math.round(320 + (1 - st.p) * 240)
+            : Math.round(240 + st.p * 180);
+          this.animateTo(st, to, dur, function () {
+            if (commit && !st.committed) {
+              st.committed = true;
+              commitPostImmediate(st.target.slug);
+            }
+            st.done = true;
+            st.stage.remove();
+            if (self.active === st) self.active = null;
+          });
+        }
+      };
+
+      function canStartSwipe(e) {
+        if (turnCtl.active || $('postView').hidden || !posts.length) return false;
+        if (turnCtl.reduced()) return false;
+        if (!e.touches || e.touches.length !== 1) return false;
+        if ($('lightbox') && $('lightbox').classList.contains('on')) return false;
+        if ($('toc') && $('toc').classList.contains('open')) return false;
+        var el = e.target;
+        if (!el || !el.closest) return true;
+        // 横向可滚动块、表单控件里让位给原生滚动/输入
+        if (el.closest('pre, table, .eq, input, textarea, select')) return false;
+        return true;
+      }
+
+      (function bindSwipe() {
+        var tracking = false, locked = false, originX = 0, originY = 0, lockDx = 0, dir = 1, ctlState = null, trail = [];
+        var EDGE_GUARD = 28;
+
+        document.addEventListener('touchstart', function (e) {
+          tracking = false; locked = false; ctlState = null;
+          if (!canStartSwipe(e)) return;
+          var t = e.touches[0];
+          // 留出屏幕左右边缘，避免抢占 iOS 侧滑返回手势
+          if (t.clientX < EDGE_GUARD || t.clientX > window.innerWidth - EDGE_GUARD) return;
+          tracking = true;
+          originX = t.clientX; originY = t.clientY;
+          trail = [{ x: originX, t: Date.now() }];
+        }, { passive: true });
+
+        document.addEventListener('touchmove', function (e) {
+          if (!tracking) return;
+          if (!e.touches || e.touches.length !== 1) {
+            if (locked && ctlState) turnCtl.finishInteractive(ctlState, false);
+            tracking = false; locked = false; ctlState = null;
+            return;
+          }
+          var t = e.touches[0];
+          var dx = t.clientX - originX, dy = t.clientY - originY;
+
+          if (!locked) {
+            if (Math.abs(dx) < 11 && Math.abs(dy) < 11) return;
+            if (Math.abs(dy) >= Math.abs(dx) * 0.85) { tracking = false; return; } // 竖向滚动优先
+            if (Math.abs(dx) < 11) return;
+
+            var wantDir = dx < 0 ? 1 : -1;
+            var target = neighborOf(currentSlug(), wantDir);
+            if (!target) { tracking = false; return; }
+
+            locked = true;
+            dir = wantDir;
+            lockDx = dx;
+            trail = [{ x: t.clientX, t: Date.now() }];
+            ctlState = turnCtl.start(target, dir, true);
+            if (!ctlState) { tracking = false; locked = false; return; }
+          }
+
+          e.preventDefault();
+          var delta = dx - lockDx;
+          var raw = (dir === 1 ? -delta : delta) / (ctlState.W * 0.85);
+          ctlState.p = Math.max(0, Math.min(1, raw));
+
+          trail.push({ x: t.clientX, t: Date.now() });
+          while (trail.length > 6) trail.shift();
+          turnCtl.renderState(ctlState);
+        }, { passive: false });
+
+        function endTouch(e) {
+          if (!tracking) return;
+          tracking = false;
+          if (!locked || !ctlState) { locked = false; return; }
+          locked = false;
+          lastSwipeAt = Date.now();
+
+          var stObj = ctlState;
+          ctlState = null;
+
+          var now = Date.now();
+          var ref = trail[0];
+          for (var i = trail.length - 1; i >= 0; i--) {
+            if (now - trail[i].t >= 80) { ref = trail[i]; break; }
+            ref = trail[i];
+          }
+          var dt = Math.max(1, now - ref.t);
+          var lastX = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : trail[trail.length - 1].x;
+          var vx = (lastX - ref.x) / dt; // px/ms，左滑为负
+          var flick = (dir === 1 && vx < -0.42) || (dir === -1 && vx > 0.42);
+          turnCtl.finishInteractive(stObj, stObj.p > 0.28 || flick);
+        }
+
+        document.addEventListener('touchend', endTouch, { passive: true });
+        document.addEventListener('touchcancel', function () {
+          tracking = false;
+          if (locked && ctlState) turnCtl.finishInteractive(ctlState, false);
+          locked = false; ctlState = null;
+        }, { passive: true });
+
+        // 滑动结束后 350ms 内吞掉合成 click，避免误触文章链接/图片
+        document.addEventListener('click', function (e) {
+          if (Date.now() - lastSwipeAt < 350) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }, true);
+      })();
+
+      // 上下篇卡片：桌面鼠标悬停预取，点击走翻页动画
+      ;[['pagerPrev', -1], ['pagerNext', 1]].forEach(function (pair) {
+        var el = $(pair[0]), dir = pair[1];
+        if (!el) return;
+        el.addEventListener('pointerenter', function () {
+          var n = neighborOf(currentSlug(), dir);
+          if (n) fetchMd(n.slug).catch(function () {});
+        });
+        el.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          if (el.classList.contains('is-disabled')) return;
+          turnCtl.trigger(dir);
+        });
+      });
+
+      // 键盘 ← → 翻页（输入框/弹窗打开时不响应）
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var t = e.target;
+        if (t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+        if ($('postView').hidden) return;
+        if ($('lightbox') && $('lightbox').classList.contains('on')) return;
+        if ($('toc') && $('toc').classList.contains('open')) return;
+        var dir = e.key === 'ArrowLeft' ? -1 : 1; // ← 回到上一篇，→ 翻到下一篇
+        if (!neighborOf(currentSlug(), dir)) return;
+        e.preventDefault();
+        turnCtl.trigger(dir);
+      });
 
       window.addEventListener('hashchange', route);
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -1652,7 +2551,7 @@
         })
         .then(function (data) {
           posts = Array.isArray(data) ? data : [];
-          posts.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+          posts.sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
           renderFilters();
           renderList();
           route();
@@ -1678,7 +2577,7 @@
     }
 
     // 两张 BM25 图有浅色/暗色两版，按主题换文件
-    var RE = /bm25-(tf-saturation|failure-modes)\.svg$/;
+    var RE = /(bm25-(tf-saturation|failure-modes)|world-model-planning-limits)\.svg$/;
 
     function decorate() {
       var dark = isDark();
