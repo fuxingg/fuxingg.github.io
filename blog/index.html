@@ -900,39 +900,23 @@
     }
     .pager-card {
       position: relative;
+      z-index: 0;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 8px;
       min-height: 124px;
       padding: 20px 22px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, .85);
-      background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+      border: 1px solid var(--line);
+      background: #ffffff;
       box-shadow:
-        0 1px 0 rgba(15, 23, 42, .04),
-        0 14px 30px -24px rgba(15, 23, 42, .28);
+        0 1px 2px rgba(15, 23, 42, .04),
+        0 12px 28px -22px rgba(15, 23, 42, .20);
       text-decoration: none;
       color: var(--ink);
       transition: transform .24s cubic-bezier(.2, .7, .3, 1), box-shadow .24s ease, border-color .2s ease;
     }
-    /* 卡片底下垫一张纸，hover 时露出页边 */
-    .pager-card::before {
-      content: "";
-      position: absolute;
-      inset: 6px 8px -6px 8px;
-      z-index: -1;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: #eef3f8;
-      transition: transform .24s cubic-bezier(.2, .7, .3, 1);
-    }
-    .pager-card:hover:not(.is-disabled) {
-      transform: translateY(-2px);
-      border-color: rgba(234, 88, 12, .32);
-      box-shadow: 0 18px 36px -24px rgba(15, 23, 42, .32);
-    }
-    .pager-card.is-prev:hover:not(.is-disabled)::before { transform: translate(-4px, 4px) rotate(-.8deg); }
-    .pager-card.is-next:hover:not(.is-disabled)::before { transform: translate(4px, 4px) rotate(.8deg); }
     .pager-card.is-next { text-align: right; align-items: flex-end; }
 
     .pager-dir {
@@ -948,6 +932,8 @@
     .pager-card.is-next:hover:not(.is-disabled) .pager-arrow { transform: translateX(3px); }
 
     .pager-title {
+      width: 100%;
+      min-width: 0;
       font-family: var(--display);
       font-weight: 650;
       font-size: 1rem;
@@ -960,9 +946,15 @@
     }
     .pager-meta {
       margin-top: auto;
+      max-width: 100%;
+      min-width: 0;
       font-size: .76rem;
       color: var(--muted-2);
-      font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      font-family: var(--mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .pager-card.is-disabled {
       background: rgba(255, 255, 255, .42);
       border-color: var(--line);
@@ -1088,12 +1080,23 @@
       pointer-events: none;
     }
 
+    @media (hover: hover) {
+      .pager-card:hover:not(.is-disabled) {
+        transform: translateY(-2px);
+        border-color: rgba(234, 88, 12, .32);
+        box-shadow: 0 14px 32px -22px rgba(15, 23, 42, .26);
+      }
+    }
+    .pager-card:active:not(.is-disabled) { transform: scale(.985); }
+
     @media (max-width: 680px) {
       .post-pager { margin-top: 48px; padding-top: 22px; }
-      .pager-grid { gap: 10px; }
-      .pager-card { min-height: 112px; padding: 14px 14px 12px; border-radius: 14px; }
+      .pager-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+      .pager-card { min-height: 124px; padding: 14px 14px 12px; border-radius: 14px; }
       .pager-title { font-size: .86rem; line-height: 1.4; }
-      .pager-meta { font-size: .68rem; }
+      .pager-meta { font-size: .68rem; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.5; }
+      .pager-meta .pm-dot { display: none; }
+      .pager-meta .pm-date { display: block; }
       .pager-foot { font-size: .7rem; }
       .pf-watermark { font-size: 96px; }
     }
@@ -1301,10 +1304,6 @@
       background: rgba(255, 255, 255, .045);
       border-color: var(--line);
       box-shadow: var(--glass-hi), 0 18px 34px -26px rgba(0, 0, 0, .9);
-    }
-    html[data-theme="dark"] .pager-card::before {
-      background: rgba(255, 255, 255, .02);
-      border-color: var(--line);
     }
     html[data-theme="dark"] .pager-card:hover:not(.is-disabled) {
       border-color: rgba(53, 217, 122, .32);
@@ -1723,7 +1722,9 @@
         aEl.removeAttribute('aria-disabled');
         titleEl.textContent = target.title;
         var ch = CHAPTERS[chapterOf(target)];
-        metaEl.textContent = (ch ? ch.label : '') + ' · ' + target.date;
+        metaEl.innerHTML = (ch ? '<span class="pm-ch">' + escapeHtml(ch.label) + '</span>' : '') +
+          (ch ? '<span class="pm-dot"> · </span>' : '') +
+          '<span class="pm-date">' + escapeHtml(target.date) + '</span>';
       }
 
       function renderPager(p) {
