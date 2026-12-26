@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect width="760" height="430" fill="#FDFDFE"/>
+<defs>
+<marker id="ab" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#3C6FB8"/></marker>
+<marker id="ag" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#2E7D57"/></marker>
+<marker id="ao" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#C2410C"/></marker>
+<marker id="am" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#858FA3"/></marker>
+</defs>
+<circle cx="34" cy="28" r="5" fill="#3C6FB8"/>
+<text x="46" y="32" font-size="11.5" fill="#3C6FB8" text-anchor="start" font-weight="600">pass@k（k 次至少成功 1 次）</text>
+<circle cx="232" cy="28" r="5" fill="#C2410C"/>
+<text x="244" y="32" font-size="11.5" fill="#C2410C" text-anchor="start" font-weight="600">pass^k（k 次全部成功）</text>
+<text x="430" y="32" font-size="11" fill="#525B6E" text-anchor="start" font-weight="600">示例：单次成功率 p = 0.75</text>
+<line x1="66" y1="318.0" x2="396" y2="318.0" stroke="#525B6E" stroke-width="1"/>
+<text x="56" y="322.0" font-size="10" fill="#858FA3" text-anchor="end">0%</text>
+<line x1="66" y1="252.5" x2="396" y2="252.5" stroke="#E5E9F0" stroke-width="1"/>
+<text x="56" y="256.5" font-size="10" fill="#858FA3" text-anchor="end">25%</text>
+<line x1="66" y1="187.0" x2="396" y2="187.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="56" y="191.0" font-size="10" fill="#858FA3" text-anchor="end">50%</text>
+<line x1="66" y1="121.5" x2="396" y2="121.5" stroke="#E5E9F0" stroke-width="1"/>
+<text x="56" y="125.5" font-size="10" fill="#858FA3" text-anchor="end">75%</text>
+<line x1="66" y1="56.0" x2="396" y2="56.0" stroke="#E5E9F0" stroke-width="1"/>
+<text x="56" y="60.0" font-size="10" fill="#858FA3" text-anchor="end">100%</text>
+<line x1="144.22222222222223" y1="318.0" x2="144.22222222222223" y2="60.087199999999996" stroke="#858FA3" stroke-width="1" stroke-dasharray="3 3"/>
+<polyline points="74.0,121.5 109.1,72.4 144.2,60.1 179.3,57.0 214.4,56.3 249.6,56.1 284.7,56.0 319.8,56.0 354.9,56.0 390.0,56.0" fill="none" stroke="#3C6FB8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="74.0,121.5 109.1,170.6 144.2,207.5 179.3,235.1 214.4,255.8 249.6,271.4 284.7,283.0 319.8,291.8 354.9,298.3 390.0,303.2" fill="none" stroke="#C2410C" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="74.0" cy="121.5" r="3.4" fill="#3C6FB8"/>
+<circle cx="109.11111111111111" cy="72.375" r="3.4" fill="#3C6FB8"/>
+<circle cx="144.22222222222223" cy="60.09375" r="3.4" fill="#3C6FB8"/>
+<circle cx="179.33333333333331" cy="57.0234375" r="3.4" fill="#3C6FB8"/>
+<circle cx="214.44444444444446" cy="56.255859375" r="3.4" fill="#3C6FB8"/>
+<circle cx="249.55555555555554" cy="56.06396484375" r="3.4" fill="#3C6FB8"/>
+<circle cx="284.66666666666663" cy="56.0159912109375" r="3.4" fill="#3C6FB8"/>
+<circle cx="319.77777777777777" cy="56.003997802734375" r="3.4" fill="#3C6FB8"/>
+<circle cx="354.8888888888889" cy="56.000999450683594" r="3.4" fill="#3C6FB8"/>
+<circle cx="390.0" cy="56.0002498626709" r="3.4" fill="#3C6FB8"/>
+<circle cx="74.0" cy="121.5" r="3.4" fill="#C2410C"/>
+<circle cx="109.11111111111111" cy="170.625" r="3.4" fill="#C2410C"/>
+<circle cx="144.22222222222223" cy="207.46875" r="3.4" fill="#C2410C"/>
+<circle cx="179.33333333333331" cy="235.1015625" r="3.4" fill="#C2410C"/>
+<circle cx="214.44444444444446" cy="255.826171875" r="3.4" fill="#C2410C"/>
+<circle cx="249.55555555555554" cy="271.36962890625" r="3.4" fill="#C2410C"/>
+<circle cx="284.66666666666663" cy="283.0272216796875" r="3.4" fill="#C2410C"/>
+<circle cx="319.77777777777777" cy="291.7704162597656" r="3.4" fill="#C2410C"/>
+<circle cx="354.8888888888889" cy="298.3278121948242" r="3.4" fill="#C2410C"/>
+<circle cx="390.0" cy="303.24585914611816" r="3.4" fill="#C2410C"/>
+<circle cx="74.0" cy="121.5" r="5.5" fill="#FDFDFE" stroke="#3C6FB8" stroke-width="2"/>
+<circle cx="144.22222222222223" cy="60.09375" r="5" fill="#FDFDFE" stroke="#3C6FB8" stroke-width="2"/>
+<circle cx="144.22222222222223" cy="207.46875" r="5" fill="#FDFDFE" stroke="#C2410C" stroke-width="2"/>
+<line x1="149.22222222222223" y1="64.09375" x2="196" y2="106" stroke="#3C6FB8" stroke-width="1"/>
+<text x="202" y="104" font-size="11.5" fill="#3C6FB8" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">pass@3 = 98.4%</text>
+<text x="202" y="121" font-size="10" fill="#525B6E" text-anchor="start">（1 − 0.25³）</text>
+<line x1="149.22222222222223" y1="205.46875" x2="196" y2="184" stroke="#C2410C" stroke-width="1"/>
+<text x="202" y="182" font-size="11.5" fill="#C2410C" text-anchor="start" font-weight="700" font-family="ui-monospace,Menlo,Consolas,monospace">pass^3 = 42.2%</text>
+<text x="202" y="199" font-size="10" fill="#525B6E" text-anchor="start">（0.75³，近似 42%）</text>
+<text x="82.0" y="109.5" font-size="9.5" fill="#858FA3" text-anchor="start">k=1 重合</text>
+<text x="74.0" y="338" font-size="10" fill="#858FA3" text-anchor="middle">1</text>
+<text x="109.11111111111111" y="338" font-size="10" fill="#858FA3" text-anchor="middle">2</text>
+<text x="144.22222222222223" y="338" font-size="10" fill="#858FA3" text-anchor="middle">3</text>
+<text x="179.33333333333331" y="338" font-size="10" fill="#858FA3" text-anchor="middle">4</text>
+<text x="214.44444444444446" y="338" font-size="10" fill="#858FA3" text-anchor="middle">5</text>
+<text x="249.55555555555554" y="338" font-size="10" fill="#858FA3" text-anchor="middle">6</text>
+<text x="284.66666666666663" y="338" font-size="10" fill="#858FA3" text-anchor="middle">7</text>
+<text x="319.77777777777777" y="338" font-size="10" fill="#858FA3" text-anchor="middle">8</text>
+<text x="354.8888888888889" y="338" font-size="10" fill="#858FA3" text-anchor="middle">9</text>
+<text x="390.0" y="338" font-size="10" fill="#858FA3" text-anchor="middle">10</text>
+<text x="238.0" y="362" font-size="10.5" fill="#525B6E" text-anchor="middle" font-weight="600">试验次数 k</text>
+<rect x="434" y="56" width="306" height="104" rx="10" fill="#EDF3FC" stroke="#C6D7F2" stroke-width="1"/>
+<text x="448" y="80" font-size="12" fill="#3C6FB8" text-anchor="start" font-weight="700">两种口径回答不同问题</text>
+<text x="448" y="102" font-size="10.5" fill="#525B6E" text-anchor="start">pass@k 测「上限 / 运气最好的一次」</text>
+<text x="448" y="122" font-size="10.5" fill="#525B6E" text-anchor="start">pass^k 测「每次都稳定交付」</text>
+<text x="448" y="142" font-size="10.5" fill="#525B6E" text-anchor="start">k 增大时，一个趋 100%，一个趋 0</text>
+<rect x="434" y="172" width="306" height="104" rx="10" fill="#FFF4ED" stroke="#F5C8AD" stroke-width="1"/>
+<text x="448" y="196" font-size="12" fill="#C2410C" text-anchor="start" font-weight="700">τ-bench 实测（GPT-4o FC）</text>
+<text x="448" y="218" font-size="10.5" fill="#525B6E" text-anchor="start">零售域 pass^1 ≈ 61%，pass^8 &lt; 25%</text>
+<text x="448" y="238" font-size="10.5" fill="#525B6E" text-anchor="start">航空域 pass^1 ≈ 35%</text>
+<text x="448" y="258" font-size="10.5" fill="#525B6E" text-anchor="start">用户与模型采样都带来波动</text>
+<rect x="434" y="288" width="306" height="104" rx="10" fill="#F6F7FA" stroke="#E2E6EE" stroke-width="1"/>
+<text x="448" y="312" font-size="12" fill="#1E2430" text-anchor="start" font-weight="700">长链路复利衰减（N = 50 步）</text>
+<text x="448" y="334" font-size="10.5" fill="#525B6E" text-anchor="start">每步全对率 p = 0.99 → 全对约 60.5%</text>
+<text x="448" y="354" font-size="10.5" fill="#525B6E" text-anchor="start">每步全对率 p = 0.95 → 全对仅约 7.7%</text>
+<text x="448" y="384" font-size="9.5" fill="#858FA3" text-anchor="start">（假设各步独立，仅作量级直觉）</text>
+<text x="24" y="414" font-size="9.5" fill="#858FA3" text-anchor="start">注：曲线与连乘示例假设各次试验独立同分布（i.i.d.）。来源：Anthropic《Demystifying evals for AI agents》；τ-bench (arXiv:2406.12045)。</text>
+</svg>

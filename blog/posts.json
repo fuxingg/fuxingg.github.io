@@ -1,5 +1,18 @@
 [
   {
+    "slug": "agent-evaluation-benchmarks",
+    "chapter": "agent-engineering",
+    "title": "Agent 评测基准横评：美团白皮书的落地框架与行业共识",
+    "date": "2026-12-26",
+    "minutes": 19,
+    "tags": [
+      "Agent",
+      "评测",
+      "Benchmark"
+    ],
+    "summary": "以美团《Agent 评测白皮书》为主参考，交叉核对 Anthropic、OpenAI 两次基准审计、METR、τ-bench、OSWorld 2.0 与 Gaia2：公开榜为何不能直接当上线依据，pass@k 与 pass^k 怎么算，尺子又该如何校准。"
+  },
+  {
     "slug": "llm-vs-world-model",
     "chapter": "agent-engineering",
     "title": "LLM 在吞应用层，世界模型还没吞下物理世界",
