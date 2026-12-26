@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" width="760" height="552" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<defs>
+</defs>
+<rect width="760" height="552" fill="#0C0F11"/>
+<text x="24" y="32" font-size="13.5" fill="#E6EDE9" text-anchor="start" font-weight="700">按论文附录表 5 重绘：教师模型能力门槛，7B 不能自举蒸馏，Kimi-K2.5 可以</text>
+<rect x="24" y="48" width="13" height="13" rx="3" fill="#94A3B8"/>
+<text x="42" y="59" font-size="10.8" fill="#E6EDE9" text-anchor="start">Base model（裸底座）</text>
+<rect x="184" y="48" width="13" height="13" rx="3" fill="#4ECB8D"/>
+<text x="202" y="59" font-size="10.8" fill="#E6EDE9" text-anchor="start">SkillRL（policy model 自提炼当教师）</text>
+<rect x="470" y="48" width="13" height="13" rx="3" fill="#5AA9E6"/>
+<text x="488" y="59" font-size="10.8" fill="#E6EDE9" text-anchor="start">SkillRL（o3 当教师）</text>
+<rect x="20" y="80" width="352" height="366" rx="11" fill="#151B1E" stroke="#272E32" stroke-width="1"/>
+<text x="196" y="106" font-size="12.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">ALFWorld 成功率（%）</text>
+<line x1="46" y1="396.0" x2="346" y2="396.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="40" y="399.5" font-size="9.5" fill="#7E8A86" text-anchor="end">0</text>
+<line x1="46" y1="273.5" x2="346" y2="273.5" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="40" y="277.0" font-size="9.5" fill="#7E8A86" text-anchor="end">50</text>
+<line x1="46" y1="150.99999999999997" x2="346" y2="150.99999999999997" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="40" y="154.49999999999997" font-size="9.5" fill="#7E8A86" text-anchor="end">100</text>
+<rect x="66" y="359.74" width="31" height="36.260000000000005" rx="4" fill="#94A3B8"/>
+<text x="81.5" y="352.74" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">14.8</text>
+<text x="81.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">Base</text>
+<rect x="106" y="291.875" width="31" height="104.12500000000001" rx="4" fill="#4ECB8D"/>
+<text x="121.5" y="284.875" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">42.5</text>
+<text x="121.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">自提炼</text>
+<rect x="146" y="175.74499999999998" width="31" height="220.25500000000002" rx="4" fill="#5AA9E6"/>
+<text x="161.5" y="168.74499999999998" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">89.9</text>
+<text x="161.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">o3</text>
+<text x="121.5" y="433" font-size="11.4" fill="#E6EDE9" text-anchor="middle" font-weight="700">Qwen2.5-7B</text>
+<rect x="224" y="221.55999999999997" width="31" height="174.44000000000003" rx="4" fill="#94A3B8"/>
+<text x="239.5" y="214.55999999999997" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">71.2</text>
+<text x="239.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">Base</text>
+<rect x="264" y="179.17499999999998" width="31" height="216.82500000000002" rx="4" fill="#4ECB8D"/>
+<text x="279.5" y="172.17499999999998" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">88.5</text>
+<text x="279.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">自提炼</text>
+<rect x="304" y="172.06999999999996" width="31" height="223.93000000000004" rx="4" fill="#5AA9E6"/>
+<text x="319.5" y="165.06999999999996" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">91.4</text>
+<text x="319.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">o3</text>
+<text x="279.5" y="433" font-size="11.4" fill="#E6EDE9" text-anchor="middle" font-weight="700">Kimi-K2.5*</text>
+<rect x="388" y="80" width="352" height="366" rx="11" fill="#151B1E" stroke="#272E32" stroke-width="1"/>
+<text x="564" y="106" font-size="12.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">WebShop 成功率（%）</text>
+<line x1="414" y1="396.0" x2="714" y2="396.0" stroke="#94A3B8" stroke-width="1"/>
+<text x="408" y="399.5" font-size="9.5" fill="#7E8A86" text-anchor="end">0</text>
+<line x1="414" y1="273.5" x2="714" y2="273.5" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="408" y="277.0" font-size="9.5" fill="#7E8A86" text-anchor="end">50</text>
+<line x1="414" y1="150.99999999999997" x2="714" y2="150.99999999999997" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="408" y="154.49999999999997" font-size="9.5" fill="#7E8A86" text-anchor="end">100</text>
+<rect x="434" y="376.89" width="31" height="19.11" rx="4" fill="#94A3B8"/>
+<text x="449.5" y="369.89" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">7.8</text>
+<text x="449.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">Base</text>
+<rect x="474" y="347.98" width="31" height="48.02000000000001" rx="4" fill="#4ECB8D"/>
+<text x="489.5" y="340.98" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">19.6</text>
+<text x="489.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">自提炼</text>
+<rect x="514" y="217.885" width="31" height="178.115" rx="4" fill="#5AA9E6"/>
+<text x="529.5" y="210.885" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">72.7</text>
+<text x="529.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">o3</text>
+<text x="489.5" y="433" font-size="11.4" fill="#E6EDE9" text-anchor="middle" font-weight="700">Qwen2.5-7B</text>
+<rect x="592" y="283.545" width="31" height="112.455" rx="4" fill="#94A3B8"/>
+<text x="607.5" y="276.545" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">45.9</text>
+<text x="607.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">Base</text>
+<rect x="632" y="216.16999999999996" width="31" height="179.83000000000004" rx="4" fill="#4ECB8D"/>
+<text x="647.5" y="209.16999999999996" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">73.4</text>
+<text x="647.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">自提炼</text>
+<rect x="672" y="205.88" width="31" height="190.12" rx="4" fill="#5AA9E6"/>
+<text x="687.5" y="198.88" font-size="10.2" fill="#E6EDE9" text-anchor="middle" font-weight="700">77.6</text>
+<text x="687.5" y="411" font-size="9.8" fill="#A6B0AC" text-anchor="middle">o3</text>
+<text x="647.5" y="433" font-size="11.4" fill="#E6EDE9" text-anchor="middle" font-weight="700">Kimi-K2.5*</text>
+<text x="196" y="388" font-size="1" fill="#E6EDE9" text-anchor="start"></text>
+<rect x="20" y="462" width="720" height="76" rx="10" fill="#121E30" stroke="#264B69" stroke-width="1"/>
+<text x="34" y="485" font-size="11" fill="#E6EDE9" text-anchor="start">读表要点：Qwen2.5-7B 自己当教师只能把 ALFWorld 从 14.8% 拉到 42.5%，远不如 o3 教的 89.9%；</text>
+<text x="34" y="507" font-size="11" fill="#6BB8F0" text-anchor="start" font-weight="700">Kimi-K2.5 不请 o3、纯靠自己试错提炼就能到 88.5%（WebShop 73.4%），已非常接近 7B+o3 的水平。</text>
+<text x="34" y="528" font-size="9.8" fill="#7E8A86" text-anchor="start">*Kimi-K2.5 参数规模按论文正文记述为 1.1T（在 Tinker 平台训练）；自提炼指同时替代技能蒸馏与 SFT 示范教师。</text>
+</svg>

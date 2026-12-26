@@ -1,5 +1,19 @@
 [
   {
+    "slug": "skillrl-paper-deep-dive",
+    "chapter": "agent-engineering",
+    "title": "把经验炼成技能：SkillRL 论文精读与源码核查",
+    "date": "2026-12-26",
+    "minutes": 22,
+    "tags": [
+      "Agent",
+      "SkillRL",
+      "强化学习",
+      "论文精读"
+    ],
+    "summary": "从牧云的抖音解读视频切入，对照 NeurIPS 2026 论文 SkillRL（arXiv:2602.08234v2）原文与官方开源代码逐条核查：为什么记忆加进 GRPO 反而掉分，89.9% 里初始技能库、冷启动 SFT 与递归进化各占多少，o3 教师有多关键，以及代码和正文没对齐的 7 处细节。"
+  },
+  {
     "slug": "agent-evaluation-benchmarks",
     "chapter": "agent-engineering",
     "title": "Agent 评测基准横评：美团白皮书的落地框架与行业共识",

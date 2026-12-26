@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590" width="760" height="590" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<defs>
+<marker id="ab" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#5AA9E6"/></marker>
+</defs>
+<rect width="760" height="590" fill="#0C0F11"/>
+<text x="24" y="32" font-size="13.5" fill="#E6EDE9" text-anchor="start" font-weight="700">按论文表 3 重绘：组件消融对比（平均成功率 %，数字为原文精确值）</text>
+<rect x="500" y="18" width="14" height="14" rx="3" fill="#5AA9E6"/>
+<text x="520" y="30" font-size="11" fill="#E6EDE9" text-anchor="start">ALFWorld</text>
+<rect x="598" y="18" width="14" height="14" rx="3" fill="#4ECB8D"/>
+<text x="618" y="30" font-size="11" fill="#E6EDE9" text-anchor="start">WebShop</text>
+<text x="654" y="74" font-size="10" fill="#7E8A86" text-anchor="middle">ALF / WS</text>
+<text x="654" y="90" font-size="10.5" fill="#7E8A86" text-anchor="middle">较完整变化</text>
+<line x1="262.0" y1="96" x2="262.0" y2="498" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="262.0" y="90" font-size="10" fill="#7E8A86" text-anchor="middle">0</text>
+<line x1="339.5" y1="96" x2="339.5" y2="498" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="339.5" y="90" font-size="10" fill="#7E8A86" text-anchor="middle">25</text>
+<line x1="417.0" y1="96" x2="417.0" y2="498" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="417.0" y="90" font-size="10" fill="#7E8A86" text-anchor="middle">50</text>
+<line x1="494.5" y1="96" x2="494.5" y2="498" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="494.5" y="90" font-size="10" fill="#7E8A86" text-anchor="middle">75</text>
+<line x1="572.0" y1="96" x2="572.0" y2="498" stroke="#272E32" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="572.0" y="90" font-size="10" fill="#7E8A86" text-anchor="middle">100</text>
+<text x="24" y="126" font-size="11.6" fill="#E6EDE9" text-anchor="start" font-weight="700">完整 SkillRL</text>
+<text x="24" y="145" font-size="10.3" fill="#A6B0AC" text-anchor="start">完整分层技能库 + SFT + 进化</text>
+<rect x="262" y="112" width="278.69" height="21" rx="4" fill="#5AA9E6"/>
+<text x="546.69" y="127" font-size="10.8" fill="#6BB8F0" text-anchor="start" font-weight="700">89.9</text>
+<rect x="262" y="139" width="225.37" height="21" rx="4" fill="#4ECB8D"/>
+<text x="493.37" y="154" font-size="10.8" fill="#4ECB8D" text-anchor="start" font-weight="700">72.7</text>
+<text x="654" y="140" font-size="10.4" fill="#7E8A86" text-anchor="middle">基准行</text>
+<text x="24" y="208" font-size="11.6" fill="#E6EDE9" text-anchor="start" font-weight="700">w/o Hier.</text>
+<text x="24" y="227" font-size="10.3" fill="#A6B0AC" text-anchor="start">去掉分层结构</text>
+<rect x="262" y="194" width="238.07999999999998" height="21" rx="4" fill="#5AA9E6"/>
+<text x="506.08" y="209" font-size="10.8" fill="#6BB8F0" text-anchor="start" font-weight="700">76.8</text>
+<rect x="262" y="221" width="190.34" height="21" rx="4" fill="#4ECB8D"/>
+<text x="458.34000000000003" y="236" font-size="10.8" fill="#4ECB8D" text-anchor="start" font-weight="700">61.4</text>
+<text x="654" y="210" font-size="10.8" fill="#FF7A66" text-anchor="middle">−13.1</text>
+<text x="654" y="237" font-size="10.8" fill="#FF7A66" text-anchor="middle">−11.3</text>
+<text x="24" y="290" font-size="11.6" fill="#E6EDE9" text-anchor="start" font-weight="700">w/o Skill Lib.</text>
+<text x="24" y="309" font-size="10.3" fill="#A6B0AC" text-anchor="start">用原始轨迹替代技能库</text>
+<rect x="262" y="276" width="191.27" height="21" rx="4" fill="#5AA9E6"/>
+<text x="459.27" y="291" font-size="10.8" fill="#6BB8F0" text-anchor="start" font-weight="700">61.7</text>
+<rect x="262" y="303" width="155.62" height="21" rx="4" fill="#4ECB8D"/>
+<text x="423.62" y="318" font-size="10.8" fill="#4ECB8D" text-anchor="start" font-weight="700">50.2</text>
+<text x="654" y="292" font-size="10.8" fill="#FF7A66" text-anchor="middle">−28.2</text>
+<text x="654" y="319" font-size="10.8" fill="#FF7A66" text-anchor="middle">−22.5</text>
+<text x="24" y="372" font-size="11.6" fill="#E6EDE9" text-anchor="start" font-weight="700">w/o SFT</text>
+<text x="24" y="391" font-size="10.3" fill="#A6B0AC" text-anchor="start">去掉冷启动 SFT</text>
+<rect x="262" y="358" width="202.12" height="21" rx="4" fill="#5AA9E6"/>
+<text x="470.12" y="373" font-size="10.8" fill="#6BB8F0" text-anchor="start" font-weight="700">65.2</text>
+<rect x="262" y="385" width="144.15" height="21" rx="4" fill="#4ECB8D"/>
+<text x="412.15" y="400" font-size="10.8" fill="#4ECB8D" text-anchor="start" font-weight="700">46.5</text>
+<text x="654" y="374" font-size="10.8" fill="#FF7A66" text-anchor="middle">−24.7</text>
+<text x="654" y="401" font-size="10.8" fill="#FF7A66" text-anchor="middle">−26.2</text>
+<rect x="10" y="430" width="740" height="74" rx="8" fill="#2A1E12" stroke="#613822" stroke-width="1"/>
+<text x="24" y="454" font-size="11.6" fill="#E6EDE9" text-anchor="start" font-weight="700">w/o Dyn.</text>
+<text x="24" y="473" font-size="10.3" fill="#A6B0AC" text-anchor="start">冻结技能库，不做递归进化</text>
+<rect x="262" y="440" width="261.64000000000004" height="21" rx="4" fill="#5AA9E6"/>
+<text x="529.6400000000001" y="455" font-size="10.8" fill="#6BB8F0" text-anchor="start" font-weight="700">84.4</text>
+<rect x="262" y="467" width="217.93" height="21" rx="4" fill="#4ECB8D"/>
+<text x="485.93" y="482" font-size="10.8" fill="#4ECB8D" text-anchor="start" font-weight="700">70.3</text>
+<text x="654" y="456" font-size="10.8" fill="#FF7A66" text-anchor="middle" font-weight="700">−5.5</text>
+<text x="654" y="483" font-size="10.8" fill="#FF7A66" text-anchor="middle" font-weight="700">−2.4</text>
+<rect x="20" y="520" width="720" height="56" rx="9" fill="#151B1E" stroke="#272E32" stroke-width="1"/>
+<text x="34" y="542" font-size="11.2" fill="#E6EDE9" text-anchor="start" font-weight="700">读图结论：把 7B 从 14.8% 拉到 89.9% 的主力是「o3 初始技能库 + SFT 冷启动 + GRPO」。</text>
+<text x="34" y="564" font-size="10.9" fill="#A6B0AC" text-anchor="start">其中递归进化的净贡献是 ALFWorld +5.5pp、WebShop +2.4pp——干净实在，但不是 12.3pp 的全部来源。</text>
+</svg>

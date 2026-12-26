@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 938" width="760" height="938" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<defs>
+<marker id="ab" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#3C6FB8"/></marker>
+<marker id="ag" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#2E7D57"/></marker>
+<marker id="ao" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#C2410C"/></marker>
+<marker id="am" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0,0.5 L8,4.5 L0,8.5 Z" fill="#6B7280"/></marker>
+</defs>
+<rect width="760" height="938" fill="#FDFDFE"/>
+<text x="24" y="32" font-size="13.5" fill="#1E2430" text-anchor="start" font-weight="700">按 SkillRL 论文 v2 与开源代码整理重绘：从轨迹蒸馏到递归进化的三阶段闭环</text>
+<rect x="20" y="50" width="720" height="310" rx="12" fill="#F4F8FE" stroke="#C6D7F2" stroke-width="1.2"/>
+<text x="34" y="75" font-size="12.2" fill="#2B579A" text-anchor="start" font-weight="700">阶段 ① 离线造技能与冷启动（核心蒸馏发生在这一步，教师是 Azure o3）</text>
+<rect x="36" y="88" width="158" height="84" rx="9" fill="#FDFDFE" stroke="#C6D7F2" stroke-width="1"/>
+<text x="115.0" y="109" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">Base 模型试错</text>
+<text x="115.0" y="127" font-size="10.6" fill="#525B6E" text-anchor="middle">Qwen2.5-7B-Instruct</text>
+<text x="115.0" y="144" font-size="10.6" fill="#525B6E" text-anchor="middle">在环境中跑 rollout</text>
+<rect x="213" y="88" width="158" height="84" rx="9" fill="#FDFDFE" stroke="#C6D7F2" stroke-width="1"/>
+<text x="292.0" y="109" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">按终态奖励分流</text>
+<text x="292.0" y="127" font-size="10.6" fill="#2E7D57" text-anchor="middle">成功 T+（r = 1）</text>
+<text x="292.0" y="144" font-size="10.6" fill="#C2410C" text-anchor="middle">失败 T-（r = 0）</text>
+<rect x="390" y="88" width="158" height="84" rx="9" fill="#FDFDFE" stroke="#C6D7F2" stroke-width="1"/>
+<text x="469.0" y="109" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">o3 技能蒸馏</text>
+<text x="469.0" y="127" font-size="10.6" fill="#525B6E" text-anchor="middle">T+ 提炼战略模式</text>
+<text x="469.0" y="144" font-size="10.6" fill="#525B6E" text-anchor="middle">T- 提炼失败教训</text>
+<rect x="567" y="88" width="158" height="84" rx="9" fill="#FDFDFE" stroke="#3C6FB8" stroke-width="1"/>
+<text x="646.0" y="109" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">初始分层 SkillBank</text>
+<text x="646.0" y="127" font-size="10.6" fill="#525B6E" text-anchor="middle">通用 S_g + 专项 S_k</text>
+<text x="646.0" y="144" font-size="10.6" fill="#525B6E" text-anchor="middle">+ common_mistakes</text>
+<line x1="196" y1="130" x2="209" y2="130" stroke="#3C6FB8" stroke-width="1.5" marker-end="url(#ab)"/>
+<line x1="373" y1="130" x2="386" y2="130" stroke="#3C6FB8" stroke-width="1.5" marker-end="url(#ab)"/>
+<line x1="550" y1="130" x2="563" y2="130" stroke="#3C6FB8" stroke-width="1.5" marker-end="url(#ab)"/>
+<rect x="36" y="192" width="214" height="96" rx="9" fill="#FDFDFE" stroke="#C6D7F2" stroke-width="1"/>
+<text x="143.0" y="213" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">o3 合成带技能示范</text>
+<text x="143.0" y="231" font-size="10.6" fill="#525B6E" text-anchor="middle">给定任务 d 与检索技能</text>
+<text x="143.0" y="248" font-size="10.6" fill="#525B6E" text-anchor="middle">教师写出成功轨迹 τ*</text>
+<text x="143.0" y="265" font-size="10.6" fill="#525B6E" text-anchor="middle">整理为 SFT 问答对数据</text>
+<rect x="282" y="192" width="210" height="96" rx="9" fill="#FDFDFE" stroke="#C6D7F2" stroke-width="1"/>
+<text x="387.0" y="213" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">Cold-Start SFT</text>
+<text x="387.0" y="231" font-size="10.6" fill="#525B6E" text-anchor="middle">LLaMA-Factory 微调</text>
+<text x="387.0" y="248" font-size="10.6" fill="#525B6E" text-anchor="middle">lr 1e-4，batch 16，3 epochs</text>
+<rect x="524" y="192" width="200" height="96" rx="9" fill="#EBF2FD" stroke="#3C6FB8" stroke-width="1"/>
+<text x="624.0" y="213" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">得到 π_θsft</text>
+<text x="624.0" y="231" font-size="10.6" fill="#525B6E" text-anchor="middle">作为 RL 初始策略</text>
+<text x="624.0" y="248" font-size="10.6" fill="#525B6E" text-anchor="middle">并冻结为锚点 π_ref</text>
+<line x1="252" y1="240" x2="278" y2="240" stroke="#3C6FB8" stroke-width="1.6" marker-end="url(#ab)"/>
+<line x1="494" y1="240" x2="520" y2="240" stroke="#3C6FB8" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M 646 174 L 646 183 L 143 183 L 143 189" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#am)"/>
+<text x="380" y="309" font-size="10.8" fill="#2B579A" text-anchor="middle">HF 公开 SFT 数据实测：ALFWorld 7,486 条 / WebShop 2,553 条 / Search 1,214 条（表 4 写 7,500 / 2,400）</text>
+<text x="390" y="331" font-size="10.8" fill="#525B6E" text-anchor="middle">训练开销（论文 D.2）：8×H100 80GB；轨迹收集 3h + 蒸馏 0.5h + SFT 2h + RL 24h ≈ 单实验 30 小时</text>
+<text x="390" y="350" font-size="10.4" fill="#6B7280" text-anchor="middle">注：π_ref 是 SFT 后的模型，不是原始 Qwen2.5-7B-Instruct；表 4 的 7,500 / 2,400 为约数。</text>
+<rect x="20" y="378" width="720" height="262" rx="12" fill="#F3FBF7" stroke="#B7DCCB" stroke-width="1.2"/>
+<text x="34" y="403" font-size="12.2" fill="#2E7D57" text-anchor="start" font-weight="700">阶段 ② 技能增强 GRPO：技能只进上下文，奖励只看环境终态（o3 不在线打分）</text>
+<rect x="36" y="414" width="688" height="40" rx="8" fill="#FDFDFE" stroke="#B7DCCB" stroke-width="1"/>
+<text x="380" y="439" font-size="11.2" fill="#1E2430" text-anchor="middle">Prompt 组成：任务 d + 检索技能片段 + 最近 history 步历史 + 当前观察与可行动作列表</text>
+<rect x="36" y="474" width="158" height="88" rx="9" fill="#FDFDFE" stroke="#B7DCCB" stroke-width="1"/>
+<text x="115.0" y="495" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">从 SkillBank 取技能</text>
+<text x="115.0" y="513" font-size="10.6" fill="#525B6E" text-anchor="middle">默认 template：关键词</text>
+<text x="115.0" y="530" font-size="10.6" fill="#525B6E" text-anchor="middle">判类别，通用取 top_k=6</text>
+<text x="115.0" y="547" font-size="10.6" fill="#525B6E" text-anchor="middle">可选 embedding 模式</text>
+<rect x="213" y="474" width="158" height="88" rx="9" fill="#FDFDFE" stroke="#B7DCCB" stroke-width="1"/>
+<text x="292.0" y="495" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">策略 π_θ 采样轨迹</text>
+<text x="292.0" y="513" font-size="10.6" fill="#525B6E" text-anchor="middle">同一任务采样 G = 8 条</text>
+<text x="292.0" y="530" font-size="10.6" fill="#525B6E" text-anchor="middle">在技能上下文中交互</text>
+<text x="292.0" y="547" font-size="10.6" fill="#525B6E" text-anchor="middle">输出 &lt;action&gt; 标签</text>
+<rect x="390" y="474" width="158" height="88" rx="9" fill="#FDFDFE" stroke="#B7DCCB" stroke-width="1"/>
+<text x="469.0" y="495" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">环境可验证奖励 R</text>
+<text x="469.0" y="513" font-size="10.6" fill="#525B6E" text-anchor="middle">ALFWorld 终态 won</text>
+<text x="469.0" y="530" font-size="10.6" fill="#525B6E" text-anchor="middle">二值胜负，非 o3 评分</text>
+<text x="469.0" y="547" font-size="10.6" fill="#525B6E" text-anchor="middle">非法动作罚 0.1</text>
+<rect x="567" y="474" width="158" height="88" rx="9" fill="#E9F7EF" stroke="#2E7D57" stroke-width="1"/>
+<text x="646.0" y="495" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">GRPO 更新策略 π_θ</text>
+<text x="646.0" y="513" font-size="10.6" fill="#525B6E" text-anchor="middle">组内相对优势 A_i</text>
+<text x="646.0" y="530" font-size="10.6" fill="#525B6E" text-anchor="middle">clip 目标 + KL 正则</text>
+<text x="646.0" y="547" font-size="10.6" fill="#525B6E" text-anchor="middle">锚定 π_ref（β=0.01）</text>
+<line x1="196" y1="518" x2="209" y2="518" stroke="#2E7D57" stroke-width="1.5" marker-end="url(#ag)"/>
+<line x1="373" y1="518" x2="386" y2="518" stroke="#2E7D57" stroke-width="1.5" marker-end="url(#ag)"/>
+<line x1="550" y1="518" x2="563" y2="518" stroke="#2E7D57" stroke-width="1.5" marker-end="url(#ag)"/>
+<path d="M 646 565 L 646 588 L 115 588 L 115 567" fill="none" stroke="#2E7D57" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#ag)"/>
+<rect x="190" y="564" width="380" height="20" rx="4" fill="#F3FBF7"/>
+<text x="380" y="579" font-size="10.4" fill="#2E7D57" text-anchor="middle">策略迭代后的轨迹继续进入下一轮经验收集与训练采样</text>
+<text x="380" y="617" font-size="10.6" fill="#525B6E" text-anchor="middle">组内相对优势：A_i = (R_i − mean(R_1..G)) / std(R_1..G)，组内全对或全错时该组优势为 0</text>
+<rect x="20" y="658" width="720" height="264" rx="12" fill="#FFFAF4" stroke="#F2D2B6" stroke-width="1.2"/>
+<text x="34" y="683" font-size="12.2" fill="#C2410C" text-anchor="start" font-weight="700">阶段 ③ 递归技能进化：按当前开源 main 分支代码（4d984d4）的实际逻辑画</text>
+<rect x="36" y="698" width="158" height="92" rx="9" fill="#FDFDFE" stroke="#F2D2B6" stroke-width="1"/>
+<text x="115.0" y="719" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">验证成功率监控</text>
+<text x="115.0" y="737" font-size="10.6" fill="#525B6E" text-anchor="middle">每 5 步跑一次验证</text>
+<text x="115.0" y="754" font-size="10.6" fill="#525B6E" text-anchor="middle">任一类别成功率</text>
+<text x="115.0" y="771" font-size="10.6" fill="#525B6E" text-anchor="middle">低于 δ = 0.4 即触发</text>
+<rect x="213" y="698" width="158" height="92" rx="9" fill="#FDFDFE" stroke="#F2D2B6" stroke-width="1"/>
+<text x="292.0" y="719" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">截取失败轨迹</text>
+<text x="292.0" y="737" font-size="10.6" fill="#525B6E" text-anchor="middle">先取 score≤0 前 10 条</text>
+<text x="292.0" y="754" font-size="10.6" fill="#525B6E" text-anchor="middle">Prompt 内再截前 5 条</text>
+<text x="292.0" y="771" font-size="10.6" fill="#525B6E" text-anchor="middle">每条只看最后 5 步</text>
+<rect x="390" y="698" width="158" height="92" rx="9" fill="#FDFDFE" stroke="#F2D2B6" stroke-width="1"/>
+<text x="469.0" y="719" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">o3 复盘生成新技能</text>
+<text x="469.0" y="737" font-size="10.6" fill="#525B6E" text-anchor="middle">每次最多 3 条新技能</text>
+<text x="469.0" y="754" font-size="10.6" fill="#525B6E" text-anchor="middle">只产新条目，不改旧</text>
+<text x="469.0" y="771" font-size="10.6" fill="#525B6E" text-anchor="middle">代码重编 dyn_NNN 号</text>
+<rect x="567" y="698" width="158" height="92" rx="9" fill="#FFF2E5" stroke="#C2410C" stroke-width="1"/>
+<text x="646.0" y="719" font-size="11.2" fill="#1E2430" text-anchor="middle" font-weight="700">追加进 SkillBank</text>
+<text x="646.0" y="737" font-size="10.6" fill="#C2410C" text-anchor="middle">写死 category=general</text>
+<text x="646.0" y="754" font-size="10.6" fill="#525B6E" text-anchor="middle">只写训练环境 envs</text>
+<text x="646.0" y="771" font-size="10.6" fill="#525B6E" text-anchor="middle">val_envs 不动防污染</text>
+<line x1="196" y1="744" x2="209" y2="744" stroke="#C2410C" stroke-width="1.5" marker-end="url(#ao)"/>
+<line x1="373" y1="744" x2="386" y2="744" stroke="#C2410C" stroke-width="1.5" marker-end="url(#ao)"/>
+<line x1="550" y1="744" x2="563" y2="744" stroke="#C2410C" stroke-width="1.5" marker-end="url(#ao)"/>
+<rect x="36" y="804" width="688" height="44" rx="8" fill="#FDFDFE" stroke="#F2D2B6" stroke-width="1"/>
+<text x="380" y="824" font-size="11" fill="#1E2430" text-anchor="middle" font-weight="700">闭环回流：新 dyn_* 技能进入训练环境检索池 → 后续 GRPO rollout 带着新教训采样</text>
+<text x="380" y="841" font-size="10.2" fill="#6B7280" text-anchor="middle">（另外存盘为 updated_skills_stepX.json，训练流程不会把它自动加载给 val_envs）</text>
+<text x="380" y="874" font-size="10.8" fill="#C2410C" text-anchor="middle">正文 vs 代码注意：§3.3 说教师会「建议精修已有技能」、图 2 写 Create New or Refine；</text>
+<text x="380" y="897" font-size="10.8" fill="#525B6E" text-anchor="middle">但开源代码只生成并追加新技能（SkillBank 只增不减），失败抽样也不是正文写的 round-robin 分层抽样。</text>
+</svg>
